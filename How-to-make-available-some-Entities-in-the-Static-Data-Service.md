@@ -32,3 +32,30 @@ In the explanation below, the _BusinessProcess_ entity data will be used. For th
 		        </serviceContract>
         	</declaredServices>
         </servicesKnownTypes>
+
+1. Register the base type (not the entity type) in the _StaticDataConfig_ static class, located in _Lombard.UserInterface.Common.StaticData_. Add the base type of the new static data entities to the _KnownBaseTypes_ property. The entity type will be derived automatically from the base type using the attribute defined in step 2.
+
+        public static class StaticDataConfig
+        {
+            ...
+            public static Type[] KnownBaseTypes
+            {
+                get
+                {
+                    return new[]
+                    {
+                        ...
+                        typeof(FinanceService.BusinessEntities.BusinessProcess),
+                        ...
+                    };
+                }
+            }
+        }
+
+1. Implement a manager to retrieve the static data for each entity required. The manager should be derived from _EntityDictionaryBase\<TEntity>_ or _TrackableEntityDictionaryBase\<TEntity, TDataRecord>_, where _TEntity_ is the base type of the entity, and _TDataRecord_ is the generated database class type.
+
+            public class BusinessProcessManager : EntityDictionaryBase<BusinessProcess>
+            {
+                ...
+
+1. Once implemented, static data can be retrieved using the _BusinessContext_ static class on UI and service side. There are several methods available for this, such as _Get\<TEntity>()_, where _TEntity_ is the base type of the entity.
