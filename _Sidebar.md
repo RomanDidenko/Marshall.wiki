@@ -8,7 +8,10 @@
 * [Data Versioning with IVersionedData][Data-Versioning-with-IVersionedData]
 * [Marshall-Client-Static-Data][Marshall-Client-Static-Data]
 * [BusinessContext][BusinessContext]
-* [Marshall UI][Marshall-UI]
+* [Marshall UI](https://github.com/Roman-Didenko/Marshall/wiki/Marshall-UI)
+
+***
+
 
 * How To  
   * [How to make dictionary data available on service side](https://github.com/Roman-Didenko/Marshall/wiki/How-to-make-dictionary-data-available-on-service-side)
@@ -24,4 +27,3 @@
 [Data-Versioning-with-IVersionedData]: https://github.com/Roman-Didenko/Marshall/wiki/Data-Versioning-with-IVersionedData
 [Marshall-Client-Static-Data]: https://github.com/Roman-Didenko/Marshall/wiki/Marshall-Client-Static-Data
 [BusinessContext]: https://github.com/Roman-Didenko/Marshall/wiki/BusinessContext
-[Marshall-UI]: https://github.com/Roman-Didenko/Marshall/wiki/Marshall-UI
