@@ -1,5 +1,3 @@
-# [Marshall Reference Numbers](#TOC)
-
 As _unique id_ of business entitites Marshall System uses 29 symbols _reference numbers_ string:
 
 *   3 first letters describes entity type
