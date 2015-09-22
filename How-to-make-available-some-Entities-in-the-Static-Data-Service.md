@@ -52,10 +52,6 @@ In the explanation below, the _BusinessProcess_ entity data will be used. For th
             }
         }
 
-1. Implement a manager to retrieve the static data for each entity required. The manager should be derived from _EntityDictionaryBase\<TEntity>_ or _TrackableEntityDictionaryBase\<TEntity, TDataRecord>_, where _TEntity_ is the base type of the entity, and _TDataRecord_ is the generated database class type.
-
-            public class BusinessProcessManager : EntityDictionaryBase<BusinessProcess>
-            {
-                ...
+1. Implement a manager to retrieve the static data from database for each entity required. For details check [[How to make dictionary data available on service side|How-to-make-dictionary-data-available-on-service-side]]
 
 1. Once implemented, static data can be retrieved using the _BusinessContext_ static class on UI and service side. There are several methods available for this, such as _Get\<TEntity>()_, where _TEntity_ is the base type of the entity.
