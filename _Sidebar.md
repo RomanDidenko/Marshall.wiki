@@ -10,6 +10,10 @@
 * [BusinessContext][BusinessContext]
 * [Marshall UI][Marshall-UI]
 
+* How To  
+  * [How to make dictionary data available on service side](https://github.com/Roman-Didenko/Marshall/wiki/How-to-make-dictionary-data-available-on-service-side)
+  * [How to make available some Entities in the Static Data Service](https://github.com/Roman-Didenko/Marshall/wiki/How-to-make-available-some-Entities-in-the-Static-Data-Service)
+
 [Reference-Number]: https://github.com/Roman-Didenko/Marshall/wiki/Reference-Number
 [Marshall-Database]: https://github.com/Roman-Didenko/Marshall/wiki/Marshall-Database
 [Data-Validation]: https://github.com/Roman-Didenko/Marshall/wiki/Data-Validation
