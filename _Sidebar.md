@@ -1,8 +1,8 @@
 # Content
 * [Reference Number][Reference-Number]
 * [Business Entity] (https://github.com/Roman-Didenko/Marshall/wiki/Business-Entity)
- * [Read Only Business Entity] (https://github.com/Roman-Didenko/Marshall/Read-Only-Business-Entity)
- * [Editable Business Entity] [Editable-Business-Entities]
+ * [Read Only] (https://github.com/Roman-Didenko/Marshall/Read-Only-Business-Entity)
+ * [Editable] [Editable-Business-Entities]
 * [Marshall Database][Marshall-Database]
 * [Data Validation][Data-Validation]
 * [Tracking Collections][Tracking-Collections]
