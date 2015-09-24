@@ -20,6 +20,6 @@ It is recommended to inherit from more base class and change inheritance when it
 For example if an entity should be loaded from database and used in a dropdown just for selection (for example BondType), and its saving functionality is not implemented then _EntityBaseClass_ should be used. 
 If an entity can be edited and saving functionality is implemented then _EditableEntityBaseClass_ should be inherited.
 
-If entity implements Versioning (properly tracks its Record Version including dependent entities record version), entity class should inherit **_IVersionedEntity _**interface. For more details see corespondent section [To be written]
+If entity implements Versioning (properly tracks its Record Version including dependent entities record version), entity class should inherit **_IVersionedEntity_** interface. For more details see corespondent section [To be written]
 
 Please see guidelines how to implement both cases properly.
