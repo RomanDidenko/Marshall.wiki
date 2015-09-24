@@ -171,7 +171,7 @@ _EditableRefrenceEntityBaseClass_ class implements _bool IsRejectingChanges_ pro
 
 Recommendations about method implementation for collections initialization would be discussed later.
 
-If class implements _IClonable<T>_ interface it is important that correct data would be cloned. For example _Schedule_ class has _Broker_ property. This property object cannot be edited as part of _Schedule_ edit functionality. The only change that can happen for _Schedule_ is change of the _Broker_ to another broker as atomic changes. Any changes of _Broker_ instance properties should not have effect on _Schedule_. It seems like it is enough to track just reference numbers changes on _Broker_ change. But to supports data changes rejection we need to have original _Broker_ value that would be re-assign to property after changes rejection (effectively whole _Broker_ object saved internally and serialized with a class in case of _Broker_ change):
+If class implements _IClonable<T>_ interface it is important to clone correct data. For example _Schedule_ class has _Broker_ property and we know we do not save _Broker_ data together with _Schedule_, we have to save only the link to the _Broker_ - its reference number. But on UI we have to display complete information about a _Broker_ linked to _Schedule_ and not just reference number. Broker information is displayed on _Schedule_ screen but it is not possible to edit _Broker_ data there. So, the only change that can happen for _Schedule_ is a change of the _Broker_ instance to another broker as atomic changes. From perspective of a _Schedule_ the only significant change that happened is change of linked Broker reference number. Any changes of a _Broker_ state does not effect _Schedule_ state. It is enough to track reference number of the _Broker_ linked _Schedule_. To be able to reject _Schedule_ changes we need to have original _Broker_ instance that _Schedule_ would be re-assign with on changes rejection (effectively whole _Broker_ object saved internally and serialized with a class in case of _Broker_ change):
 
         public Broker Broker
         {
@@ -201,7 +201,7 @@ If class implements _IClonable<T>_ interface it is important that correct data w
             }
         }
 
-After first change of _Broker_ (not new instance of the same broker would be assigned but broker with another reference number) original _Broker_ value would be stored in base class to be able to revert property to original _Broker_.
+After another _Broker_ would be assigned to the property (not different instance of the same broker but different broker with another reference number) original _Broker_ instance would be stored in within base class to be able to revert property to original _Broker_ if needed.
 
 Example of _IClonable<T>_ interface implementation:
 
@@ -230,4 +230,4 @@ Example of _IClonable<T>_ interface implementation:
             return schedule;
         }
 
-It is important to call _CloneOrigianlValues_ method to 'clone' current object native changes to cloned object and after this to update cloned object _IsClonned_ property calling _UpdateIsChanged_ method. On the example _Broker_ is not cloned because it is not part of _Schedule_ data that can be changed as it was discussed above. _Schedule_ has few collections that user can modify and these collections data should be cloned too. The mechanism of collections cloning would be described later.
+It is important to call _CloneOrigianlValues_ method to 'clone' current object native changes to cloned object. After this to update cloned object _IsClonned_ property, _UpdateIsChanged_ method is called. On the example the _Broker_ property is not cloned because it is not part of _Schedule_ data that can be changed. _Schedule_ has few collections that user can modify and these collections data should be cloned too. The mechanism of collections cloning would be described later.
