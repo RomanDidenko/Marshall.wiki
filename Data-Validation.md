@@ -4,7 +4,7 @@ If validation requires access to data that is not part of Entity then:
 * if data has limited number of records, dictionary data, it can be access from Business Context that is available on service and client sides. Example of such data are Bond Type, Currencies, Invoice Calculation Types, Reinsurance Schedule (RIS) (every year few Reinsurance Schedules are created but their number is quite limited) etc;
 * if data has unlimited number of records (now or in future) such data should be accessed on service side during data saving.
 
-### Data Validation with _System.ComponentModel.DataAnnotations_ library
+### _System.ComponentModel.DataAnnotations_
 
 _System.ComponentModel.DataAnnotations_ library is .Net library that helps to implement declarative validation. 
 
