@@ -3,7 +3,7 @@
 * [Marshall Database][Marshall-Database]
  * [Migration Scripts] (https://github.com/Roman-Didenko/Marshall/wiki/Migration-Scripts)
 * [Business Entity] (https://github.com/Roman-Didenko/Marshall/wiki/Business-Entity)
- * [Data Versioning][Data-Versioning]
+ * [Data Versioning] (https://github.com/Roman-Didenko/Marshall/wiki/Data-Versioning)
  * [Read Only] (https://github.com/Roman-Didenko/Marshall/wiki/Read-Only-Business-Entity)
  * [Editable] (https://github.com/Roman-Didenko/Marshall/wiki/Editable-Business-Entity)
  * [Data Validation][Data-Validation]
@@ -27,6 +27,5 @@
 [Editable-Business-Entities]: https://github.com/Roman-Didenko/Marshall/wiki/Editable-Business-Entities-Implementation
 [Tracking-Collections]: https://github.com/Roman-Didenko/Marshall/wiki/Tracking-Collections
 [Marshall-Services-Static-Data]: https://github.com/Roman-Didenko/Marshall/wiki/Marshall-Services-Static-Data
-[Data-Versioning-with-IVersionedData]: https://github.com/Roman-Didenko/Marshall/wiki/Data-Versioning-with-IVersionedData
 [Marshall-Client-Static-Data]: https://github.com/Roman-Didenko/Marshall/wiki/Marshall-Client-Static-Data
 [BusinessContext]: https://github.com/Roman-Didenko/Marshall/wiki/BusinessContext
