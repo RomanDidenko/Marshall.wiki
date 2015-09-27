@@ -4,25 +4,30 @@ Two tracking collections where implemented to provide information about
 *   Removed items
 *   Modified items (only in case of mutable objects)
 
-_TrackingList<T>_ provides mentioned information in case if _T_ implements _ITrackableObject_ interface.
+_TrackingList<T>_ provides mentioned information in case if element type _T_ implements _ITrackableObject_ interface.
 
-_SimpleTrackingList<T>_ does not track changes made in item data and cannot give modified items. Should be used for not mutable objects. For example _structures_, simple types like _decimal_, _int_ etc., _string_, any objects that not expected to be changed or its changes not important.
+_SimpleTrackingList<T>_ does not track changes made in item data and cannot give modified items. Should be used for not mutable objects. For example _structures_, simple types like _decimal_, _int_ etc., _string_, any objects that not expected to be changed or its changes are not important.
 
 Both classes implement:
 
-*   _IBindingList_ and _ICancelAddNew_ (as well as few common interfaces) and can be used in scenarios with bindings;
-*   _ITrackableObject_ interface and provide information if collection has changes or not (_IsChanged_ property, _HasNativeChanges_ property always return false). _AcceptChanges_ interface method revert collection data to its original state: removed objects would be restored, added objects would be removed, and modified objects data would be reverted to original one.
+*   _IBindingList_ and _ICancelAddNew_ (as well as few other common interfaces) and can be used in scenarios with bindings to grids;
+*   _ITrackableObject_ interface and provide information whether a collection has changes or not (_IsChanged_ property, _HasNativeChanges_ property always return false). _AcceptChanges_ interface method revert collection data to its original state: removed objects would be restored, added objects would be removed, and modified objects data would be reverted to original one.
 *   _GetAddedItems_, _GetDeletedItems_, _GetChangedItems_ methods gives collection of added, deleted and changed items that can be used on data saving functionality.
-*   _GetChanges_ method returns new trackable collection that contains information about changes only: all unchanged items excluded. Such data can be send for saving: any unmodified data would be excluded.
+*   _GetChanges_ method returns new trackable collection that contains only changes: all unchanged items excluded. Such data can be send for saving: any unmodified data would be excluded.
 *   _Merge_ method adds items and all changes (_added_, _deleted_, _modified_ items) from one trackable collection to another.
-*   _Remove_, _Add_ methods remove and add item to collection and collection become modified (_IsChanged_ == true). Methods should be used as result of user editing activity: user deleted or added some items.
-*   _Attach_, _AttachRange_, _Detach_, _DetachRange_ methods performs manipulations with collection and does not _change_ collection. It is important to note if collection, for example, has one _changed_ item that would be detached, _modified_ (_changed_) collection become _not modified_ - so, methods _attach_/_detach_ changes related to item together with item. Another example: items _added_ to collection: collection would have one added item. Then item _detached_: collection would be _not modified_ again. The same behavior would be achieved if _Remove_ method would be used: _adding_ and then _removing_ item has no effect on collection. So _Attach_, _AttachRange_, _Detach_, _DetachRange_ methods should be used for _internal_ modification of data such as merge of two already saved collections into one.
+*   _Remove_, _Add_ methods remove and add item to a collection and the collection become modified (_IsChanged_ == true). The methods should be used as result of user editing activity: user have deleted or added some items.
+*   _Attach_, _AttachRange_, _Detach_, _DetachRange_ methods performs manipulations with collection and does not mark attached items as added and detached items as deleted. It is important to note if collection, for example, has one _changed_ item that would be detached, _modified_ (_changed_) collection become _not modified_. 
+Another example: 
+ ** an item is _added_ to collection: collection would have one added item. 
+ ** item _detached_: collection would be _not modified_ again. 
+
+The same behavior would be achieved if _Remove_ method would be used: _adding_ and then _removing_ an item has no effect on a collection. So _Attach_, _AttachRange_, _Detach_, _DetachRange_ methods should be used for _internal_ modification of data such as merge of two already saved collections into one.
 *   _ReplaceItem(T item, T newItem)_ method performs _removing_ of specified item and _adding_ of new one as one atomic operation.
-*   _UpdateFromList(TrackingList <t>list)</t>_ method replaces its items with items from provided collection and applies all changes tracked by provided collection.
+*   _UpdateFromList(TrackingList <t>list)</t>_ method replaces its items with items from provided collection and applies all the changes information tracked by provided collection.
 *   _UpdateFromList(IList <t>list)</t>_ method replaces its items with items from provided collection and clean-up its change tracking information.
-*   _AccpetChanges_ methods accept all the changes in trackable collection. In case of mutable collection items _AccpetChanges_ method would be called for every item. After method call collection would have _IsChanged_ property equal to false.
-*   _RejectChanges_ method reject changes in collection. In case of mutable objects they have to implement _RejectChanges_ interface otherwise method throw an exception.
-*   _Clone_ methods clones the collection with all its changes into new collection. Items have to implement *IClonable<T> interface otherwise method throw an exception.
+*   _AccpetChanges_ methods accept all the changes in trackable collection. In case of a collection with mutable items _AccpetChanges_ method would be called for every item. After the method execution the collection would have _IsChanged_ property equal to false.
+*   _RejectChanges_ method rejects changes in a collection. In case of a collection with mutable objects, collection item has to implement _RejectChanges_ interface otherwise method throw an exception.
+*   _Clone_ methods clones a collection with all its tracked changes into new collection. Items have to implement *IClonable<T> interface otherwise method throw an exception.
 
 _SimpleTrackingList<T>_ implements _MarkAllItemsAsNew_ method to mark current collection items as new and removes any delete items track;
 
