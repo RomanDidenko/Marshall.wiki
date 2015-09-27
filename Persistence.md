@@ -6,3 +6,13 @@ There are some requirements to sql queries written by developers and generated b
 * number of executed sql queries should be know upfront of execution and should not depend on query execution result. For example, we have to find Legal Entities by some criteria and return found information including related postal addresses. A developer counts number of sql queries and says there should be 2 sql queries: 1) find Legal Entities and 2) load addresses for found entities. It is prohibited for every found Legal Entity query address information. In this case, number of address queries would depend on the number of found Legal Entities.
 
 * query should return only needed information. For example of facility exposure should be calculated only correspondent bond amount and currency should be queried but not whole bond record.
+
+To generate Marshall database context "LICMarshall\Database\Marshall\RecreateMarshallDB.bat" batch file should be used. Marshall uses database first approach: any changes should happen in database first and then database context should be regenerated.
+
+If data saving requires few operations Marshall Database Context should be started with transaction:
+
+        public TrackingList<ExchangeRate> SaveExchangeRates(TrackingList<ExchangeRate> ratesToSave)
+        {
+            using (var database = new MarshallDatabase(System.Data.IsolationLevel.ReadCommitted))
+            {
+            ...
