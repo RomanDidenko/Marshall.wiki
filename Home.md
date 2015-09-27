@@ -3,7 +3,7 @@
 * [Marshall Database][Marshall-Database]
  * [Migration Scripts] (https://github.com/Roman-Didenko/Marshall/wiki/Migration-Scripts)
 * [Business Entity] (https://github.com/Roman-Didenko/Marshall/wiki/Business-Entity)
- * [Data Versioning][Data-Versioning-with-IVersionedData]
+ * [Data Versioning][Data-Versioning]
  * [Read Only] (https://github.com/Roman-Didenko/Marshall/wiki/Read-Only-Business-Entity)
  * [Editable] (https://github.com/Roman-Didenko/Marshall/wiki/Editable-Business-Entity)
  * [Data Validation][Data-Validation]
