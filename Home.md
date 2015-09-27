@@ -11,7 +11,7 @@
 * [Static Data] (https://github.com/Roman-Didenko/Marshall/wiki/Static-Data)
  * [Service Side][Marshall-Services-Static-Data]
  * [Client Side][Marshall-Client-Static-Data]
-* [BusinessContext][BusinessContext]
+* [Business Context](https://github.com/Roman-Didenko/Marshall/wiki/Business-Context)
 * [Marshall UI](https://github.com/Roman-Didenko/Marshall/wiki/Marshall-UI)
 
 ***
@@ -28,4 +28,3 @@
 [Tracking-Collections]: https://github.com/Roman-Didenko/Marshall/wiki/Tracking-Collections
 [Marshall-Services-Static-Data]: https://github.com/Roman-Didenko/Marshall/wiki/Marshall-Services-Static-Data
 [Marshall-Client-Static-Data]: https://github.com/Roman-Didenko/Marshall/wiki/Marshall-Client-Static-Data
-[BusinessContext]: https://github.com/Roman-Didenko/Marshall/wiki/BusinessContext
