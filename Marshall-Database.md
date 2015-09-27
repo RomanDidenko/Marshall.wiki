@@ -1,54 +1,55 @@
-Marshall database has few schemas that almost always corresponds to Marshall core servies. For example:
+Marshall database has few schemas that almost always corresponds to separate Marshall core services. For example:
 
 *   _acc_ schema - _Finance Service_
 *   _ent_ schema - _Entity Servcice_
 *   _crd_ schema - _Credit Service_
 *   etc
 
-Functionality related to specific service should be implemented on correspondent database schema (tables, stored procedures, functions etc). It is importnant to stress that Marshall Database does not have triggers (at least part of database that _Innosys_ is resposible for) and developers are not allowed to use them.
+Functionality related to specific service should be implemented in correspondent database schema (tables, stored procedures, functions etc). It is important to stress that Marshall Database does not have triggers and developers are not allowed to use them.
 
-Every table in database has set of _standard_ columns:
+Every table in database has a set of _standard_ columns:
 
 *   _DBC_UNIQ_NUM_ - not null int identity
-*   _DBC_RECVER_ - not null. in new tables this filed is of _timestemp_ type. In some legacy tables is still of _tinyint_ type.
-*   _DBC_REFNUM_ - not null, char(29). Almost always this filed should be _Clustered Primary Key_ of the table. Containes _Reference Numbers_ of stored entities.
-*   _DBC_KEYWORDS_ - has no strict requirements, usually not null nvarchar(255) field. May contain any entity descriptive information. Should not be used by any functionality because of no stict requirements. For internal historical use only.
+*   _DBC_RECVER_ - not null _timestemp_ column.
+*   _DBC_REFNUM_ - not null, char(29). Almost always this filed should be _Clustered Primary Key_ of the table. Column stores _Reference Numbers_ of stored entities. To generate new reference number _dbo.ReferenceNumber_ function should be used: _SELECT dbo.ReferenceNumber('CGT', 'w')_ where 'CGT' is entity type 3 letter indicator, 'w' is indicator of system that generates reference number (see [Reference Number] (https://github.com/Roman-Didenko/Marshall/wiki/Reference-Number) for details);
+*   _DBC_KEYWORDS_ - has no strict requirements, usually not null nvarchar(255) field. Column may contain any entity descriptive information. Should not be used by any functionality as column data is not defined by strict requirements. For internal historical use only.
 
-Tables also contain _non-standard_ columns that stores business entities information. Every column should start with entity 3 leters that correspond to entity type and following underscore.
+Additionally tables contain _non-standard_ columns that store business entities information. Every column should start with 3 letters that correspond to entity type and following underscore.
 
 Example of Marshall table:
 
-    CREATE TABLE [crd].[PolicyStateLogs](
-        [DBC_UNIQ_NUM] [int] IDENTITY(1,1) NOT NULL,
-        [DBC_RECVER] [timestamp] NOT NULL,
-        [DBC_REFNUM] [char](29) NOT NULL,
-        [DBC_KEYWORDS] [nvarchar](255) NULL,
-        [PSL_StateRef] [char](29) NOT NULL,
-        [PSL_PolicyRef] [char](29) NOT NULL,
-        [PSL_PublicComment] [nvarchar](max) NOT NULL,
-        [PSL_PrivateNote] [nvarchar](max) NULL,
-        [PSL_ChangedDate] [datetime] NOT NULL,
-        [PSL_ChangedBy] [char](29) NOT NULL,
-        [PSL_EffectiveDate] [datetime] NOT NULL,
-     CONSTRAINT [PK_PolicyStateLogs] PRIMARY KEY CLUSTERED 
-    (
-        [DBC_REFNUM] ASC
-    )
-    ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+		CREATE TABLE ent.PayeeProfiles(
+			DBC_UNIQ_NUM int IDENTITY(1,1) NOT NULL,
+			DBC_RECVER TIMESTAMP NOT NULL,
+			DBC_REFNUM char(29) NOT NULL,
+			DBC_KEYWORDS nvarchar(255) NOT NULL,
+			[PAY_EntityRef] [CHAR](29) NOT NULL,
+			[PAY_BankName] [NVARCHAR](255) NOT NULL,
+			[PAY_BranchName] [NVARCHAR](255) NOT NULL,
+			[PAY_BranchCode] [NVARCHAR](15) NOT NULL,
+			[PAY_BankAccountNumber] [NVARCHAR](64) NOT NULL
+		CONSTRAINT [PK_PayeeProfiles] PRIMARY KEY CLUSTERED ([DBC_REFNUM] ASC),
+		CONSTRAINT [UNX_PayeeProfiles_Entity] UNIQUE NONCLUSTERED (PAY_EntityRef),
+		CONSTRAINT [CK_PayeeProfiles_RefNumber] CHECK (DBC_REFNUM LIKE 'PAY%'),
+		CONSTRAINT [CK_PayeeProfiles_BankName] CHECK  ((RTRIM(LTRIM(PAY_BankName)) = PAY_BankName AND DATALENGTH(PAY_BankName)>(0))),
+		CONSTRAINT [CK_PayeeProfiles_BranchName] CHECK  ((RTRIM(LTRIM([PAY_BranchName])) = [PAY_BranchName] AND DATALENGTH([PAY_BranchName])>(0))),
+		CONSTRAINT [CK_PayeeProfiles_BranchCode] CHECK  ((RTRIM(LTRIM([PAY_BranchCode])) = [PAY_BranchCode] AND DATALENGTH([PAY_BranchCode])>(0))),
+		CONSTRAINT [CK_PayeeProfiles_BankAccountNumber] CHECK  ((RTRIM(LTRIM([PAY_BankAccountNumber])) = [PAY_BankAccountNumber] AND DATALENGTH([PAY_BankAccountNumber])>(0)))
+		)
 
-It is recommented to use Camel Casing to name SQL objects except of _standard columns_ and _non-standard columns_ first 3 entity type identity letters. Leggacy objects do not follow this recommendation.
+**It is required to use Camel Casing to name SQL objects** except of _standard columns_ and first 3 letters of entity type identity. If any spec specifies name in wrong casing it should be updated to use Camel Casing. It is not allowed to shorten name like PolicyRef -> PolRef etc. Some Legacy objects do not follow mentioned requirements and should not be used as example.
 
-To have "correct" reference number in _DBC_REFNUM_ columns _Check Constraint_ should be added:
+To enforce "correct" reference number in _DBC_REFNUM_ columns _Check Constraint_ should be added:
 
-    ALTER TABLE [fac].[Categories]  WITH CHECK ADD  CONSTRAINT [CK\_Categories\_ReferenceNumber] CHECK  (([DBC\_REFNUM] like 'CTG%'))
-    ALTER TABLE [fac].[Categories] CHECK CONSTRAINT [CK\_Categories\_ReferenceNumber]
+    ALTER TABLE [fac].[Categories]  (([DBC_REFNUM] LIKE 'CTG%' AND DATALENGTH(RTRIM([DBC_REFNUM]))=DATALENGTH([DBC_REFNUM])))
+    ALTER TABLE [fac].[Categories] CHECK CONSTRAINT [CK_Categories_ReferenceNumber]
 
-It is usual to have _Check Constraints_ to not allow text fileds to have trailling/leading white speces:
+It is required to add _Check Constraint_ to not allow a text column to have trailing/leading white spaces:
 
-    ALTER TABLE [fac].[Categories]  WITH CHECK ADD  CONSTRAINT [CK\_Categories\_NO\_Spaces] CHECK  (([CTG\_CategoryDescription]=ltrim(rtrim([CTG\_CategoryDescription]))))
-    ALTER TABLE [fac].[Categories] CHECK CONSTRAINT [CK\_Categories\_NO\_Spaces]
+    ALTER TABLE [fac].[Categories]  WITH CHECK ADD  CONSTRAINT [CK_Categories_NO_Spaces] CHECK  ((DATALENGTH(RTRIM([CTG_CategoryDescription]))=DATALENGTH([CTG_CategoryDescription]))))
+    ALTER TABLE [fac].[Categories] CHECK CONSTRAINT [CK_Categories_NO_Spaces]
 
-Stored Procedures and Functions should have comments that indicate that _InnoSys_ is creator of item. Usually it means other vendors are not allowed to introduce changes in this functionality without approval from _InnoSys_:
+Stored Procedures and Functions should have comments that indicate that _InnoSys_ is creator of an item. Usually it means other vendors are not allowed to introduce changes to this functionality without approval from _InnoSys_:
 
     -- =============================================
     -- Author:      Innosys
@@ -60,4 +61,4 @@ Stored Procedures and Functions should have comments that indicate that _InnoSys
     ...
     END
 
-_InnoSys_ is responsible to keep all existing database functionality consistent independent who is owner of the functionality. In cases when it is not possible (changes in database does not allow to do so), _InnoSys_ has to notify owners broken changes.
+_InnoSys_ is responsible to keep all existing database functionality consistent independent who is owner of the functionality. In cases when it is not possible (changes in database does not allow to do so), _InnoSys_ has to notify owners about broken changes.
