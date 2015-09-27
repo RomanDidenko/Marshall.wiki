@@ -1,4 +1,4 @@
-As _unique identity_ of a business entity Marshall System uses 29 symbols _reference number_ string:
+In Marshall System business entity _unique identity_ is represented by 29 symbols _reference number_ string:
 
 *   first 3 letters determines entity type
 *   4th letter determines system that generates a reference number. At the moment 'w' symbol is used for Surety and 'x' for Trade Credit
