@@ -4,6 +4,7 @@
  * [Read Only] (https://github.com/Roman-Didenko/Marshall/wiki/Read-Only-Business-Entity)
  * [Editable] (https://github.com/Roman-Didenko/Marshall/wiki/Editable-Business-Entity)
 * [Marshall Database][Marshall-Database]
+ * [Migration Scripts] (https://github.com/Roman-Didenko/Marshall/wiki/Migration-Scripts)
 * [Data Validation][Data-Validation]
 * [Tracking Collections][Tracking-Collections]
 * [Marshall Services Static Data][Marshall-Services-Static-Data]
