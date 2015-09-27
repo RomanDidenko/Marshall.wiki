@@ -8,7 +8,7 @@
  * [Editable] (https://github.com/Roman-Didenko/Marshall/wiki/Editable-Business-Entity)
  * [Data Validation][Data-Validation]
  * [Tracking Collections][Tracking-Collections]
-* Static Data
+* [Static Data] (https://github.com/Roman-Didenko/Marshall/wiki/Static-Data)
  * [Service Side][Marshall-Services-Static-Data]
  * [Client Side][Marshall-Client-Static-Data]
 * [BusinessContext][BusinessContext]
