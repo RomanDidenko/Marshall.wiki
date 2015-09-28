@@ -235,7 +235,7 @@ It is important to call _CloneOrigianlValues_ method to 'clone' current object n
 
 ### Class generation with T4 template
 
-It is possible to generate read-only Business Entity class based on database table schema.
+It is possible to generate initial Business Entity class based on database table schema.
 
 1. Open '**DevelopmentTools\T4\T4Templates.sln**' solution.
 1. Build the project (be sure **Nuget packages** are restored) 
@@ -243,3 +243,4 @@ It is possible to generate read-only Business Entity class based on database tab
 3. Set **sourceTableName** and **sourceTableSchema** for a table that new entity class should be created for
 4. Save template
 5. Find **Entities folder** in project folder (not part of the project), find Entity generated file
+6. Edit class: remove or add properties, implement validation and business logic
