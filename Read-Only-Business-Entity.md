@@ -44,3 +44,13 @@ In next example BondType class implements all mentioned point:
             }
         }
 
+### Class generation with T4 template
+
+It is possible to generate read-only Business Entity class based on database table schema.
+
+1. Open '**DevelopmentTools\T4\T4Templates.sln**' solution.
+1. Build the project (be sure **Nuget packages** are restored) 
+2. Open **Entity.tt** template
+3. Set **sourceTableName** and **sourceTableSchema** for a table that new entity class should be created for
+4. Save template
+5. Find **Entities folder** in project folder (not part of the project), find Entity generated fil 
