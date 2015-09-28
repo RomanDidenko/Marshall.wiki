@@ -231,3 +231,15 @@ Example of _IClonable<T>_ interface implementation:
         }
 
 It is important to call _CloneOrigianlValues_ method to 'clone' current object native changes to cloned object. After this to update cloned object _IsClonned_ property, _UpdateIsChanged_ method is called. On the example the _Broker_ property is not cloned because it is not part of _Schedule_ data that can be changed. _Schedule_ has few collections that user can modify and these collections data should be cloned too. The mechanism of collections cloning would be described later.
+
+
+### Class generation with T4 template
+
+It is possible to generate read-only Business Entity class based on database table schema.
+
+1. Open '**DevelopmentTools\T4\T4Templates.sln**' solution.
+1. Build the project (be sure **Nuget packages** are restored) 
+2. Open **EditableEntity.tt** template
+3. Set **sourceTableName** and **sourceTableSchema** for a table that new entity class should be created for
+4. Save template
+5. Find **Entities folder** in project folder (not part of the project), find Entity generated file
