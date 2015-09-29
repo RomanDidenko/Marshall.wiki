@@ -10,7 +10,7 @@
  * [Data Validation][Data-Validation]
  * [Tracking Collections][Tracking-Collections]
 * [Static Data] (https://github.com/Roman-Didenko/Marshall/wiki/Static-Data)
- * [Service Side][Marshall-Services-Static-Data]
+ * [Service Side](https://github.com/Roman-Didenko/Marshall/wiki/Static-Data-on-service-side)
  * [Client Side][Marshall-Client-Static-Data]
 * [Business Context](https://github.com/Roman-Didenko/Marshall/wiki/Business-Context)
 * [Marshall UI](https://github.com/Roman-Didenko/Marshall/wiki/Marshall-UI)
@@ -27,5 +27,4 @@
 [Data-Validation]: https://github.com/Roman-Didenko/Marshall/wiki/Data-Validation
 [Editable-Business-Entities]: https://github.com/Roman-Didenko/Marshall/wiki/Editable-Business-Entities-Implementation
 [Tracking-Collections]: https://github.com/Roman-Didenko/Marshall/wiki/Tracking-Collections
-[Marshall-Services-Static-Data]: https://github.com/Roman-Didenko/Marshall/wiki/Marshall-Services-Static-Data
 [Marshall-Client-Static-Data]: https://github.com/Roman-Didenko/Marshall/wiki/Marshall-Client-Static-Data
