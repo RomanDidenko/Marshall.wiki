@@ -1,0 +1,1 @@
+To cache data on service side and make it available with the BusinessContext a developer should follow guidelines described [here] (https://github.com/Roman-Didenko/Marshall/wiki/How-to-make-available-some-Entities-in-the-Static-Data-Service)
