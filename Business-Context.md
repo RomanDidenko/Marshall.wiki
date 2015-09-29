@@ -1,26 +1,35 @@
 Marshall solution implements business context to access information about business entities as well as uselfull services (not WCF services). Class implements next self-descriptive methods:
 
 *   _T GetService<T>()_
+*   _T Get<T>()_
+*   _T TryGet<T>(string entityReference)_
+
+**Depricated** methods that will be removed in nearest future:
 *   _T GetBusinessEntity<T>(string entityReference)_
 *   _T TryGetBusinessEntity<T>(string entityReference)_
 *   _IEnumerable<T> GetBusinessEntities<T>()_
 
-_BunsinessContext_ is automatically composible. To add new service implement new method on a class, inherit class from _IServiceProvider_ interface, attribe class with _[Export(typeof(IServiceProvider))]_:
+See [Static Data topic] (https://github.com/Roman-Didenko/Marshall/wiki/Static-Data) how to 'register' business entities with Business Context.
+
+To register a service(s) within *Business Context*:
+* inherit a class that implement services from _IServiceProvider_ interface
+* attribute the class with _[Export(typeof(IServiceProvider))]_:
 
         [Export(typeof(IServiceProvider))]
-        public class ProductManager : IServiceProvider
+        public class ProductServices : IServiceProvider, IProductValidator
         {
+            public bool ValidateProduct(Product product)
+            {
+               ...
+            }
+
             public object GetService(Type serviceType)
             {
-                if (serviceType == typeof(DictionaryCollection<Product>))
+                if (serviceType == typeof(IProductValidator))
                 {
-                    return Products;
+                    return this;
                 }
 
                 return null;
             }
         }
-
-It is advisable to provide _DictionaryCollection_ of business entities to have well performed _BusinessContext.GetBusinessEntity_ service.
-
-_StaticDataProvider_ provides many different services. The same set of servies are provided by different Managers on service side.
