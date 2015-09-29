@@ -22,3 +22,5 @@ Examples of non static data:
 * etc
 
 Static Data can be accessed on service and client side with [Business Context] (https://github.com/Roman-Didenko/Marshall/wiki/Business-Context)
+
+To implement entities loading from database, caching them on client and service side, to make dictionary data available via the [*BusinessContext*] (https://github.com/Roman-Didenko/Marshall/wiki/Business-Context) a developer should follow guidelines described [here] (https://github.com/Roman-Didenko/Marshall/wiki/How-to-make-available-some-Entities-in-the-Static-Data-Service).
