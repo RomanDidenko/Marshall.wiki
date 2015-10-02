@@ -21,8 +21,7 @@ VALUES(
 
 ```
 
-New created role should be added as a constant to Lombard.Common, Constants\UserRoles\[dedicated role context class]:
-
+Created role should be added as a constant to Lombard.Common, Constants\UserRoles\[dedicated role context class].
 
 
 To restrict user access to some functionality next steps can be done:
@@ -49,5 +48,12 @@ public class SearchWorkItem : WorkItemBase
 }
 ```
 
-* Check in code if user has required role(s) or not
-* 
+* Check in code if user has required role
+```c#
+if (User.IsInRole(BusinessEntititesRoles.ViewBusinessEntityGroups))
+{
+...
+}
+```
+
+Client users able to edit access roles, groups and links between then in *System Management* plugin, *Access Groups* view.
