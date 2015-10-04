@@ -24,7 +24,7 @@ On **workflow loading** *Application Manager* executes *IApplicationTypeProvider
 
 When workflow has to be **saved with status change** *Application Manager* executes *IApplicationTypeProvider* interface methods in next order:
 
-1. **ValidateApplicationBeforeStateChange**: workflow validation should be performed. If validation fails, method returns false and populates business errors collection, processing is interrupted;
+1. **ValidateApplicationBeforeStateChanged**: workflow validation should be performed. If validation fails, method returns false and populates business errors collection, processing is interrupted;
 
 2. **BeforeApplicationStateChanged**: method should execute actions related to workflow status change like new bond or invoices creation etc;
 
