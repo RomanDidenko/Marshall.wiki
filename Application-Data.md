@@ -4,7 +4,7 @@ Workflow state (or data) is stored in app.Applications table, APP_DATA column as
 
 The state is represented by a plain class specified in app.APPLICATIONTYPES table, APT_APPLICATIONDATATYPE column.
 
-Any change in class requires requires xml data upgrades in database for all existing application of the same application type. There are few migration scripts that can be used as an example to upgrade xml data. In general script look like:
+Any change in class requires xml data upgrades in database for all existing application of the same application type. There are few migration scripts that can be used as an example to upgrade xml data. In general script look like:
 
 ```sql
 
