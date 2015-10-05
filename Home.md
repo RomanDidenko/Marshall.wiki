@@ -19,6 +19,7 @@
 * [Settings] (https://github.com/Roman-Didenko/Marshall/wiki/Settings)
 * [Workflow (Application)] (https://github.com/Roman-Didenko/Marshall/wiki/Workflow)
  * [Application Type Provider] (https://github.com/Roman-Didenko/Marshall/wiki/Application-Type-Provider)
+ * [Application Data] (https://github.com/Roman-Didenko/Marshall/wiki/Application-Data)
 
 ***
 
