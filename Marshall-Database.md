@@ -18,47 +18,55 @@ Additionally tables contain _non-standard_ columns that store business entities 
 
 Example of Marshall table:
 
-		CREATE TABLE ent.PayeeProfiles(
-			DBC_UNIQ_NUM int IDENTITY(1,1) NOT NULL,
-			DBC_RECVER TIMESTAMP NOT NULL,
-			DBC_REFNUM char(29) NOT NULL,
-			DBC_KEYWORDS nvarchar(255) NOT NULL,
-			[PAY_EntityRef] [CHAR](29) NOT NULL,
-			[PAY_BankName] [NVARCHAR](255) NOT NULL,
-			[PAY_BranchName] [NVARCHAR](255) NOT NULL,
-			[PAY_BranchCode] [NVARCHAR](15) NOT NULL,
-			[PAY_BankAccountNumber] [NVARCHAR](64) NOT NULL
-		CONSTRAINT [PK_PayeeProfiles] PRIMARY KEY CLUSTERED ([DBC_REFNUM] ASC),
-		CONSTRAINT [UNX_PayeeProfiles_Entity] UNIQUE NONCLUSTERED (PAY_EntityRef),
-		CONSTRAINT [CK_PayeeProfiles_RefNumber] CHECK (DBC_REFNUM LIKE 'PAY%'),
-		CONSTRAINT [CK_PayeeProfiles_BankName] CHECK  ((RTRIM(LTRIM(PAY_BankName)) = PAY_BankName AND DATALENGTH(PAY_BankName)>(0))),
-		CONSTRAINT [CK_PayeeProfiles_BranchName] CHECK  ((RTRIM(LTRIM([PAY_BranchName])) = [PAY_BranchName] AND DATALENGTH([PAY_BranchName])>(0))),
-		CONSTRAINT [CK_PayeeProfiles_BranchCode] CHECK  ((RTRIM(LTRIM([PAY_BranchCode])) = [PAY_BranchCode] AND DATALENGTH([PAY_BranchCode])>(0))),
-		CONSTRAINT [CK_PayeeProfiles_BankAccountNumber] CHECK  ((RTRIM(LTRIM([PAY_BankAccountNumber])) = [PAY_BankAccountNumber] AND DATALENGTH([PAY_BankAccountNumber])>(0)))
-		)
+```sql
+CREATE TABLE ent.PayeeProfiles(
+	DBC_UNIQ_NUM int IDENTITY(1,1) NOT NULL,
+	DBC_RECVER TIMESTAMP NOT NULL,
+	DBC_REFNUM char(29) NOT NULL,
+	DBC_KEYWORDS nvarchar(255) NOT NULL,
+	[PAY_EntityRef] [CHAR](29) NOT NULL,
+	[PAY_BankName] [NVARCHAR](255) NOT NULL,
+	[PAY_BranchName] [NVARCHAR](255) NOT NULL,
+	[PAY_BranchCode] [NVARCHAR](15) NOT NULL,
+	[PAY_BankAccountNumber] [NVARCHAR](64) NOT NULL
+	CONSTRAINT [PK_PayeeProfiles] PRIMARY KEY CLUSTERED ([DBC_REFNUM] ASC),
+	CONSTRAINT [UNX_PayeeProfiles_Entity] UNIQUE NONCLUSTERED (PAY_EntityRef),
+	CONSTRAINT [CK_PayeeProfiles_RefNumber] CHECK (DBC_REFNUM LIKE 'PAY%'),
+	CONSTRAINT [CK_PayeeProfiles_BankName] CHECK  ((RTRIM(LTRIM(PAY_BankName)) = PAY_BankName AND DATALENGTH(PAY_BankName)>(0))),
+	CONSTRAINT [CK_PayeeProfiles_BranchName] CHECK  ((RTRIM(LTRIM([PAY_BranchName])) = [PAY_BranchName] AND DATALENGTH([PAY_BranchName])>(0))),
+	CONSTRAINT [CK_PayeeProfiles_BranchCode] CHECK  ((RTRIM(LTRIM([PAY_BranchCode])) = [PAY_BranchCode] AND DATALENGTH([PAY_BranchCode])>(0))),
+	CONSTRAINT [CK_PayeeProfiles_BankAccountNumber] CHECK  ((RTRIM(LTRIM([PAY_BankAccountNumber])) = [PAY_BankAccountNumber] AND DATALENGTH([PAY_BankAccountNumber])>(0)))
+)
+```
 
 **It is required to use Camel Casing to name SQL objects** except of _standard columns_ and first 3 letters of entity type identity. If any spec specifies name in wrong casing it should be updated to use Camel Casing. It is not allowed to shorten name like PolicyRef -> PolRef etc. Some Legacy objects do not follow mentioned requirements and should not be used as example.
 
 To enforce "correct" reference number in _DBC_REFNUM_ columns _Check Constraint_ should be added:
 
-    ALTER TABLE [fac].[Categories]  (([DBC_REFNUM] LIKE 'CTG%' AND DATALENGTH(RTRIM([DBC_REFNUM]))=DATALENGTH([DBC_REFNUM])))
-    ALTER TABLE [fac].[Categories] CHECK CONSTRAINT [CK_Categories_ReferenceNumber]
+```sql
+ALTER TABLE [fac].[Categories]  (([DBC_REFNUM] LIKE 'CTG%' AND DATALENGTH(RTRIM([DBC_REFNUM]))=DATALENGTH([DBC_REFNUM])))
+ALTER TABLE [fac].[Categories] CHECK CONSTRAINT [CK_Categories_ReferenceNumber]
+```
 
 It is required to add _Check Constraint_ to not allow a text column to have trailing/leading white spaces:
 
+```sql
     ALTER TABLE [fac].[Categories]  WITH CHECK ADD  CONSTRAINT [CK_Categories_NO_Spaces] CHECK  ((DATALENGTH(RTRIM([CTG_CategoryDescription]))=DATALENGTH([CTG_CategoryDescription]))))
     ALTER TABLE [fac].[Categories] CHECK CONSTRAINT [CK_Categories_NO_Spaces]
+```
 
 Stored Procedures and Functions should have comments that indicate that _InnoSys_ is creator of an item. Usually it means other vendors are not allowed to introduce changes to this functionality without approval from _InnoSys_:
 
-    -- =============================================
-    -- Author:      Innosys
-    -- Create date: 31 Jan 2012
-    -- =============================================
-    ALTER PROCEDURE [bnd].[GCBeneficiaryAndExpiryDateReport]
-    AS
-    BEGIN
-    ...
-    END
+```sql
+-- =============================================
+-- Author:      Innosys
+-- Create date: 31 Jan 2012
+-- =============================================
+ALTER PROCEDURE [bnd].[GCBeneficiaryAndExpiryDateReport]
+AS
+BEGIN
+...
+END
+```
 
 _InnoSys_ is responsible to keep all existing database functionality consistent independent who is owner of the functionality. In cases when it is not possible (changes in database does not allow to do so), _InnoSys_ has to notify owners about broken changes.
