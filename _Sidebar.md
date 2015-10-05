@@ -16,6 +16,7 @@
 ***
 
 * [User Roles] (https://github.com/Roman-Didenko/Marshall/wiki/User-Roles)
+* [Settings] (https://github.com/Roman-Didenko/Marshall/wiki/Settings)
 * [Workflow (Application)] (https://github.com/Roman-Didenko/Marshall/wiki/Workflow)
  * [Application Type Provider] (https://github.com/Roman-Didenko/Marshall/wiki/Application-Type-Provider)
 
