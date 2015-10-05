@@ -1,19 +1,36 @@
 Marshall provides ability to store serialized settings in *defn.SETTINGS* table.
 To create new settings next actions should be done:
+
 * generate new Settings reference number (starts with 'SET'); 
-* implement settings class:
+
+* implement settings class data container:
+ * add class to a relevant *BusinessEntities* project. Preferred class namespace to end with .Xml to stress the class is for xml data serialization;
+ * class should be XML serializable;
+ * class should be decorated *DataClass* attribute and specify Setting class type full name;
+ * class should be decorated *[SerializationType(SerializationTypes.Xml)]* attribute;
+
+* implement setting class:
  * add class to a relevant *BusinessEntities* project
- * class should be WCF serializable (DataContract and DataMember attributes should be specified). 
- * class has to implement validation with validation attributes same way as it is done for *Business Entities*;
- * class should be decorated with *SettingData* attribute and contain generated settings ref number and a flag that shows whether settings can be cached (almost all settings can be cashed, so almost always true should be specified);
+ * class should inherit from *EditableDataClass* and implement changes tracking same way as it is done for [Business Entities] (https://github.com/Roman-Didenko/Marshall/wiki/Editable-Business-Entity);
+ * class should be WCF serializable (be decorated with *DataContract* and *DataMember* attributes);
+ * class has to implement validation with validation attributes same way as it is done for [Business Entities] (https://github.com/Roman-Didenko/Marshall/wiki/Data-Validation);
+ * class should be decorated with *SettingData* attribute and contain generated settings ref number, should be marked as cash-able (almost all settings can be cashed, so almost always true should be specified);
  * decorate settings class properties with *DisplayName* and *Category* attribute that would be used by *Property View* control to group data by Category and Display property friendly name;
- * as an example *ApplicationSettings* class can be used;
+ * decorate settings class with *XmlDataClass* attribute and specify correspondent settings class data container type;
+ * as an example *DashboardSettings* class can be used;
+
+**Trade Credit does not support data containers and only one 'WCF' settings class with validation should be implemented. Class should not track own changes as resulted serialization xml should not be over complicated. Check LombardContactSettings class as an example.**
+
 * add record to *defn.SETTINGS* table:
- * specify settings generated ref number in DBC_REFNUM column
- * specify settings name in SET_NAME column
- * specify full .Net settings class type name in SET_TYPE column
- * specify serialized default settings in SET_XML column
- * 
+ * specify settings generated ref number in DBC_REFNUM column;
+ * specify settings name in SET_NAME column;
+ * specify full .Net settings class type name in SET_TYPE column;
+ * specify serialized default settings in SET_XML column;
+ * if required specify a Role a user must have to edit the role.
+
+> In practice, the column can be left null first, then settings can be edited and saved within Marshall and resulted saved xml text can be added to the script
+
+Insert script example:
 
 ```sql
 
@@ -36,6 +53,5 @@ VALUES  ('SETw150225213342ROMAN00000000'  -- DBC_REFNUM - char(29)
          )
 
 ```
-Data can 
 
-Settings are part of static data and can be 
+Settings can be edited in Marshall UI, Management plugin, Settings view.
