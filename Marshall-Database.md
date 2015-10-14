@@ -39,7 +39,20 @@ CREATE TABLE ent.PayeeProfiles(
 )
 ```
 
-**It is required to use Camel Casing to name SQL objects** except of _standard columns_ and first 3 letters of entity type identity. If any spec specifies name in wrong casing it should be updated to use Camel Casing. It is not allowed to shorten name like PolicyRef -> PolRef etc. Some Legacy objects do not follow mentioned requirements and should not be used as example.
+# **It is mandatory to specify explicit names for created sql objects like CONSTRAINTS to be able to drop them on every SQL Server by the name. Next is prohibited:**
+
+```sql
+
+CREATE TABLE [ivd].[IntegerationTypes](
+...
+	[INT_ReportName] [nvarchar](50) NOT NULL DEFAULT ('Unspecified'),
+...
+
+```
+
+# It is not recommended to use default values for columns: column values should explicitly be specified on insert. This way we can be sure after new column is added to a table any unattended 'insert' script will fail and show us a problem without data corruption. Only in exceptional cases when it is not possible to avoid default values it is allowed to script default value constraint.
+
+# **It is required to use Camel Casing to name SQL objects** except of _standard columns_ and first 3 letters of entity type identity. If any spec specifies name in wrong casing it should be updated to use Camel Casing. It is not allowed to shorten name like PolicyRef -> PolRef etc. Some Legacy objects do not follow mentioned requirements and should not be used as example.
 
 To enforce "correct" reference number in _DBC_REFNUM_ columns _Check Constraint_ should be added:
 
