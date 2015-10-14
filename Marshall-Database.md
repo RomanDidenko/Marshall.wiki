@@ -39,7 +39,7 @@ CREATE TABLE ent.PayeeProfiles(
 )
 ```
 
-# **It is mandatory to specify explicit names for created sql objects like CONSTRAINTS to be able to drop them on every SQL Server by the name. Next is prohibited:**
+* **It is mandatory to specify explicit names for created sql objects like CONSTRAINTS to be able to drop them on every SQL Server by the name. Next is prohibited:**
 
 ```sql
 
@@ -50,25 +50,38 @@ CREATE TABLE [ivd].[IntegerationTypes](
 
 ```
 
-# It is not recommended to use default values for columns: column values should explicitly be specified on insert. This way we can be sure after new column is added to a table any unattended 'insert' script will fail and show us a problem without data corruption. Only in exceptional cases when it is not possible to avoid default values it is allowed to script default value constraint.
+* It is not recommended to use default values for columns: column values should explicitly be specified on insert. This way we can be sure after new column is added to a table any unattended 'insert' script will fail and show us a problem without data corruption. Only in exceptional cases when it is not possible to avoid default values it is allowed to script default value constraint.
 
-# **It is required to use Camel Casing to name SQL objects** except of _standard columns_ and first 3 letters of entity type identity. If any spec specifies name in wrong casing it should be updated to use Camel Casing. It is not allowed to shorten name like PolicyRef -> PolRef etc. Some Legacy objects do not follow mentioned requirements and should not be used as example.
+* **It is required to use Camel Casing to name SQL objects** except of _standard columns_ and first 3 letters of entity type identity. If any spec specifies name in wrong casing it should be updated to use Camel Casing. It is not allowed to shorten name like PolicyRef -> PolRef etc. Some Legacy objects do not follow mentioned requirements and should not be used as example.
 
-To enforce "correct" reference number in _DBC_REFNUM_ columns _Check Constraint_ should be added:
-
-```sql
-ALTER TABLE [fac].[Categories]  (([DBC_REFNUM] LIKE 'CTG%' AND DATALENGTH(RTRIM([DBC_REFNUM]))=DATALENGTH([DBC_REFNUM])))
-ALTER TABLE [fac].[Categories] CHECK CONSTRAINT [CK_Categories_ReferenceNumber]
-```
-
-It is required to add _Check Constraint_ to not allow a text column to have trailing/leading white spaces:
+* To enforce "correct" reference number in _DBC_REFNUM_ columns _Check Constraint_ should be added:
 
 ```sql
-    ALTER TABLE [fac].[Categories]  WITH CHECK ADD  CONSTRAINT [CK_Categories_NO_Spaces] CHECK  ((DATALENGTH(RTRIM([CTG_CategoryDescription]))=DATALENGTH([CTG_CategoryDescription]))))
-    ALTER TABLE [fac].[Categories] CHECK CONSTRAINT [CK_Categories_NO_Spaces]
+ALTER TABLE [fac].[Categories]  ([DBC_REFNUM] LIKE 'CTG%')
 ```
 
-Stored Procedures and Functions should have comments that indicate that _InnoSys_ is creator of an item. Usually it means other vendors are not allowed to introduce changes to this functionality without approval from _InnoSys_:
+* _DBC_REFNUM_ column should have clustered index:
+
+```sql
+CONSTRAINT [PK_PayeeProfiles] PRIMARY KEY CLUSTERED ([DBC_REFNUM] ASC),
+```
+
+* It is required to add _Check Constraint_ to not allow a text column to have trailing/leading white spaces:
+
+```sql
+ALTER TABLE [fac].[Categories]  WITH CHECK ADD  CONSTRAINT [CK_Categories_NO_Spaces] CHECK  ((DATALENGTH(RTRIM(LTRIM([CTG_CategoryDescription])))=DATALENGTH([CTG_CategoryDescription]))))
+ALTER TABLE [fac].[Categories] CHECK CONSTRAINT [CK_Categories_NO_Spaces]
+```
+
+* To is required to add unique index to the columns that should not have duplicated names.
+
+```sql
+
+CONSTRAINT [UNX_PayeeProfiles_Entity] UNIQUE NONCLUSTERED (PAY_EntityRef),
+
+```
+
+* Stored Procedures and Functions should have comments that indicate that _InnoSys_ is creator of an item. Usually it means other vendors are not allowed to introduce changes to this functionality without approval from _InnoSys_:
 
 ```sql
 -- =============================================
