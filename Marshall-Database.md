@@ -31,7 +31,7 @@ CREATE TABLE ent.PayeeProfiles(
 	[PAY_BankAccountNumber] [NVARCHAR](64) NOT NULL
 	CONSTRAINT [PK_PayeeProfiles] PRIMARY KEY CLUSTERED ([DBC_REFNUM] ASC),
 	CONSTRAINT [UNX_PayeeProfiles_Entity] UNIQUE NONCLUSTERED (PAY_EntityRef),
-	CONSTRAINT [CK_PayeeProfiles_RefNumber] CHECK (DBC_REFNUM LIKE 'PAY%'),
+	CONSTRAINT [CK_PayeeProfiles_RefNumber] CHECK (DBC_REFNUM LIKE 'PAY%' AND DATALENGTH(RTRIM(DBC_REFNUM)) = DATALENGTH(DBC_REFNUM)),
 	CONSTRAINT [CK_PayeeProfiles_BankName] CHECK  ((RTRIM(LTRIM(PAY_BankName)) = PAY_BankName AND DATALENGTH(PAY_BankName)>(0))),
 	CONSTRAINT [CK_PayeeProfiles_BranchName] CHECK  ((RTRIM(LTRIM([PAY_BranchName])) = [PAY_BranchName] AND DATALENGTH([PAY_BranchName])>(0))),
 	CONSTRAINT [CK_PayeeProfiles_BranchCode] CHECK  ((RTRIM(LTRIM([PAY_BranchCode])) = [PAY_BranchCode] AND DATALENGTH([PAY_BranchCode])>(0))),
@@ -57,13 +57,13 @@ CREATE TABLE [ivd].[IntegerationTypes](
 * To enforce "correct" reference number in _DBC_REFNUM_ columns _Check Constraint_ should be added:
 
 ```sql
-ALTER TABLE [fac].[Categories]  ([DBC_REFNUM] LIKE 'CTG%')
+CONSTRAINT [CK_PayeeProfiles_RefNumber] CHECK (DBC_REFNUM LIKE 'PAY%' AND DATALENGTH(RTRIM(DBC_REFNUM)) = DATALENGTH(DBC_REFNUM))
 ```
 
 * _DBC_REFNUM_ column should have clustered index:
 
 ```sql
-CONSTRAINT [PK_PayeeProfiles] PRIMARY KEY CLUSTERED ([DBC_REFNUM] ASC),
+CONSTRAINT [PK_PayeeProfiles] PRIMARY KEY CLUSTERED ([DBC_REFNUM] ASC)
 ```
 
 * It is required to add _Check Constraint_ to not allow a text column to have trailing/leading white spaces:
