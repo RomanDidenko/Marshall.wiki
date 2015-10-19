@@ -27,6 +27,12 @@
 
 ***
 
+* Support
+ * [Trade Credit] (https://github.com/Roman-Didenko/Marshall/wiki/Trade-Credit-Support)
+  * [Risk Rate Import] (https://github.com/Roman-Didenko/Marshall/wiki/Risk-Rate-Import)
+
+***
+
 * How To  
   * [Expose cached dictionary of entities on service side](https://github.com/Roman-Didenko/Marshall/wiki/How-to-make-dictionary-data-available-on-service-side)
   * [Cache entities on Marshall UI side](https://github.com/Roman-Didenko/Marshall/wiki/How-to-make-available-some-Entities-in-the-Static-Data-Service)
