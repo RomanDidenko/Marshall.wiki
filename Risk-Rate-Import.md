@@ -9,6 +9,7 @@
  * in first row, column A and B, column headers **Debtor_Unique_Number** and **KI_Score**
  * in column A - debtor DBC_UNIQ_NUM
  * in column B - Risk Rate from 0 to 9 or 91
+ * be sure any cells in spreadsheet that does not contain data or header title have no values, even spaces can cause issues
 There is example xls data file: RiskRatesImport\Configuration\**DataTemplate.xlsx**
 5. Start SSIS package: RiskRatesImport\**Package.dtsx**
 6. On Configurations section add configuration edited above (Configuration.dtsConfig file)
