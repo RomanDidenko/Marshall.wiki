@@ -29,7 +29,7 @@
 
 * Support
  * [Trade Credit] (https://github.com/Roman-Didenko/Marshall/wiki/Trade-Credit-Support)
-  * [Risk Rate Import] (https://github.com/Roman-Didenko/Marshall/wiki/Risk-Rate-Import)
+   * [Risk Rate Import] (https://github.com/Roman-Didenko/Marshall/wiki/Risk-Rate-Import)
 
 ***
 
