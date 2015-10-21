@@ -60,6 +60,7 @@ The attribute provides multi-level validation result (_CompositeValidationResult
             [DatesRange(MinimumDate = "01-01-1990", RestrictMaximumDateToCurrentDate = true)]
             public DateTime? AccountOpenDate { get; set; }
 
+*   _NumberMinimumValueAttribute_ - validates number for minimum value;
 *   _EmailAddressValidatorAttribute_ - validates email address according to email address specification;
 *   _PastDateAttribute_ - checks if date is in the past;
 *   _PhoneNumberValidatorAttribute_ - validates telephone/fax number that can be used by _Communication Management Service_;
