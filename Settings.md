@@ -17,8 +17,7 @@ To create new settings next actions should be done:
  * class has to implement validation with validation attributes same way as it is done for [Business Entities] (https://github.com/Roman-Didenko/Marshall/wiki/Data-Validation);
  * class should be decorated with *SettingData* attribute and contain generated settings ref number, should be marked as cash-able (almost all settings can be cashed, so almost always true should be specified);
  * decorate settings class properties with *DisplayName* and *Category* attribute that would be used by *Property View* control to group data by Category and Display property friendly name;
- * decorate settings class with *XmlDataClass* attribute and specify correspondent settings class data container type;
- * as an example *DashboardSettings* class can be used;
+ * decorate settings class with *XmlDataClass* attribute and specify correspondent settings class data type;
 
 For example check *DashboardSettings* classes implementation on Surety project
 
