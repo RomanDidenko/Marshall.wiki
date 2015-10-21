@@ -1,13 +1,14 @@
 Marshall provides ability to store serialized settings in *defn.SETTINGS* table.
+
 To create new settings next actions should be done:
 
 * generate new Settings reference number (starts with 'SET'); 
 
-* implement settings class data container:
+* implement settings data class:
  * add class to a relevant *BusinessEntities* project. Preferred class namespace to end with .Xml to stress the class is for xml data serialization;
  * class should be XML serializable;
- * class should be decorated *DataClass* attribute and specify Setting class type full name;
- * class should be decorated *[SerializationType(SerializationTypes.Xml)]* attribute;
+ * class should be decorated with *DataClass* attribute and specify type of correspondent setting class;
+ * class should be decorated with *[SerializationType(SerializationTypes.Xml)]* attribute;
 
 * implement setting class:
  * add class to a relevant *BusinessEntities* project
@@ -18,6 +19,8 @@ To create new settings next actions should be done:
  * decorate settings class properties with *DisplayName* and *Category* attribute that would be used by *Property View* control to group data by Category and Display property friendly name;
  * decorate settings class with *XmlDataClass* attribute and specify correspondent settings class data container type;
  * as an example *DashboardSettings* class can be used;
+
+For example check *DashboardSettings* classes implementation on Surety project
 
 **Trade Credit does not support data containers and only one 'WCF' settings class with validation should be implemented. Class should not track own changes as resulted serialization xml should not be over complicated. Check LombardContactSettings class as an example.**
 
