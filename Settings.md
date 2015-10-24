@@ -56,4 +56,28 @@ VALUES  ('SETw150225213342ROMAN00000000'  -- DBC_REFNUM - char(29)
 
 ```
 
-Settings can be edited in Marshall UI, Management plugin, Settings view.
+* register settings class (not settings data class) in known types for static data in ServicesKnownTypesConfiguration.config file:
+
+```
+<serviceContract type="Lombard.InfrastructureService.Contracts.ServiceContracts.IStaticDataService, Lombard.InfrastructureService.Contracts">
+	<knownTypes>
+        ...
+
+        <!--Settings-->
+		<knownType type="Lombard.ManagementService.BusinessEntities.Setting, Lombard.ManagementService.BusinessEntities"/>
+		<knownType type="Lombard.ManagementService.BusinessEntities.Dashboard.DashboardSettings, Lombard.ManagementService.BusinessEntities"/>
+        [Put new known settings types here]
+        
+        ...
+	</knownTypes>
+</serviceContract>
+```
+
+* access settings with business context:
+
+```cs
+var setting = BusinessContext.GetService<DashboardSettings>();
+```
+Be sure settings class type and not settings data class is provided into BusinessContext.GetService method.
+
+* Settings can be edited in Marshall UI, Management plugin, Settings view.
