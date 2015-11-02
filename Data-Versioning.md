@@ -2,6 +2,7 @@ To be able to load dataset only in case of changes, data records provide data re
 
 _EntitySetInfo_ class structure:
 
+```C#
         public struct EntitySetInfo
         {
             public EntitySetInfo(long? version, int recordsNumber)
@@ -16,15 +17,18 @@ _EntitySetInfo_ class structure:
             public int RecordsNumber { get; set; }
             ...
         }
+```
 
 In case of complex entity class that can depend on data from few database tables, class can override _EntitySetInfo GetVersionInfo()_ method to provide version info that should contain _Version_ that is the maximum version of entities in the graph of objects, _RecordsNumber_ should be total number of entities in the graph of objects. For example _RemoteUser_ class has next implementation:
 
+```C#
             public override EntitySetInfo GetVersionInfo()
             {
                 return base.GetVersionInfo() 
                     + this.PolicyRemoteUserAccessItems.GetVersionInfo() 
                     + this.FacilityRemoteUserAccessItems.GetVersionInfo();
             }
+```
 
 In case if entity data is dependent on other entities that are not presented in entity class, correct record version should be passed into entity constructor and should include information about related entities.
 For example some profile entity has Name property that should be initialized with Business Entity Name. Profile entity does not store whole Business Entity information. On profile entity initialization correspondent Business Entity Name is load from database and assigned to profile. To be sure cashed profile entity has up to date name, its record version should take into account Business Entity name as well: 
