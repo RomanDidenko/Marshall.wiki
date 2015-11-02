@@ -1,7 +1,18 @@
 ##What is Static Data?
-Marshall System uses caches of rarely modified data on service and client sides. Such caches are referred to as Static Data.
-Data can be treated as static if limited number of support users can modify data, data modifications happens from time to time and do not result in significant data increase in a time.
+Marshall System uses many types of data that is rarely modified, but often used. Such data is referred to as _Static Data_.
+
+When deciding whether to treat data as static data, consider the following:
+
+* Is the data only rarely modified (or not at all)? Frequently modified data, or data that can be modified by any user, should not be treated as static data. Nonetheless, static data does not have to be strictly _read only_.
+* Is the amount of data small, with little chance of increasing significantly over time?
+
+If both of the above are true, then the data should be treated as static data. In cases of doubt, it is up to the discretion of the developer to decide whether to treat such data as static or not.
+
+Static data is loaded automatically whenever a user starts Marshall. Normally, this is sufficient. In cases where a refresh is necessary, a user (or developer) can request a fresh copy of static data at any time by clicking the Refresh Static Data button located at the top left corner of the Marshall window.
+
 ![](ReloadStaticData.png)
+
+To prevent having to load all static data every time Marshall starts, a local cache of this data is stored on every user's machine. When loading or reloading static data, the cached data is compared to the latest static data available on the server, and only static data that has changed is returned to the user.
 
 ##Good and bad examples
 
