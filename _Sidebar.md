@@ -10,6 +10,7 @@
  * [Data Validation][Data-Validation]
  * [Tracking Collections][Tracking-Collections]
 * [Static Data] (https://github.com/Roman-Didenko/Marshall/wiki/Static-Data)
+ * [Adding New Static Data] (https://github.com/Roman-Didenko/Marshall/wiki/Tutorial:-Adding-new-Static-Data-entities-to-Marshall)
 * [Business Context](https://github.com/Roman-Didenko/Marshall/wiki/Business-Context)
 * [Marshall UI](https://github.com/Roman-Didenko/Marshall/wiki/Marshall-UI)
 
