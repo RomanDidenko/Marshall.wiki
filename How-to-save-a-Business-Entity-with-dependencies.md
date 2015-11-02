@@ -1,3 +1,5 @@
+**This article is a work in progress. The article submitter may also have been rushed for time. You can help the wiki by editing the hell out of it.**
+
 To implement entity loading and saving next example can be used:
 
         [Export(typeof(WordingTemplateManager))]
