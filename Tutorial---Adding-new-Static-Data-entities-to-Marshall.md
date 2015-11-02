@@ -1,7 +1,7 @@
-This page provides a step-by-step tutorial on adding new static data entities to Marshall. Once set up, this static data can be retrieved using the _BusinessContext_ static class. Before following this guide, be sure to read the [introduction to Static Data page](../Static-Data).
+This page provides a step-by-step tutorial on adding new static data entities to Marshall. Once set up, this static data can be retrieved using the _BusinessContext_ static class. Before following this guide, be sure to read the [introduction to Static Data page](Static-Data).
 
 ## Database considerations
-The first step of adding a new type of static data is the creation of new tables in the database. Static data tables follow the same naming conventions, rules, constraints and best practices as other tables in the Surety_Marshall database. Please see the [Marshall Database](../Marshall-Database) page for more information. 
+The first step of adding a new type of static data is the creation of new tables in the database. Static data tables follow the same naming conventions, rules, constraints and best practices as other tables in the Surety_Marshall database. Please see the [Marshall Database](Marshall-Database) page for more information. 
 
 ## Implementation on the client and server
 
