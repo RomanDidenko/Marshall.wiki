@@ -8,7 +8,7 @@ When deciding whether to treat data as static data, consider the following:
 
 If both of the above are true, then the data should be treated as static data. In cases of doubt, it is up to the discretion of the developer to decide whether to treat such data as static or not.
 
-Static data is loaded automatically whenever a user starts Marshall. Normally, this is sufficient. In cases where a refresh is necessary, a user (or developer) can request a fresh copy of static data at any time by clicking the Refresh Static Data button located at the top left corner of the Marshall window.
+Static data is loaded automatically whenever a user starts Marshall. Normally, this is sufficient. In cases where a refresh is necessary, a user (or developer) can request a fresh copy of static data at any time by clicking the Reload Static Data button located at the top left corner of the Marshall window.
 
 ![](ReloadStaticData.png)
 
