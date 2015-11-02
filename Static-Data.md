@@ -40,4 +40,4 @@ Finally, the following can be considered questionable usage of static data:
 ##Using Static Data
 Static Data can be accessed on service and client side with [BusinessContext] (https://github.com/Roman-Didenko/Marshall/wiki/Business-Context)
 
-To implement entities loading from database, caching them on client and service side, to make dictionary data available via the [*BusinessContext*] (https://github.com/Roman-Didenko/Marshall/wiki/Business-Context) a developer should follow the steps described [here] (https://github.com/Roman-Didenko/Marshall/wiki/How-to-make-available-some-Entities-in-the-Static-Data-Service).
+To implement new static data, including loading entities from database, caching them on both the client and service side, and making the data available via the [*BusinessContext*] (https://github.com/Roman-Didenko/Marshall/wiki/Business-Context) a developer should follow the steps described in [the Adding New Static Data Tutorial page] (https://github.com/Roman-Didenko/Marshall/wiki/Tutorial---Adding-new-Static-Data-entities-to-Marshall).
