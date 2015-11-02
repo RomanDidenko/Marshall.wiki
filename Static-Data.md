@@ -1,6 +1,7 @@
 ##What is Static Data?
 Marshall System uses caches of rarely modified data on service and client sides. Such caches are referred to as Static Data.
 Data can be treated as static if limited number of support users can modify data, data modifications happens from time to time and do not result in significant data increase in a time.
+![](ReloadStaticData.png)
 
 ##Good and bad examples
 
