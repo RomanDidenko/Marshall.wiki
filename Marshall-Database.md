@@ -28,18 +28,18 @@ CREATE TABLE ent.PayeeProfiles(
 	[PAY_BankName] [NVARCHAR](255) NOT NULL,
 	[PAY_BranchName] [NVARCHAR](255) NOT NULL,
 	[PAY_BranchCode] [NVARCHAR](15) NOT NULL,
-	[PAY_BankAccountNumber] [NVARCHAR](64) NOT NULL
+	[PAY_BankAccountNumber] [NVARCHAR](64) NOT NULL,
 	CONSTRAINT [PK_PayeeProfiles] PRIMARY KEY CLUSTERED ([DBC_REFNUM] ASC),
 	CONSTRAINT [UNX_PayeeProfiles_Entity] UNIQUE NONCLUSTERED (PAY_EntityRef),
 	CONSTRAINT [CK_PayeeProfiles_RefNumber] CHECK (DBC_REFNUM LIKE 'PAY%' AND DATALENGTH(RTRIM(DBC_REFNUM)) = DATALENGTH(DBC_REFNUM)),
-	CONSTRAINT [CK_PayeeProfiles_BankName] CHECK  ((RTRIM(LTRIM(PAY_BankName)) = PAY_BankName AND DATALENGTH(PAY_BankName)>(0))),
-	CONSTRAINT [CK_PayeeProfiles_BranchName] CHECK  ((RTRIM(LTRIM([PAY_BranchName])) = [PAY_BranchName] AND DATALENGTH([PAY_BranchName])>(0))),
-	CONSTRAINT [CK_PayeeProfiles_BranchCode] CHECK  ((RTRIM(LTRIM([PAY_BranchCode])) = [PAY_BranchCode] AND DATALENGTH([PAY_BranchCode])>(0))),
-	CONSTRAINT [CK_PayeeProfiles_BankAccountNumber] CHECK  ((RTRIM(LTRIM([PAY_BankAccountNumber])) = [PAY_BankAccountNumber] AND DATALENGTH([PAY_BankAccountNumber])>(0)))
+	CONSTRAINT [CK_PayeeProfiles_BankName] CHECK ((RTRIM(LTRIM(PAY_BankName)) = PAY_BankName AND DATALENGTH(PAY_BankName)>(0))),
+	CONSTRAINT [CK_PayeeProfiles_BranchName] CHECK ((RTRIM(LTRIM([PAY_BranchName])) = [PAY_BranchName] AND DATALENGTH([PAY_BranchName])>(0))),
+	CONSTRAINT [CK_PayeeProfiles_BranchCode] CHECK ((RTRIM(LTRIM([PAY_BranchCode])) = [PAY_BranchCode] AND DATALENGTH([PAY_BranchCode])>(0))),
+	CONSTRAINT [CK_PayeeProfiles_BankAccountNumber] CHECK ((RTRIM(LTRIM([PAY_BankAccountNumber])) = [PAY_BankAccountNumber] AND DATALENGTH([PAY_BankAccountNumber])>(0)))
 )
 ```
 
-* **It is mandatory to specify explicit names for created sql objects like CONSTRAINTS to be able to drop them on every SQL Server by the name. Next is prohibited:**
+* **It is mandatory to specify explicit names for created SQL objects like CONSTRAINTS to be able to drop them on every SQL Server by the name. The following is prohibited:**
 
 ```sql
 
