@@ -1,5 +1,5 @@
-Marshall System uses cashes of rarely modified data on service and client sides. Such cashes named Static Data.
-A data can be treated as static if limited number of support users can modify data, data modifications happens from time to time and do not result in significant data increase in a time.
+Marshall System uses caches of rarely modified data on service and client sides. Such caches named Static Data.
+Data can be treated as static if limited number of support users can modify data, data modifications happens from time to time and do not result in significant data increase in a time.
 
 Examples of static data:
 
