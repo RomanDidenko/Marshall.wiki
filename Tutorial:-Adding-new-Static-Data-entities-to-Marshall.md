@@ -1,11 +1,11 @@
-This page provides a step-by-step tutorial on adding new static data entities to Marshall. Once set up, this static data can be retrieved using the _BusinessContext_ static class. Before following this guide, be sure to read the introduction to Static Data page.
+This page provides a step-by-step tutorial on adding new static data entities to Marshall. Once set up, this static data can be retrieved using the _BusinessContext_ static class. Before following this guide, be sure to read the [introduction to Static Data page](../Static-Data).
 
 ## Database considerations
-The first step of adding a new type of static data is the creation of new tables in the database. Static data tables follow the same naming conventions, rules, constraints and best practices as other tables in the Surety_Marshall database. Please see the page dedicated to this for more information. 
+The first step of adding a new type of static data is the creation of new tables in the database. Static data tables follow the same naming conventions, rules, constraints and best practices as other tables in the Surety_Marshall database. Please see the [Marshall Database](../Marshall-Database) page for more information. 
 
 ## Implementation on the client and server
 
-In the explanation below, the _BusinessProcess_ entity will be used as an example. The BusinessProcess has only a single field of data: The name of the business process. The steps to implement it as static data are as follows:
+In the explanation below, the _BusinessProcess_ entity will be used as an example. This entity has only a single field of data: The name of the business process. The steps to implement it as static data are as follows:
 
 1. Register the new static data type by adding a new member to the _EntityType_ enum, located in the _Lombard.Common_ project, under _Constants\ReferenceNumber\EntityType_. In addition, the member should have a _ShortName_ attribute that corresponds to the three letter abbreviation used when creating the database table.
 
@@ -21,6 +21,8 @@ In the explanation below, the _BusinessProcess_ entity will be used as an exampl
 **Important: For the rest of this tutorial, we will refer to this enum member as the 'Entity Type' of the new static data.**
 
 2. Create the entity class. The entity class is typically a very simple class that stores the same information as a single record in the database. This entity should contain properties that correspond to the fields of the table created earlier. Each of these properties should be marked with a [DataMember] attribute. 
+
+Entity classes are typically grouped together and placed in _BusinessEntities_ projects. Each service has its own _BusinessEntities_ project that contains the Business Entities associated with it. In our example, the _BusinessProcess_ class is located in _Lombard.FinanceService.BusinessEntities_, as it is most commonly associated with the Finance Service.
 
 It is standard practice for an entity class to inherit from _EntityBaseClass_, and implement the _IVersionedEntity_ interface. Also note how the constructors also use inheritance, together with the Entity Type defined earlier.
 
