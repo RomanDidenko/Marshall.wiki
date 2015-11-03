@@ -1,7 +1,8 @@
 **This article is a work in progress. The article submitter may also have been rushed for time. You can help the wiki by editing the hell out of it.**
 
-To implement entity loading and saving next example can be used:
+To implement entity loading and saving, the following example can be used:
 
+``` C#
         [Export(typeof(WordingTemplateManager))]
         public class WordingTemplateManager : TrackableEntityDictionaryBase<WordingTemplate, Bnd_WordingTemplate>
         {
@@ -121,3 +122,4 @@ To implement entity loading and saving next example can be used:
                 return base.Validate(entities, database, businessErrors);
             }
         }
+```
