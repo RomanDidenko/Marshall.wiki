@@ -22,25 +22,25 @@ See [Static Data topic] (https://github.com/Roman-Didenko/Marshall/wiki/Static-D
 
 To register a service(s) within *Business Context`:
 * inherit a class that implement services from `IServiceProvider` interface
-* attribute the class with _[Export(typeof(IServiceProvider))]_:
+* attribute the class with `[Export(typeof(IServiceProvider))]`:
 
 ```C#
-        [Export(typeof(IServiceProvider))]
-        public class ProductServices : IServiceProvider, IProductValidator
-        {
-            public bool ValidateProduct(Product product)
-            {
-               ...
-            }
-
-            public object GetService(Type serviceType)
-            {
-                if (serviceType == typeof(IProductValidator))
-                {
-                    return this;
-                }
-
-                return null;
-            }
+    [Export(typeof(IServiceProvider))]
+    public class ProductServices : IServiceProvider, IProductValidator
+    {
+        public bool ValidateProduct(Product product)
+        {    
+            ...
         }
+
+        public object GetService(Type serviceType)
+        {
+            if (serviceType == typeof(IProductValidator))
+            {
+                return this;
+            }
+
+            return null;
+        }
+    }
 ```
