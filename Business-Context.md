@@ -20,7 +20,7 @@ The following methods are **Deprecated** and will be removed in the near future:
 See [Static Data topic] (https://github.com/Roman-Didenko/Marshall/wiki/Static-Data) how to 'register' business entities with Business Context.
 
 
-To register a service(s) within *Business Context`:
+To register a service(s) within `BusinessContext`:
 * inherit a class that implement services from `IServiceProvider` interface
 * attribute the class with `[Export(typeof(IServiceProvider))]`:
 
