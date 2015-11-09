@@ -1,9 +1,30 @@
-Marshall database has few schemas that almost always corresponds to separate Marshall core services. For example:
+The Marshall database is divided into several schemas that almost always correspond to separate Marshall core services. The following schemas are currently used:
 
-*   _acc_ schema - _Finance Service_
-*   _ent_ schema - _Entity Servcice_
-*   _crd_ schema - _Credit Service_
-*   etc
+| Schema | Description
+|--------|--------------
+| acc    | Finance Service
+| bnd    | Bond Service
+| cal    | Calendar Service
+| claim  | Claims Service
+| crd    | Credit Service
+| data   | Miscellaneous Data
+| defn   | Definitions
+| ent    | Entity Service
+| fac    | Facility Service
+| frx    | Forex Service
+| ivd    | ???
+| log    | Marshall Logging
+| man    | Mandate Service
+| mon    | Monitoring / Watchlist
+| msg    | Messaging Service
+| pro    | Products Service
+| quote  | Quotation Service
+| rsk    | Risk Service
+| rul    | Rules
+| sng    | Sequence Number Generator
+| stm    | ???
+| usr    | User Service
+| web    | Web Services
 
 Functionality related to specific service should be implemented in correspondent database schema (tables, stored procedures, functions etc). It is important to stress that Marshall Database does not have triggers and developers are not allowed to use them.
 
@@ -11,7 +32,7 @@ Every table in database has the following set of standard columns:
 
 *   `DBC_UNIQ_NUM - int identity(1) not null`
 *   `DBC_RECVER - timestamp not null.` Also known as the record version.
-*   `DBC_REFNUM - not null, char(29)`. This column stores _Reference Numbers_ of stored entities, and should almost always be the _Clustered Primary Key_ of the table. See [Reference Number] (https://github.com/Roman-Didenko/Marshall/wiki/Reference-Number) for details).
+*   `DBC_REFNUM - not null, char(29)`. This column stores _Reference Numbers_ of stored entities, and should almost always be the _Clustered Primary Key_ of the table. See [Reference Number] (https://github.com/Roman-Didenko/Marshall/wiki/Reference-Number) for details on how to generate and manipulate reference numbers.
 *   `DBC_KEYWORDS - not null nvarchar(255)` (usually). This column has no strict requirements, but is nonetheless required and must be _not null_, even when not actually used. The column may contain any descriptive information about an entity useful to developers, but should **never** be used directly by any Marshall functionality. See the `acc.BusinessProcessTransactionFeatureTemplates` table for an example of how this column could be made useful. Otherwise, an empty string is sufficient.
 
 In addition to these columns, tables should also contain whatever other columns are needed to adequately store all information for business entities. Each of these columns should start with 3 letters that correspond to the entity type (known as the 'prefix'), followed by an underscore. The prefix is decided by the developer when the table is first created, and each entity type should have a unique prefix.
