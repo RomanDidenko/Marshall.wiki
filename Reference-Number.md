@@ -2,7 +2,7 @@ In Marshall System business entity _unique identity_ is represented by 29 symbol
 
 **CID**w**140219144457**BRIVS**247**00050
 
-*   The first 3 letters are called the _entity short name_. This determines the type of entity, since each entity has its own unique short name. The short names are defined in the Lombard.Common project, in the EntityType.cs file, and are decided by the creators of each entity type.
+*   The first 3 letters are called the _entity short name_. This determines the type of entity, since each entity has its own unique short name. The short names are defined in the `Lombard.Common` project, in the `EntityType.cs` file, and are decided by the creators of each entity type.
 *   The 4th letter indicates which system generated the reference number. At the moment, a 'w' is used for Surety and 'x' for Trade Credit. Note that older reference numbers do not have this letter.
 *   The next 12 letters form a time stamp. This time stamp indicates when the reference number was generated, and is stored in _yyMMddHHmmss_ format.
 *   The next 5 characters are the first 5 characters of a host name (Windows system) where the reference number was generated. For example, this could be the Windows computer name of a developer.
@@ -11,20 +11,23 @@ In Marshall System business entity _unique identity_ is represented by 29 symbol
 
 It is important to keep reference numbers generated in a sequence be ordered in same sequence. This prevents table page splits in SQL database.
 
+A class that is primary representation of a Business Entity, for example Bond, Surety Profile, CurrencyEntity etc, should be decorated with *ExportEntityTypeAttribute* to establish mapping between *EntityType* and its implementation. If there are multiple classes in system that represents same *EntityType*, for example Bond, BondSearchResult, BondBaseInfo, than only one of the classes should have the attribute specified. Such class should be most complete representation of entity information.
+
+## Working with Reference Numbers
 Several different parts of the Marshall System provide functionality to make working with _reference numbers_ easy:
 
-*   Marshall database:
-    *   `dbo.ReferenceNumber('EntityType, 3 letters', 'system indicator, 1 letter')` - generates a new reference number for specified entity type and system
-    *   `dbo.GetDateTimeFromReferenceNumber(ReferenceNumber)` - gets the date and time when reference number was generated
-    *   `dbo.GetDateFromReferenceNumber(ReferenceNumber)` - gets the date and time when reference number was generated
-    *   `dbo.SplitReferenceNumbers(ReferenceNumbers)` - converts provided string of reference numbers to table variable with provided reference numbers
-*   Marshall Common library (used on service and client sides) implements _ReferenceNumber_ static class that provide next functionality:
-    *   `enum EntityType` - declares entity types in system. Every enum field is decorated with _ShortName_ attribute that contains entity 3 letters unique identifier
-    *   `string GetNewRefNumber(EntityType entityType)`
-    *   `string GetShortNameByType(EntityType entityType)` - Returns the three letter short name (which correspond to the first three characters in a reference number) of the given entity type. 
-    *   `bool IsReferenceNumOfType(EntityType givenEntityType, string referenceNumber)` - Returns whether a given string is a valid reference number of the given entity type.
-    *   `string JoinForStorProcs(IEnumerable referenceNumbers)` - it is important to use this method to prepare string of references numbers that should be passed to SQL side where string would be converted to table variable with provided reference number via `dbo.SplitReferenceNumbers` table function
-    *   `EnsureValidReferenceNumber` and `EnsureValidReferenceNumbers` - Validates a string or collection of strings that represents reference numbers. The methods include an option to ignore null reference number and to validate reference number against different acceptable _Entity Types_
-    *  `GetTypeByShortName` - Returns the _Entity Type_ that corresponds to the given three letter short name. A whole reference number can be provided as argument as well.
+### Marshall database
+    *   `dbo.ReferenceNumber('EntityType (3 letters)', 'system indicator (1 letter)')` - generates a new reference number for the specified entity type and system.
+    *   `dbo.GetDateTimeFromReferenceNumber(ReferenceNumber)` - gets the date and time when the specified reference number was generated.
+    *   `dbo.GetDateFromReferenceNumber(ReferenceNumber)` - gets the date when the specified reference number was generated.
+    *   `dbo.SplitReferenceNumbers(ReferenceNumbers)` - converts the provided string of reference numbers to a table variable that contains the provided reference numbers.
 
-A class that is primary representation of a Business Entity, for example Bond, Surety Profile, CurrencyEntity etc, should be decorated with *ExportEntityTypeAttribute* to establish mapping between *EntityType* and its implementation. If there are multiple classes in system that represents same *EntityType*, for example Bond, BondSearchResult, BondBaseInfo, than only one of the classes should have the attribute specified. Such class should be most complete representation of entity information.
+### Marshall Client and Server
+*   The Marshall Common library (`Lombard.Common` project, used on service and client sides) implements the `ReferenceNumber` static class that provides the following functionality:
+    *   `enum EntityType` - declares entity types in the system. Every enum field is decorated with a `ShortName` attribute that contains the entity prefix - A 3-letter identifier unique to each entity type.
+    *   `string GetNewRefNumber(EntityType entityType)` - Generates a new reference number for the given entity type.
+    *   `string GetShortNameByType(EntityType entityType)` - Returns the entity prefix (3-letter identifier)  of the given entity type.
+    *   `bool IsReferenceNumOfType(EntityType givenEntityType, string referenceNumber)` - Returns whether a given string is a valid reference number of the given entity type.
+    *   `string JoinForStorProcs(IEnumerable referenceNumbers)` - Converts a collection of reference numbers into a single string. It is important to use this method to prepare string of reference numbers that should be passed to SQL side where string would be converted to table variable with provided reference number via `dbo.SplitReferenceNumbers` table function **-- Why? **
+    *   `EnsureValidReferenceNumber(string referenceNumber, params EntityType[] expectedEntityTypes)` and `EnsureValidReferenceNumbers(IEnumerable<string> referenceNumber, params EntityType[] expectedEntityTypes)` - Validates a single string or collection of strings that represent reference numbers. If any of the given strings are not valid reference numbers, an exception will be thrown. The methods include an option to ignore null reference numbers and to validate reference number against different acceptable _Entity Types_
+    *  `GetTypeByShortName(string shortName)` - Returns the _Entity Type_ that corresponds to the given 3-letter short name (entity prefix). A whole reference number can be provided as an argument as well.
