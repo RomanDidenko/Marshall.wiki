@@ -25,19 +25,17 @@ The following are good examples of static data:
 * Reinsurance Schedule, Treaty, Treaty Line - new data captured mostly once in a year. Amount of records will grow, but not quickly.
 * Users
 * WordingTemplates
-* etc
 
 Since the following change frequently, they should **not** be used as static data:
 * Exchange Rates
 * Contacts
 * Business Entities
 * Bonds
-* etc
 
 Finally, the following can be considered questionable usage of static data:
 * Beneficiaries - Initially there were many beneficiary profiles created and there was no indication of how this data would grow in future. Before long, hundreds of beneficiaries were added. However, this growth didn't last, and at present, the collection is quite stable but also quite large. _Any_ changes made to _any_ beneficiary related data (which includes related legal entities as well) will lead to data reloading.
 
 ##Using Static Data
-Static Data can be accessed on service and client side with [BusinessContext] (https://github.com/Roman-Didenko/Marshall/wiki/Business-Context)
+Static Data can be accessed easily on both the service and client side by using the methods provided by the [BusinessContext] (https://github.com/Roman-Didenko/Marshall/wiki/Business-Context) static class, in the `Lombard.Common` project.
 
-To implement new static data, including loading entities from database, caching them on both the client and service side, and making the data available via the [*BusinessContext*] (https://github.com/Roman-Didenko/Marshall/wiki/Business-Context) a developer should follow the steps described in [the Adding New Static Data Tutorial page] (https://github.com/Roman-Didenko/Marshall/wiki/Tutorial---Adding-new-Static-Data-entities-to-Marshall).
+To implement new static data, which includes loading entities from the database, caching them on both the client and service side, and making the data available via the [*BusinessContext*] (https://github.com/Roman-Didenko/Marshall/wiki/Business-Context), follow the steps described in [the Adding New Static Data Tutorial page] (https://github.com/Roman-Didenko/Marshall/wiki/Tutorial---Adding-new-Static-Data-entities-to-Marshall).
