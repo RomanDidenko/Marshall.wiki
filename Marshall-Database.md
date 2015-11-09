@@ -86,13 +86,13 @@ CREATE TABLE ent.PayeeProfiles(
 
 * Entity and column names should not be abbreviated or shortened, such as PolicyRef -> PolRef etc. Some legacy objects do not follow this rule, and should not be used as examples.
 
-* To enforce "correct" reference number in _DBC_REFNUM_ columns _Check Constraint_ should be added:
+* To reduce the likelihood of invalid reference numbers being saved to the database, the following _Check Constraint_ should be added to the `DBC_REFNUM` column of every table:
 
 ```sql
 CONSTRAINT [CK_PayeeProfiles_RefNumber] CHECK (DBC_REFNUM LIKE 'PAY%' AND DATALENGTH(RTRIM(DBC_REFNUM)) = DATALENGTH(DBC_REFNUM))
 ```
 
-* _DBC_REFNUM_ column should have clustered index:
+* `DBC_REFNUM` column should have clustered index:
 
 ```sql
 CONSTRAINT [PK_PayeeProfiles] PRIMARY KEY CLUSTERED ([DBC_REFNUM] ASC)
