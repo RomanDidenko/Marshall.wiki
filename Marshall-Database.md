@@ -42,10 +42,10 @@ Example of Marshall table:
 ```sql
 CREATE TABLE ent.PayeeProfiles(
     -- Standard columns
-        DBC_UNIQ_NUM int IDENTITY(1,1) NOT NULL,
-	DBC_RECVER TIMESTAMP NOT NULL,
-	DBC_REFNUM char(29) NOT NULL,
-	DBC_KEYWORDS nvarchar(255) NOT NULL,
+    DBC_UNIQ_NUM int IDENTITY(1,1) NOT NULL,
+    DBC_RECVER TIMESTAMP NOT NULL,
+    DBC_REFNUM char(29) NOT NULL,
+    DBC_KEYWORDS nvarchar(255) NOT NULL,
 
     -- Non-standard columns specific to this table
 	[PAY_EntityRef] [CHAR](29) NOT NULL,
@@ -69,7 +69,7 @@ CREATE TABLE ent.PayeeProfiles(
 )
 ```
 
-* **It is mandatory to specify explicit names for created any SQL objects, such as CONSTRAINTS. The following is prohibited, since it would create a default constraint with a random name:**
+* **It is mandatory to specify explicit names for created any SQL objects, such as CONSTRAINTS.** The following is prohibited, since it would create a default constraint with a random name. Constraints with random names, such as the default constraint shown below, are much more difficult to change or remove, and must therefore not be used.
  
  ```sql
  
@@ -79,11 +79,12 @@ CREATE TABLE ent.PayeeProfiles(
  ... 
  
  ```
- Constraints with random names, such as the default constraint shown above, are much more difficult to change or remove, and must therefore not be used.
 
-* It is not recommended to use default values for columns: column values should explicitly be specified on insert. This way we can be sure after new column is added to a table any unattended 'insert' script will fail and show us a problem without data corruption. Only in exceptional cases when it is not possible to avoid default values it is allowed to script default value constraint.
+* It is not recommended to use default values for columns. Instead, column values should be explicitly specified on insert. This way we can be sure that whenever a new column is added to a table, any older 'insert' script will fail and clearly show the issue, instead of silently corrupting data. Default value constraints are only used in exceptional cases where it is not possible to avoid default values. 
 
-* **It is required to use Camel Casing to name SQL objects** except of _standard columns_ and first 3 letters of entity type identity. If any spec specifies name in wrong casing it should be updated to use Camel Casing. It is not allowed to shorten name like PolicyRef -> PolRef etc. Some Legacy objects do not follow mentioned requirements and should not be used as example.
+* **It is required to use Camel Casing to name SQL objects** except for _standard columns_ (which predate this convention) and the entity prefix. If any specification specifies a name in using the wrong casing, it should be updated to use Camel Casing. 
+
+* Entity and column names should not be abbreviated or shortened, such as PolicyRef -> PolRef etc. Some legacy objects do not follow this rule, and should not be used as examples.
 
 * To enforce "correct" reference number in _DBC_REFNUM_ columns _Check Constraint_ should be added:
 
@@ -112,7 +113,7 @@ CONSTRAINT [UNX_PayeeProfiles_Entity] UNIQUE NONCLUSTERED (PAY_EntityRef),
 
 ```
 
-* Stored Procedures and Functions should have comments that indicate that _InnoSys_ is creator of an item. Usually it means other vendors are not allowed to introduce changes to this functionality without approval from _InnoSys_:
+* Stored Procedures and Functions should have comments that indicate that _Innosys_ is creator of an item. Usually it means other vendors are not allowed to introduce changes to this functionality without approval from _Innosys_:
 
 ```sql
 -- =============================================
@@ -126,4 +127,4 @@ BEGIN
 END
 ```
 
-_InnoSys_ is responsible to keep all existing database functionality consistent independent who is owner of the functionality. In cases when it is not possible (changes in database does not allow to do so), _InnoSys_ has to notify owners about broken changes.
+_Innosys_ is responsible to keep all existing database functionality consistent independent who is owner of the functionality. In cases when it is not possible (changes in database does not allow to do so), _Innosys_ has to notify owners about broken changes.
