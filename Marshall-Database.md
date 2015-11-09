@@ -82,7 +82,7 @@ CREATE TABLE ent.PayeeProfiles(
 
 * It is not recommended to use default values for columns. Instead, column values should be explicitly specified on insert. This way we can be sure that whenever a new column is added to a table, any older 'insert' script will fail and clearly show the issue, instead of silently corrupting data. Default value constraints are only used in exceptional cases where it is not possible to avoid default values. 
 
-* **It is required to use Camel Casing to name SQL objects** except for _standard columns_ (which predate this convention) and the entity prefix. If any specification specifies a name in using the wrong casing, it should be updated to use Camel Casing. 
+* It is required to use Camel Casing to name SQL objects except for _standard columns_ (which predate this convention) and the entity prefix. If any specification specifies a name in using the wrong casing, it should be updated to use Camel Casing. 
 
 * Entity and column names should not be abbreviated or shortened, such as PolicyRef -> PolRef etc. Some legacy objects do not follow this rule, and should not be used as examples.
 
@@ -98,14 +98,14 @@ CONSTRAINT [CK_PayeeProfiles_RefNumber] CHECK (DBC_REFNUM LIKE 'PAY%' AND DATALE
 CONSTRAINT [PK_PayeeProfiles] PRIMARY KEY CLUSTERED ([DBC_REFNUM] ASC)
 ```
 
-* It is required to add _Check Constraint_ to not allow a text column to have trailing/leading white spaces:
+* It is required to add a _Check Constraint_ to prevent a text column from having trailing/leading whitespace:
 
 ```sql
 ALTER TABLE [fac].[Categories]  WITH CHECK ADD  CONSTRAINT [CK_Categories_NO_Spaces] CHECK  ((DATALENGTH(RTRIM(LTRIM([CTG_CategoryDescription])))=DATALENGTH([CTG_CategoryDescription]))))
 ALTER TABLE [fac].[Categories] CHECK CONSTRAINT [CK_Categories_NO_Spaces]
 ```
 
-* To is required to add unique index to the columns that should not have duplicated names.
+* To is required to add a unique index to the columns that should not have duplicated values.
 
 ```sql
 
