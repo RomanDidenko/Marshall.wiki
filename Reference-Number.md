@@ -17,10 +17,13 @@ A class that is the primary representation of a Business Entity, for example Bon
 Several different parts of the Marshall System provide functionality to make working with _reference numbers_ easy:
 
 ### Marshall database
-    *   `dbo.ReferenceNumber('EntityType (3 letters)', 'system indicator (1 letter)')` - generates a new reference number for the specified entity type and system.
-    *   `dbo.GetDateTimeFromReferenceNumber(ReferenceNumber)` - gets the date and time when the specified reference number was generated.
-    *   `dbo.GetDateFromReferenceNumber(ReferenceNumber)` - gets the date when the specified reference number was generated.
-    *   `dbo.SplitReferenceNumbers(ReferenceNumbers)` - converts the provided string of reference numbers to a table variable that contains the provided reference numbers.
+
+The following functions are available for working with reference numbers on the database:
+
+ *  `dbo.ReferenceNumber('EntityType (3 letters)', 'system indicator (1 letter)')` - generates a new reference number for the specified entity type and system.
+ *  `dbo.GetDateTimeFromReferenceNumber(ReferenceNumber)` - gets the date and time when the specified reference number was generated.
+ *  `dbo.GetDateFromReferenceNumber(ReferenceNumber)` - gets the date when the specified reference number was generated.
+ *  `dbo.SplitReferenceNumbers(ReferenceNumbers)` - converts the provided string of reference numbers to a table variable that contains the provided reference numbers.
 
 ### Marshall Client and Server
 *   The Marshall Common library (`Lombard.Common` project, used on service and client sides) implements the `ReferenceNumber` static class that provides the following functionality:
