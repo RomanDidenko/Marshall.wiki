@@ -25,7 +25,7 @@ The same behavior would be achieved if `Remove` method would be used: adding and
 *   `ReplaceItem(T item, T newItem)` method performs _removing_ of specified item and _adding_ of new one as one atomic operation.
 *   `UpdateFromList(TrackingList <t>list)</t>` method replaces its items with items from provided collection and applies all the changes information tracked by provided collection.
 *   `UpdateFromList(IList <t>list)</t>` method replaces its items with items from provided collection and clean-up its change tracking information.
-*   `AccpetChanges` methods accept all the changes in trackable collection. In case of a collection with mutable items `AccpetChanges` method would be called for every item. After the method execution the collection would have `IsChanged` property equal to false.
+*   `AcceptChanges` methods accept all the changes in trackable collection. In case of a collection with mutable items `AccpetChanges` method would be called for every item. After the method execution the collection would have `IsChanged` property equal to false.
 *   `RejectChanges` method rejects changes in a collection. In case of a collection with mutable objects, collection item has to implement _RejectChanges_ interface otherwise method throw an exception.
 *   _Clone_ methods clones a collection with all its tracked changes into new collection. Items have to implement *IClonable<T> interface otherwise method throw an exception.
 
@@ -44,38 +44,38 @@ _TrackingList<T>_ implements _MarkAsNew_ method to mark current collection items
 `MarshallDatabase` class implements two methods to save data provided in tracking collections: `SaveTrackingList` and `SaveTrackingList2`. The only difference two methods have is the data type of record version row in destination table: if record version is `byte` first method should be used, if record version type is `timestamp`, class should implement `IVersionedEntity` interface and the method can be used. As an example _trade credit policy state logs_ saving can be used:
 
 ``` C#
-        private void SavePolicyStateLogs(CreditPolicyExt policy, MarshallDatabase database, Collection<BusinessError> errors)
-        {
-            if (policy.StateLogs.GetDeletedItems().Length > 0)
-            {
-                throw new InvalidOperationException("Policy States cannot be deleted.");
-            }
+private void SavePolicyStateLogs(CreditPolicyExt policy, MarshallDatabase database, Collection<BusinessError> errors)
+{
+	if (policy.StateLogs.GetDeletedItems().Length > 0)
+	{
+		throw new InvalidOperationException("Policy States cannot be deleted.");
+	}
 
-            if (policy.StateLogs.IsChanged)
-            {
-                database.SaveTrackingList2(
-                    database.Crd_PolicyStateLogs,
-                    policy.StateLogs,
-                    false,
-                    (item, databaseItem) =>
-                    {
-                        databaseItem.DBC_KEYWORDS = (policy.PolicyName + " " + item.StateReference).Truncate(255, null);
-                        databaseItem.DBC_REFNUM = item.RefNumber;
-                        databaseItem.PSL_ChangedBy = item.ChangedBy;
-                        databaseItem.PSL_ChangedDate = item.ChangedDate;
-                        databaseItem.PSL_PolicyRef = policy.RefNumber;
-                        databaseItem.PSL_PrivateNote = item.PrivateNote;
-                        databaseItem.PSL_PublicComment = item.PublicComment;
-                        databaseItem.PSL_StateRef = item.StateReference;
-                        databaseItem.PSL_EffectiveDate = item.EffectiveDate;
-                    });
+	if (policy.StateLogs.IsChanged)
+	{
+		database.SaveTrackingList2(
+			database.Crd_PolicyStateLogs,
+			policy.StateLogs,
+			false,
+			(item, databaseItem) =>
+			{
+				databaseItem.DBC_KEYWORDS = (policy.PolicyName + " " + item.StateReference).Truncate(255, null);
+				databaseItem.DBC_REFNUM = item.RefNumber;
+				databaseItem.PSL_ChangedBy = item.ChangedBy;
+				databaseItem.PSL_ChangedDate = item.ChangedDate;
+				databaseItem.PSL_PolicyRef = policy.RefNumber;
+				databaseItem.PSL_PrivateNote = item.PrivateNote;
+				databaseItem.PSL_PublicComment = item.PublicComment;
+				databaseItem.PSL_StateRef = item.StateReference;
+				databaseItem.PSL_EffectiveDate = item.EffectiveDate;
+			});
 
-                var latestState = policy.StateLogs.OrderByDescending(s => s.ChangedDate).ThenByDescending(s => s.UniqueNumber).First();
-                var dbPolicy = database.Crd_POLICIES.First(p => p.DBC_REFNUM == policy.RefNumber);
+		var latestState = policy.StateLogs.OrderByDescending(s => s.ChangedDate).ThenByDescending(s => s.UniqueNumber).First();
+		var dbPolicy = database.Crd_POLICIES.First(p => p.DBC_REFNUM == policy.RefNumber);
 
-                dbPolicy.CRL_State = latestState.RefNumber;
-            }
-        }
+		dbPolicy.CRL_State = latestState.RefNumber;
+	}
+}
 ```
 
 At the moment methods do not take into account data conflicts but it would be implemented for `SaveTrackingList2` using records version saved in timestamp column.
@@ -89,120 +89,120 @@ The methods work very well to save data that has no dependent objects. They do n
 *   Schedule has collection of Addendums and some other collections;
 
 ``` C#
-        private bool SaveCreditPolicyInsurancePeriods(CreditPolicyExt policy, MarshallDatabase database, Collection<BusinessError> errors)
-        {
-            // get Deleted Schedules and Schedules from Deleted Periods
-            var schedulesToDelete = policy.InsurancePeriods
-                .SelectMany(p => p.Schedules.GetDeletedItems())
-                .Union(policy.InsurancePeriods.GetDeletedItems().SelectMany(p => p.Schedules))
-                .Select(s => s.RefNumber)
-                .ToArray();
+private bool SaveCreditPolicyInsurancePeriods(CreditPolicyExt policy, MarshallDatabase database, Collection<BusinessError> errors)
+{
+	// get Deleted Schedules and Schedules from Deleted Periods
+	var schedulesToDelete = policy.InsurancePeriods
+		.SelectMany(p => p.Schedules.GetDeletedItems())
+		.Union(policy.InsurancePeriods.GetDeletedItems().SelectMany(p => p.Schedules))
+		.Select(s => s.RefNumber)
+		.ToArray();
 
-            if (schedulesToDelete.Length > 0)
-            {
-                throw new InvalidOperationException("Schedules cannot be deleted");
-            }
+	if (schedulesToDelete.Length > 0)
+	{
+		throw new InvalidOperationException("Schedules cannot be deleted");
+	}
 
-            // create periods
-            var periodsToCreate = policy.InsurancePeriods.GetAddedItems();
-            var databasePeriodsToCreate = periodsToCreate
-                .Where(period => !period.IsInputError)
-                .Select(period =>
-                {
-                    if (period.GetIsPropertyChanged(() => period.ProfitShareData.ProfitSharePaymentApplicationReference))
-                    {
-                        throw new InvalidOperationException("ProfitSharePaymentApplicationReference can be changed with finalizing Policy Performance Bonus Payment application");
-                    }
+	// create periods
+	var periodsToCreate = policy.InsurancePeriods.GetAddedItems();
+	var databasePeriodsToCreate = periodsToCreate
+		.Where(period => !period.IsInputError)
+		.Select(period =>
+		{
+			if (period.GetIsPropertyChanged(() => period.ProfitShareData.ProfitSharePaymentApplicationReference))
+			{
+				throw new InvalidOperationException("ProfitSharePaymentApplicationReference can be changed with finalizing Policy Performance Bonus Payment application");
+			}
 
-                    var databasePeriod = new Crd_InsurancePeriod
-                    {
-                        DBC_REFNUM = period.RefNumber,
-                        DBC_KEYWORDS = (policy.PolicyName + period.StartDate.ToShortDateString() + " - " + period.EndDate.AddDays(-1).ToShortDateString()).Truncate(255, "..."),
-                        INP_Closed = period.IsClosed,
-                        INP_EndDate = period.EndDate,
-                        INP_PolicyReference = policy.RefNumber,
-                        INP_StartDate = period.StartDate,
-                        INP_IsLocked = period.IsLocked,
-                        INP_LockReason = period.LockReason,
-                        INP_IsInputError = period.IsInputError
-                    };
+			var databasePeriod = new Crd_InsurancePeriod
+			{
+				DBC_REFNUM = period.RefNumber,
+				DBC_KEYWORDS = (policy.PolicyName + period.StartDate.ToShortDateString() + " - " + period.EndDate.AddDays(-1).ToShortDateString()).Truncate(255, "..."),
+				INP_Closed = period.IsClosed,
+				INP_EndDate = period.EndDate,
+				INP_PolicyReference = policy.RefNumber,
+				INP_StartDate = period.StartDate,
+				INP_IsLocked = period.IsLocked,
+				INP_LockReason = period.LockReason,
+				INP_IsInputError = period.IsInputError
+			};
 
-                    return databasePeriod;
-                })
-                .ToArray();
+			return databasePeriod;
+		})
+		.ToArray();
 
-            if (databasePeriodsToCreate.Length > 0)
-            {
-                database.Crd_InsurancePeriods.InsertAllOnSubmit(databasePeriodsToCreate);
-                database.SubmitChanges();
+	if (databasePeriodsToCreate.Length > 0)
+	{
+		database.Crd_InsurancePeriods.InsertAllOnSubmit(databasePeriodsToCreate);
+		database.SubmitChanges();
 
-                databasePeriodsToCreate.ForEach(dp => policy.InsurancePeriods.First(p => p.RefNumber == dp.DBC_REFNUM).UpdateUniqueNumber(dp.DBC_UNIQ_NUM));
-            }
+		databasePeriodsToCreate.ForEach(dp => policy.InsurancePeriods.First(p => p.RefNumber == dp.DBC_REFNUM).UpdateUniqueNumber(dp.DBC_UNIQ_NUM));
+	}
 
-            // create/update Schedules
-            var schedulesToSave = policy.InsurancePeriods.SelectMany(p => p.Schedules.GetChangedItems()).ToArray();
-            if (schedulesToSave.Length > 0)
-            {
-                CreditPolicyScheduleManager.SaveCreditPolicySchedules(schedulesToSave, database, errors);
-                database.SubmitChanges();
-            }
+	// create/update Schedules
+	var schedulesToSave = policy.InsurancePeriods.SelectMany(p => p.Schedules.GetChangedItems()).ToArray();
+	if (schedulesToSave.Length > 0)
+	{
+		CreditPolicyScheduleManager.SaveCreditPolicySchedules(schedulesToSave, database, errors);
+		database.SubmitChanges();
+	}
 
-            var schedulesToRegeenerateDocuments = new List<PolicySchedule>();
+	var schedulesToRegeenerateDocuments = new List<PolicySchedule>();
 
-            // delete Deleted Periods
-            var periodsToDelete = policy.InsurancePeriods.GetDeletedItems().Select(p => p.RefNumber).ToArray();
-            if (periodsToDelete.Length > 0)
-            {
-                database.Crd_InsurancePeriods.DeleteAllOnSubmit(database.Crd_InsurancePeriods.Where(p => periodsToDelete.Contains(p.DBC_REFNUM)));
-            }
+	// delete Deleted Periods
+	var periodsToDelete = policy.InsurancePeriods.GetDeletedItems().Select(p => p.RefNumber).ToArray();
+	if (periodsToDelete.Length > 0)
+	{
+		database.Crd_InsurancePeriods.DeleteAllOnSubmit(database.Crd_InsurancePeriods.Where(p => periodsToDelete.Contains(p.DBC_REFNUM)));
+	}
 
-            // update periods
-            var periodsToSave = policy.InsurancePeriods.Where(p => p.HasNativeChanges).ToArray();
-            if (periodsToSave.Length > 0)
-            {
-                foreach (var period in periodsToSave)
-                {
-                    if (period.GetIsPropertyChanged(() => period.ProfitShareData.ProfitSharePaymentApplicationReference))
-                    {
-                        throw new InvalidOperationException("ProfitSharePaymentApplicationReference can be changed with finalizing Policy Performance Bonus Payment application");
-                    }
+	// update periods
+	var periodsToSave = policy.InsurancePeriods.Where(p => p.HasNativeChanges).ToArray();
+	if (periodsToSave.Length > 0)
+	{
+		foreach (var period in periodsToSave)
+		{
+			if (period.GetIsPropertyChanged(() => period.ProfitShareData.ProfitSharePaymentApplicationReference))
+			{
+				throw new InvalidOperationException("ProfitSharePaymentApplicationReference can be changed with finalizing Policy Performance Bonus Payment application");
+			}
 
-                    var databasePeriod = database.Crd_InsurancePeriods.FirstOrDefault(p => p.DBC_REFNUM == period.RefNumber);
-                    if (databasePeriod == null)
-                    {
-                        throw new InvalidOperationException("Insurance Period " + period.RefNumber + " does not exist");
-                    }
+			var databasePeriod = database.Crd_InsurancePeriods.FirstOrDefault(p => p.DBC_REFNUM == period.RefNumber);
+			if (databasePeriod == null)
+			{
+				throw new InvalidOperationException("Insurance Period " + period.RefNumber + " does not exist");
+			}
 
-                    databasePeriod.DBC_KEYWORDS = (policy.PolicyName + period.StartDate.ToShortDateString() + " - " + period.EndDate.AddDays(-1).ToShortDateString()).Truncate(255, "...");
+			databasePeriod.DBC_KEYWORDS = (policy.PolicyName + period.StartDate.ToShortDateString() + " - " + period.EndDate.AddDays(-1).ToShortDateString()).Truncate(255, "...");
 
-                    if (period.IsConvertedPeriod
-                        && period.GetIsPropertyChanged(() => period.IsProfitSharePaid))
-                    {
-                        databasePeriod.INP_ProfitSharePaid = period.IsProfitSharePaid;
-                    }
+			if (period.IsConvertedPeriod
+				&& period.GetIsPropertyChanged(() => period.IsProfitSharePaid))
+			{
+				databasePeriod.INP_ProfitSharePaid = period.IsProfitSharePaid;
+			}
 
-                    databasePeriod.INP_EndDate = period.EndDate;
-                    databasePeriod.INP_StartDate = period.StartDate;
-                    databasePeriod.INP_Closed = period.IsClosed;
+			databasePeriod.INP_EndDate = period.EndDate;
+			databasePeriod.INP_StartDate = period.StartDate;
+			databasePeriod.INP_Closed = period.IsClosed;
 
-                    if (period.GetIsPropertyChanged(() => period.StartDate)
-                        || period.GetIsPropertyChanged(() => period.EndDate))
-                    {
-                           ...
-                    }
-                }
-            }
+			if (period.GetIsPropertyChanged(() => period.StartDate)
+				|| period.GetIsPropertyChanged(() => period.EndDate))
+			{
+				   ...
+			}
+		}
+	}
 
-            database.SubmitChanges();
+	database.SubmitChanges();
 
-            schedulesToRegeenerateDocuments.ForEach(s => database.BeforeTransactionSubmitted.Enqueue(() =>
-                {
-                    // generate new schedule documents
-                    CreditPolicyScheduleManager.RegenerateScheduleDocument(s.RefNumber);
-                }));
+	schedulesToRegeenerateDocuments.ForEach(s => database.BeforeTransactionSubmitted.Enqueue(() =>
+		{
+			// generate new schedule documents
+			CreditPolicyScheduleManager.RegenerateScheduleDocument(s.RefNumber);
+		}));
 
-            return true;
-        }
+	return true;
+}
 
 ```
 

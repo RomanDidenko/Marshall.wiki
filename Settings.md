@@ -75,7 +75,7 @@ VALUES  ('SETw150225213342ROMAN00000000'  -- DBC_REFNUM - char(29)
 
 * access settings with business context:
 
-```cs
+``` C#
 var setting = BusinessContext.GetService<DashboardSettings>();
 ```
 Be sure settings class type and not settings data class is provided into BusinessContext.GetService method.

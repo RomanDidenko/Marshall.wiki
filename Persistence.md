@@ -11,8 +11,11 @@ To generate Marshall database context "LICMarshall\Database\Marshall\RecreateMar
 
 If data saving requires few operations Marshall Database Context should be started with transaction:
 
-        public TrackingList<ExchangeRate> SaveExchangeRates(TrackingList<ExchangeRate> ratesToSave)
-        {
-            using (var database = new MarshallDatabase(System.Data.IsolationLevel.ReadCommitted))
-            {
-            ...
+``` C#
+public TrackingList<ExchangeRate> SaveExchangeRates(TrackingList<ExchangeRate> ratesToSave)
+{
+	using (var database = new MarshallDatabase(System.Data.IsolationLevel.ReadCommitted))
+	{
+	...
+	
+```
