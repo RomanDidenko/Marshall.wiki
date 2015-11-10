@@ -5,35 +5,35 @@ Most of the steps mentioned in the [Adding New Static Data](Tutorial---Adding-ne
 As an example, the `BondType` class is shown below. It implements all of the required parts mentioned in the tutorial page.
 
 ``` C#
-        [DataContract(Namespace = "http://www.lombardins.com/schemas/datacontracts/2008/08/01")]
-        [ExportEntityType(EntityType.BondType)]
-        public class BondType : EntityBaseClass, IVersionedEntity
-        {
-            [DataMember]
-            private readonly HashSet<string> divisions;
+[DataContract(Namespace = "http://www.lombardins.com/schemas/datacontracts/2008/08/01")]
+[ExportEntityType(EntityType.BondType)]
+public class BondType : EntityBaseClass, IVersionedEntity
+{
+	[DataMember]
+	private readonly HashSet<string> divisions;
 
-            public BondType(string refNumber, int uniqueNumber, long recordVersion, IEnumerable<string> divisions)
-                : base(EntityType.BondType, refNumber, uniqueNumber, recordVersion)
-            {
-                this.divisions = new HashSet<string>(divisions);
-            }
+	public BondType(string refNumber, int uniqueNumber, long recordVersion, IEnumerable<string> divisions)
+		: base(EntityType.BondType, refNumber, uniqueNumber, recordVersion)
+	{
+		this.divisions = new HashSet<string>(divisions);
+	}
 
-            private BondType()
-                : base(EntityType.BondType)
-            {
-            }
+	private BondType()
+		: base(EntityType.BondType)
+	{
+	}
 
-            [DataMember]
-            public string Name { get; set; }
+	[DataMember]
+	public string Name { get; set; }
 
-            public HashSet<string> Divisions
-            {
-                get
-                {
-                    return this.divisions;
-                }
-            }
-        }
+	public HashSet<string> Divisions
+	{
+		get
+		{
+			return this.divisions;
+		}
+	}
+}
 ```
 
 ### Class generation with T4 template
