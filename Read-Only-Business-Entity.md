@@ -1,6 +1,6 @@
 A read-only business entity represents information in the Marshall system that cannot be edited by end users, including administrators. Such entity data can only be modified directly in the database and is typically handled by developers when such a change is necessary.
 
-Most of the steps mentioned in the [](Tutorial---Adding-new-Static-Data-entities-to-Marshall) page also apply to read-only business entities. Check the above page for a guide on how to implement new ones.
+Most of the steps mentioned in the [Adding New Static Data](Tutorial---Adding-new-Static-Data-entities-to-Marshall) page also apply to read-only business entities. Check the above page for a guide on how to implement new ones.
 
 As an example, the `BondType` class is shown below. It implements all of the required parts mentioned in the tutorial page.
 
