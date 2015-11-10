@@ -24,7 +24,7 @@ public enum EntityType
 
 Entity classes are typically grouped together and placed in `BusinessEntities` projects. Each service has its own `BusinessEntities` project that contains the Business Entities associated with it. In our example, the `BusinessProcess` class is located in `Lombard.FinanceService.BusinessEntities`, as it is most commonly associated with the Finance Service.
 
-It is standard practice for an entity class to inherit from `EntityBaseClass`, and implement the `IVersionedEntity` interface. Also note how the constructors also use inheritance, together with the Entity Type defined earlier.
+It is standard practice for an entity class to inherit from `EntityBaseClass`, and implement the `IVersionedEntity` interface. Also note how the constructors also use inheritance, together with the Entity Type defined earlier. It is also standard practice for an entity class to implement, at a minimum, a parameterless constructor and a constructor with three parameters `(refNumber, uniqueNumber and recordVersion)`, as shown in the example below.
 
 ``` C#
 
