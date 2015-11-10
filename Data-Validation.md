@@ -4,21 +4,21 @@ If validation requires access to data that is not part of Entity then:
 * if data has limited number of records, dictionary data, it can be access from Business Context that is available on service and client sides. Example of such data are Bond Type, Currencies, Invoice Calculation Types, Reinsurance Schedule (RIS) (every year few Reinsurance Schedules are created but their number is quite limited) etc;
 * if data has unlimited number of records (now or in future) such data should be accessed on service side during data saving.
 
-### _System.ComponentModel.DataAnnotations_
+### System.ComponentModel.DataAnnotations
 
-_System.ComponentModel.DataAnnotations_ library is .Net library that helps to implement declarative validation. 
+`System.ComponentModel.DataAnnotations` library is .Net library that helps to implement declarative validation. 
 
 Along with standard [Data Annotation](https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations(v=vs.110).aspx) attributes presented in .Net Marshall System provides few more important classes that are implemented in Lombard.Common project:
 
-*   _ValidateObjectAttribute_ - executes validation of an object provided by property marked with the attribute.
-The attribute provides multi-level validation result (_CompositeValidationResult_) with validation errors of validated object. It is possible to specify property name of an validated object to be used in validation message: for example validation message can be 'Super Technologies contains invalid data' instead of 'Legal Entity contains invalid data':
+*   `ValidateObjectAttribute` - executes validation of an object provided by property marked with the attribute.
+The attribute provides multi-level validation result (`CompositeValidationResult`) with validation errors of validated object. It is possible to specify property name of an validated object to be used in validation message: for example validation message can be 'Super Technologies contains invalid data' instead of 'Legal Entity contains invalid data':
 
 ``` C#
 [ValidateObject(ErrorMessage = "Remote User Profile contains not valid data")]
 public RemoteUserProfile RemoteProfile { get; set; }
 ```
 
-*   _AddressLinesValidatorAttribute_ - validates provided collection of string as address lines:
+*   `AddressLinesValidatorAttribute` - validates provided collection of string as address lines:
 
 ``` C#
 [Required]
@@ -27,7 +27,7 @@ public RemoteUserProfile RemoteProfile { get; set; }
 public AddressInformation PostalAddress { get; set; }
 ``` 
 
-*   _AmountRangeAttribute_ - validates value of _Amount_ object to fall into provided range. Has some more advanced features compared to _RangeAttribute_ but applicable to _Amount_ only:
+*   `AmountRangeAttribute` - validates value of _Amount_ object to fall into provided range. Has some more advanced features compared to `RangeAttribute` but applicable to _Amount_ only:
 
 ``` C#
 [AmountRange(0, IncludeMinimumAmount = false)]
