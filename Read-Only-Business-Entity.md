@@ -1,19 +1,10 @@
-Read Only Business Entity represents information in system that cannot be edited by end users. Entity data can be modified in database only.
+A read-only business entity represents information in the Marshall system that cannot be edited by end users, including administrators. Such entity data can only be modified directly in the database and is typically handled by developers when such a change is necessary.
 
-Next steps should be done:
+Most of the steps mentioned in the [](Tutorial---Adding-new-Static-Data-entities-to-Marshall) page also apply to read-only business entities. Check the above page for a guide on how to implement new ones.
 
-* Add new *EntityType* enum value with correct *ShortNameAttribute* specified
-* Add new entity class in correspondent service BusinessEntities project.
-* inherit *EntityBaseClass* class
-* implement *Versioning*. See guidelines how *Versioning* should be implemented
-* minimum implement parameter-less constructor and constructor with 3 parameters: string refNumber, int uniqueNumber, long recordVersion. Be sure correct parameters are pass to base class.
-* decorate class with [DataContract] 
-* decorate class with [ExportEntityType(EntityType.*xxx*)] attribute
-* implement properties and mark them with [DataMember] attribute
-* implement any child collections as readonly properties and initialize them in constructor   
+As an example, the `BondType` class is shown below. It implements all of the required parts mentioned in the tutorial page.
 
-In next example BondType class implements all mentioned point: 
-
+``` C#
         [DataContract(Namespace = "http://www.lombardins.com/schemas/datacontracts/2008/08/01")]
         [ExportEntityType(EntityType.BondType)]
         public class BondType : EntityBaseClass, IVersionedEntity
@@ -43,14 +34,15 @@ In next example BondType class implements all mentioned point:
                 }
             }
         }
+```
 
 ### Class generation with T4 template
 
-It is possible to generate read-only Business Entity class based on database table schema.
+It is possible to generate a read-only business entity class based on an existing database table. To do this, follow these steps:
 
-1. Open '**DevelopmentTools\T4\T4Templates.sln**' solution.
-1. Build the project (be sure **Nuget packages** are restored) 
-2. Open **Entity.tt** template
-3. Set **sourceTableName** and **sourceTableSchema** for a table that new entity class should be created for
-4. Save template
-5. Find **Entities folder** in project folder (not part of the project), find Entity generated fil 
+1. Open 'DevelopmentTools\T4\T4Templates.sln' solution.
+1. Ensure that NuGet packages have been restored correctly.
+1. Open `Entity.tt` template
+1. Set `sourceTableName` and `sourceTableSchema` parameters for a table that new entity class should be created for
+1. Save the template
+1. Find **Entities folder** in project folder (not part of the project), find Entity generated file 
