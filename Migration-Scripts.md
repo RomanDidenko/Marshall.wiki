@@ -1,31 +1,35 @@
-Marshall project uses custom *Database Script Deployment Manager* to deploy migration scripts to databases.
+The Marshall project frequently requires updates to its database structure. These updates are always implemented as SQL scripts. These scripts have to be run by all developers on their local development environments in order to keep their local databases in sync with the Marshall source code.  To facilitate this, the Marshall project uses a custom Database Script Deployment Manager to run such scripts (referred to as _migration scripts_) to databases.
 
-**Migration scripts** should be
+[The Database Script Manager](DatabaseScriptManager.png)
 
-* added to *DatabaseUpdateScripts\Surety_2.6* folder where Surety_2.6 is a folder that corresponds to release version the script is developed for;
-* named in next format: "_145 - RD - v2.6 drop TC schema.sql_", where 
-  * 145 is script sequential number. It is not required that number is unique. It is used to order scripts execution. If two script must be executed one after another, the number should determine scripts order;
-  * RD is developer First Name and Surname first letters;
-  * v2.6 is number of Marshall release the script is developed for;
-  * a script title
-  * it is important to keep format of the first part of the scrip name together with spaces and dashes.
+## Migration Script Naming Convention
 
-Executed migration scripts are tracked in database by its hash. It is allowed to modify and recommit script if it can be safely re-executed.
+Every migration script must have a proper name and be placed in the correct folder. The following rules apply:
 
-**Database Script Deployment Manager**
+* Scripts should be added to the "DatabaseUpdateScripts\Surety_**X**" folder where **X** corresponds to the release version of Marshall that the script is developed for, such as "2.6".
+
+* Scripts should be named in the following format: `145 - RD - v2.6 drop TC schema.sql` 
+  * `145` is the script sequence number. Although a good idea, this number does not strictly have to be unique. It is used to control the order in which scripts are executed. This is essential in cases where two scripts must be executed one after another.
+  * `RD` is the developer initials (first name and surname).
+  * `v2.6` is the Marshall release version the script is developed for.
+  * The rest of the name is a script title and can be anything descriptive.
+  * ** Please ensure correct use of spaces and dashes for the first part of the name! ** 
+
+Once deployed, existing scripts can be modified and rerun as many times as needed, as long as the script can be safely re-executed. The Script Manager tracks which scripts have already been executed by using hashes, and will automatically 'notice' when changes are made to existing scripts. 
+
+## Database Script Deployment Manager
 
 Source code for the manager is located in specific branch "Production Tools\ScriptsManager" folder.
 Compiled manager application is located in "DatabaseUpdateScripts\Deployment\DeploymentManager" folder (branch independent):
-* DatabaseScriptsDeploymentManager.exe - UI Script Manager
-* ScriptsDeploymentManager.exe - console Script Manger (used by deployment server)
+* `DatabaseScriptsDeploymentManager.exe` - UI Script Manager
+* `ScriptsDeploymentManager.exe` - console Script Manger (used by deployment server)
 
 Manager configurations for different environments are located in "DatabaseUpdateScripts\Deployment\DeploymentConfigurations" folder. Developers are allowed to store own configurations there. It is recommended to use Roman_ScriptsManagerConfig.xml configuration if sql server has devsql admin user with p@ssword password. With this configuration Script Manager rollbacks full set of changes if any of migration script fail. Database snapshots are used to rollback to database initial state, install SQL Server version has to support snapshots that is a case for Development SQL Server Edition.
-It is possible to import/export current Script Manager configuration with Import/Export buttons.
-It is important to configure Script Manager to load scripts from required folders. Order of configured folders is important and determine order of scripts execution.
+It is possible to import/export the current Script Manager configuration using the `Import` and `Export` buttons.
+It is important to configure Script Manager to load scripts from required folders. The order of configured folders is important, as it will determine the order of scripts execution. Folders should be in ascending order, according to Marshall release version.
 
-Next workflow is recommended to develop scripts:
-* a developers gets latest code with new scripts
-* starts Script Manager and executes all new scripts
-* a developer adds new script to the folder with script of specific version and name it properly
-* a developer develops script in SQL Management Studio, Visual Studio etc, saves it, execute it
-* when script is in final shape, a developer start Script Manager, find new scrip add marks it as executed with script context menu.
+The following workflow is recommended when developing scripts:
+* First, fetch the latest Marshall source code, including any new scripts.
+* Next, start the Script Manager. It will automatically scan for any new scripts in folders specified. Execute all new scripts.
+* Next, develop your new script using the program of your choice. When finished, add your new script to the correct folder, making sure that it has a proper name. 
+* Finally, start the Script Manager again. If you have already run your new script, right click on it in the script list, and select 'Mark As Executed' to prevent the Script Manager from running it again. Otherwise, use the Script Manager to run your new script.
