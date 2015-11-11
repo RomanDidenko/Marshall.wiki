@@ -30,12 +30,12 @@ Functionality related to specific service should be implemented in correspondent
 
 Every table in database has the following set of standard columns:
 
-*   `DBC_UNIQ_NUM - int identity(1) not null`
-*   `DBC_RECVER - timestamp not null.` Also known as the record version.
+*   `DBC_UNIQ_NUM - int identity(1,1) not null`
+*   `DBC_RECVER - timestamp not null`. Also known as the record version.
 *   `DBC_REFNUM - not null, char(29)`. This column stores _Reference Numbers_ of stored entities, and should almost always be the _Clustered Primary Key_ of the table. See [Reference Number] (https://github.com/Roman-Didenko/Marshall/wiki/Reference-Number) for details on how to generate and manipulate reference numbers.
 *   `DBC_KEYWORDS - not null nvarchar(255)` (usually). This column has no strict requirements, but is nonetheless required and must be _not null_, even when not actually used. The column may contain any descriptive information about an entity useful to developers, but should **never** be used directly by any Marshall functionality. See the `acc.BusinessProcessTransactionFeatureTemplates` table for an example of how this column could be made useful. Otherwise, an empty string is sufficient.
 
-In addition to these columns, tables should also contain whatever other columns are needed to adequately store all information for business entities. Each of these columns should start with 3 letters that correspond to the entity type (known as the 'prefix'), followed by an underscore. The prefix is decided by the developer when the table is first created, and each entity type should have a unique prefix.
+In addition to these columns, tables should also contain whatever other columns are needed to adequately store all information for business entities. Each of these columns should start with 3 letters that correspond to the entity type (known as the 'entity short name'), followed by an underscore. The short name is decided by the developer when the table is first created, and each entity type should have a unique short name.
 
 Example of Marshall table:
 
@@ -82,7 +82,7 @@ CREATE TABLE ent.PayeeProfiles(
 
 * It is not recommended to use default values for columns. Instead, column values should be explicitly specified on insert. This way we can be sure that whenever a new column is added to a table, any older 'insert' script will fail and clearly show the issue, instead of silently corrupting data. Default value constraints are only used in exceptional cases where it is not possible to avoid default values. 
 
-* It is required to use Camel Casing to name SQL objects except for _standard columns_ (which predate this convention) and the entity prefix. If any specification specifies a name in using the wrong casing, it should be updated to use Camel Casing. 
+* It is required to use Camel Casing to name SQL objects except for standard columns (which predate this convention) and the entity short name. If any specification specifies a name using the wrong casing, it should be updated to use Camel Casing. 
 
 * Entity and column names should not be abbreviated or shortened, such as PolicyRef -> PolRef etc. Some legacy objects do not follow this rule, and should not be used as examples.
 
@@ -92,7 +92,7 @@ CREATE TABLE ent.PayeeProfiles(
 CONSTRAINT [CK_PayeeProfiles_RefNumber] CHECK (DBC_REFNUM LIKE 'PAY%' AND DATALENGTH(RTRIM(DBC_REFNUM)) = DATALENGTH(DBC_REFNUM))
 ```
 
-* `DBC_REFNUM` column should have clustered index:
+* `DBC_REFNUM` column should usually be the primary key of the table and have a clustered index:
 
 ```sql
 CONSTRAINT [PK_PayeeProfiles] PRIMARY KEY CLUSTERED ([DBC_REFNUM] ASC)
@@ -105,7 +105,7 @@ ALTER TABLE [fac].[Categories]  WITH CHECK ADD  CONSTRAINT [CK_Categories_NO_Spa
 ALTER TABLE [fac].[Categories] CHECK CONSTRAINT [CK_Categories_NO_Spaces]
 ```
 
-* To is required to add a unique index to the columns that should not have duplicated values.
+* It is required to add a unique index to the columns that should not have duplicated values.
 
 ```sql
 
@@ -113,7 +113,7 @@ CONSTRAINT [UNX_PayeeProfiles_Entity] UNIQUE NONCLUSTERED (PAY_EntityRef),
 
 ```
 
-* Stored Procedures and Functions should have comments that indicate that _Innosys_ is creator of an item. Usually it means other vendors are not allowed to introduce changes to this functionality without approval from _Innosys_:
+* Stored Procedures and Functions should have comments that indicate that _Innosys_ is the creator of the item. Usually this implies that other vendors are not allowed to introduce changes to this functionality without approval from _Innosys_:
 
 ```sql
 -- =============================================
@@ -127,4 +127,4 @@ BEGIN
 END
 ```
 
- * _Innosys_ is responsible to keep all existing database functionality consistent independent who is owner of the functionality. In cases when it is not possible (changes in database does not allow to do so), _Innosys_ has to notify owners about broken changes.
+ * _Innosys_ is responsible to keep all existing database functionality consistent, regardless of who owns the functionality. In cases where this is not possible (in other words, where breaking changes are required), _Innosys_ has to notify owners about such changes.
