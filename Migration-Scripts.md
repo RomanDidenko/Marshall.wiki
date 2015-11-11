@@ -13,7 +13,7 @@ Every migration script must have a proper name and be placed in the correct fold
   * `RD` is the developer initials (first name and surname).
   * `v2.6` is the Marshall release version the script is developed for.
   * The rest of the name is a script title and can be anything descriptive.
-  * ** Please ensure correct use of spaces and dashes for the first part of the name! ** 
+  * **Please ensure correct use of spaces and dashes for the first part of the name!** 
 
 Once deployed, existing scripts can be modified and rerun as many times as needed, as long as the script can be safely re-executed. The Script Manager tracks which scripts have already been executed by using hashes, and will automatically 'notice' when changes are made to existing scripts. 
 
@@ -24,7 +24,11 @@ Compiled manager application is located in "DatabaseUpdateScripts\Deployment\Dep
 * `DatabaseScriptsDeploymentManager.exe` - UI Script Manager
 * `ScriptsDeploymentManager.exe` - console Script Manger (used by deployment server)
 
-Manager configurations for different environments are located in "DatabaseUpdateScripts\Deployment\DeploymentConfigurations" folder. Developers are allowed to store own configurations there. It is recommended to use Roman_ScriptsManagerConfig.xml configuration if sql server has devsql admin user with p@ssword password. With this configuration Script Manager rollbacks full set of changes if any of migration script fail. Database snapshots are used to rollback to database initial state, install SQL Server version has to support snapshots that is a case for Development SQL Server Edition.
+Manager configurations for different environments are located in "DatabaseUpdateScripts\Deployment\DeploymentConfigurations" folder. Developers are welcome to store their own configurations there. For first time users, it is recommended to use the `Roman_ScriptsManagerConfig.xml` configuration, provided that the SQL server is configured as follows:
+   * Username: devSQL (should have full permissions to all Marshall databases)
+   * Password: p@ssword
+   * Database instance name: Default instance  
+ This configuration is also preconfigured to roll back all changes should any migration script fail. Since database snapshots are used to accomplish this, your installed version of SQL Server must include support for this feature, such as Microsoft SQL Server Developer Edition.
 It is possible to import/export the current Script Manager configuration using the `Import` and `Export` buttons.
 It is important to configure Script Manager to load scripts from required folders. The order of configured folders is important, as it will determine the order of scripts execution. Folders should be in ascending order, according to Marshall release version.
 
