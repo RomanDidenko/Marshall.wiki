@@ -3,7 +3,7 @@ Marshall System uses many types of data that is rarely modified, but often used.
 
 When deciding whether to treat data as static data, consider the following:
 
-* Is the data only rarely modified (or not at all)? Frequently modified data, or data that can be modified by any user, should not be treated as static data. Nonetheless, static data does not have to be strictly _read only_.
+* Is the data only rarely modified (or not at all)? Frequently modified data, or data that can be modified by any user, should not be treated as static data. Nonetheless, static data does not have to be strictly read-only.
 * Is the amount of data small, with little chance of increasing significantly over time?
 
 If both of the above are true, then the data should be treated as static data. In cases of doubt, it is up to the discretion of the developer to decide whether to treat such data as static or not.
