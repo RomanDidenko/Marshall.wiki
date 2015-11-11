@@ -69,7 +69,7 @@ CREATE TABLE ent.PayeeProfiles(
 )
 ```
 
-* **It is mandatory to specify explicit names for created any SQL objects, such as CONSTRAINTS.** The following is prohibited, since it would create a default constraint with a random name. Constraints with random names, such as the default constraint shown below, are much more difficult to change or remove, and must therefore not be used.
+* **It is mandatory to specify explicit names for any created SQL objects, such as CONSTRAINTS.** The following is prohibited, since it would create a default constraint with a random name. Constraints with random names, such as the default constraint shown below, are much more difficult to change or remove, and must therefore be avoided.
  
  ```sql
  
@@ -127,4 +127,4 @@ BEGIN
 END
 ```
 
-_Innosys_ is responsible to keep all existing database functionality consistent independent who is owner of the functionality. In cases when it is not possible (changes in database does not allow to do so), _Innosys_ has to notify owners about broken changes.
+ * _Innosys_ is responsible to keep all existing database functionality consistent independent who is owner of the functionality. In cases when it is not possible (changes in database does not allow to do so), _Innosys_ has to notify owners about broken changes.
