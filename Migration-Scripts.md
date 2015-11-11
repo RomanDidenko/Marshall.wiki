@@ -1,4 +1,4 @@
-The Marshall project frequently requires updates to its database structure. These updates are always implemented as SQL scripts. These scripts have to be run by all developers on their local development environments in order to keep their local databases in sync with the Marshall source code.  To facilitate this, the Marshall project uses a custom Database Script Deployment Manager to run such scripts (referred to as _migration scripts_) to databases.
+The Marshall project frequently requires updates to its database structure. These updates are always implemented as SQL scripts. These scripts have to be run by all developers on their local development environments in order to keep their local databases in sync with the Marshall source code.  To facilitate this, the Marshall project uses a custom Database Script Deployment Manager to run such scripts (referred to as _migration scripts_).
 
 ![The Database Script Manager](DatabaseScriptManager.PNG)
 
