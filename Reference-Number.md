@@ -1,4 +1,4 @@
-In Marshall System business entity _unique identity_ is represented by 29 symbols _reference number_ string. A typical reference number looks like this (emphasis added for clarity):
+In the Marshall System, every business entity is given a unique identifier, in the form of a 29 character string. This identifier is known as a _reference number_. A typical reference number looks like this (emphasis added for clarity):
 
 **CID**w**140219144457**BRIVS**247**00050
 
@@ -11,10 +11,10 @@ In Marshall System business entity _unique identity_ is represented by 29 symbol
 
 It is important to keep reference numbers generated in a sequence be ordered in same sequence. This prevents table page splits in SQL database.
 
-A class that is the primary representation of a Business Entity, for example Bond, Surety Profile, CurrencyEntity etc, should be decorated with `ExportEntityTypeAttribute` to establish mapping between *EntityType* and its implementation. If there are multiple classes in system that represent the same *EntityType*, such as `Bond`, `BondSearchResult`, `BondBaseInfo`, then only one of the classes should have the attribute specified. Specifically, the class that is the most complete representation of entity information should have this attribute.
+A class that is the primary representation of a Business Entity, for example Bond, Surety Profile, CurrencyEntity etc, should be decorated with `ExportEntityTypeAttribute` to establish mapping between `EntityType` and its implementation. If there are multiple classes in system that represent the same `EntityType`, such as `Bond`, `BondSearchResult`, `BondBaseInfo`, then only one of the classes should have the attribute specified. Specifically, the class that is the most complete representation of entity information should have this attribute.
 
 ## Working with Reference Numbers
-Several different parts of the Marshall System provide functionality to make working with _reference numbers_ easy:
+Several different parts of the Marshall System provide functionality to make working with reference numbers easy:
 
 ### Marshall database
 
