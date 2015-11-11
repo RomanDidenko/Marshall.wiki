@@ -17,7 +17,7 @@ Every migration script must have a proper name and be placed in the correct fold
 
 Once deployed, existing scripts can be modified and rerun as many times as needed, as long as the script can be safely re-executed. The Script Manager tracks which scripts have already been executed by using hashes, and will automatically 'notice' when changes are made to existing scripts. 
 
-## Database Script Deployment Manager
+## Using the Script Deployment Manager
 
 Source code for the manager is located in specific branch "Production Tools\ScriptsManager" folder.
 Compiled manager application is located in "DatabaseUpdateScripts\Deployment\DeploymentManager" folder (branch independent):
