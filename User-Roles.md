@@ -2,11 +2,11 @@ Marshall System uses claims authorization.
 
 User claims represented by roles that user has.
 
-A role (usr.Roles) can be linked to few access groups (usr.AccessGroups). A use is linked to access groups but not roles directly.
+A single role (`usr.Roles`) can be linked to multiple access groups (`usr.AccessGroups`). A single user is linked to multiple access groups. Therefore, the roles available to a specific user are determined by the access groups they belong in. Client users are able to edit access roles, groups and the links between them in the *System Management* plugin, in the *Access Groups* view.
 
-A role is linked to Role Context (usr.RoleContexts) that represents are the role is operate on. Role Context has not impact on access rights and use to group roles for convenient management.
+A role is linked to Role Context (`usr.RoleContexts`) that represents are the role is operate on. Role Context has not impact on access rights and use to group roles for convenient management.
 
-Usual script that creates new access Role:  
+A typical script to create a new access role looks like this:  
 
 ```sql
 
@@ -21,24 +21,21 @@ VALUES(
 
 ```
 
-Created role should be added as a constant to Lombard.Common, Constants\UserRoles\[dedicated role context class].
+Created role should be added as a constant to the appropriate role context class in the `Lombard.Common` project, inside the `Constants\UserRoles` folder. Each role context has its own separate class.
 
-
-To restrict user access to some functionality next steps can be done:
-
-* Add Attribute to UI Plugin, View or Workitem
+User access can be restricted on either a `PlugIn`, `View` or `WorkItem` level. To prevent access by unauthorized users, add a `[SecurityContainerUserRight]` attribute to the appropriate item, as shown below:
 
 ``` c#
 [SecurityContainerUserRight(UserRoles.ViewHumanEntities)]
 public class HumanEntityPlugIn : PluginBase
 {
-...
+    ...
 }
 
 [SecurityContainerUserRight(UserRoles.EditHumanEntity)]
 public class RemoteUserProfileView : NavigationView
 {
-...
+    ...
 }
 
 [SecurityContainerUserRight(UserRoles.ViewHumanEntities)]
@@ -48,12 +45,10 @@ public class SearchWorkItem : WorkItemBase
 }
 ```
 
-* Check in code if user has required role
+To check whether the current user has a specific role, use the `User.IsInRole(role)` static method, as shown below:
 ```c#
 if (User.IsInRole(BusinessEntititesRoles.ViewBusinessEntityGroups))
 {
-...
+    ...
 }
 ```
-
-Client users able to edit access roles, groups and links between then in *System Management* plugin, *Access Groups* view.
