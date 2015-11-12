@@ -1,10 +1,8 @@
-Marshall System uses claims authorization.
+In the Marshall system, access to most functionality is controlled through the use of roles. A role is defined as a specific function that should be restricted to specific users. A user can only perform the functions afforded to them by their assigned roles.
 
-User claims represented by roles that user has.
+A single role (`usr.Roles`) can be linked to multiple access groups (`usr.AccessGroups`). A single user is linked to one or more access groups. Therefore, the roles available to a specific user are determined by the access groups they belong in. Client users are able to edit access roles, groups and the links between them in the *System Management* plugin, in the *Access Groups* view.
 
-A single role (`usr.Roles`) can be linked to multiple access groups (`usr.AccessGroups`). A single user is linked to multiple access groups. Therefore, the roles available to a specific user are determined by the access groups they belong in. Client users are able to edit access roles, groups and the links between them in the *System Management* plugin, in the *Access Groups* view.
-
-A role is linked to Role Context (`usr.RoleContexts`) that represents are the role is operate on. Role Context has not impact on access rights and use to group roles for convenient management.
+Roles are also grouped into _Role Contexts_ (`usr.RoleContexts`). These have no impact on user access permissions; they are simply used to group similar roles together and make role management more convenient. 
 
 A typical script to create a new access role looks like this:  
 
