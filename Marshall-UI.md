@@ -4,8 +4,10 @@ Marshall UI classes have the following structure:
   * `PluginBase` - base class for every implemented plugin. Each plugin contains a collection of views that the plugin can display.
     * `ViewBase` - base class that implements views, to be displayed by a plugin. Each view contains a collection of `WorkItems` (commands) that the view can perform.
       * `WorkItemBase` - base class that implements a single action that can be performed by a view.
-  
-Every mention above class can be (and almost always should be) decorated with `SecurityContainerUserRightAttribute` to specify what role user should have to be able to interact with instance of the class: in case of view, user would not be able to see view if he has no correspondent role in place, in case of `WorkItem`, user would be able to execute (to see) it if he has no correspondent role in place:
+ 
+![] (MarshallUI.png) 
+
+Every class mentioned above can be (and almost always should be) decorated with `SecurityContainerUserRightAttribute` to specify what role a user should have to be able to interact with that particular item. If the user does not have the appropriate role assigned, then the `Plugin`, `View` or `WorkItem` will not be visible to that user.
 
 ``` C#
 [SecurityContainerUserRight(TradeCreditRoles.PolicyPlugIn)]
