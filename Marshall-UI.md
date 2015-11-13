@@ -1,9 +1,9 @@
 Marshall UI classes have the following structure:
  
- * `PluginManager` - container of implemented plugins
-  * `PluginBase` - base class for every implemented plugin, contains collection of view that plugin can display
-    * `ViewBase` - base class that implements view, that plugin can show, contains collection of `WorkItems` (commands) that the view can perform.
-      * `WorkItemBase` - base class that implements action that can be performed by view 
+ * `PluginManager` - Contains all implemented plugins. Only a single `PluginManager` exists in the Marshall System.
+  * `PluginBase` - base class for every implemented plugin. Each plugin contains a collection of views that the plugin can display.
+    * `ViewBase` - base class that implements views, to be displayed by a plugin. Each view contains a collection of `WorkItems` (commands) that the view can perform.
+      * `WorkItemBase` - base class that implements a single action that can be performed by a view.
   
 Every mention above class can be (and almost always should be) decorated with `SecurityContainerUserRightAttribute` to specify what role user should have to be able to interact with instance of the class: in case of view, user would not be able to see view if he has no correspondent role in place, in case of `WorkItem`, user would be able to execute (to see) it if he has no correspondent role in place:
 
@@ -20,8 +20,6 @@ Let us discuss implementation of every component one by one.
 
 
 ## UI Plugin implementation
-
-Source: (http://innojhb01.bbdnet.bbd.co.za/MarshallGuidelines/#TOC)
 
 The main requirements to keep in mind when implementing plugins are the following:
  
