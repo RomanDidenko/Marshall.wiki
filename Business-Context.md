@@ -10,7 +10,7 @@ The ` BusinessContext` is an engineering marvel that facilitates easy access to 
 
 The `BusinessContext` class implements the following methods as its primary functionality:
 *   `IServiceProvider GetServiceProvider<T>()` - Returns a service provider capable of providing a service of type `T`, if it is known to `BusinessContext`.
-*   `T GetService<T>()` - Returns a service of type [T], if a registered service provider is capable of providing the requested type. Otherwise returns null. 
+*   `T GetService<T>()` - Returns a service of type `T`, if a registered service provider is capable of providing the requested type. Otherwise returns null. 
 *   `DictionaryCollection<T> Get<T>()` - Returns a `DictionaryCollection` of type `T`, provided that a service provider known to `BusinessContext` can provide such a collection. Otherwise an exception will be thrown. This method is equivalent to `GetService<DictionaryCollection<T>>`
 *   `T Get<T>(string entityReference)` - Returns a single entity with the given reference number, by using the above `Get<T>()` method, and then searching the resulting collection for the specific entity. Throws an exception if no suitable service provider is known to `BusinessContext` or if the specific reference number was not found in the retrieved collection.
 *   `T TryGet<T>(string entityReference)` - Similar to `Get<T>(string entityReference)`. This method will throw an exception if no suitable service provider is known to `BusinessContext`, but will return null if the specific reference number was not found found in the retrieved collection.
@@ -22,7 +22,7 @@ The following methods are **Deprecated** and will be removed in the near future:
 
 ##Creating  BusinessContext Service Providers
 
-The most common use of `BusinessContext` is to easily access static data, which is stored data that is frequently used, but rarely or never modified by users. See the [Static Data](Static-Data) page for more information. To add new static data to Marshall, see the [Add New Static Data] page(Tutorial---Adding-new-Static-Data-entities-to-Marshall).
+The most common use of `BusinessContext` is to easily access static data, which is stored data that is frequently used, but rarely or never modified by users. See the [Static Data](Static-Data) page for more information. To add new static data to Marshall, see the [Add New Static Data](Tutorial---Adding-new-Static-Data-entities-to-Marshall) page.
 
 However, `BusinessContext` can provide much more than static data. It can provide access to any data or functionality, provided this functionality is implemented as a service provider. To register a new service provider with `BusinessContext`, follow these steps:
 
