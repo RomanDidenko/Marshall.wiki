@@ -2,7 +2,7 @@
 
 The ` BusinessContext` is an engineering marvel that facilitates easy access to frequently used server-side services, including, but not limited to, static data. Note that these services are different to WCF services.
 
-`BusinessContext` acts as a gateway to *service providers*. Service providers are defined as any class that both implements and exports the [IServiceProvider] interface. Each service provider is expected to provide one or more *services*, which are defined as specific types of objects (such as entities) that the service provider can provide. During startup, `BusinessContext` will automatically scan and collect any service providers it can find (using the `AddUniqueServiceProviders()` method). In order to interact with these service providers, clients can request any  service provided by any service provider known to `BusinessContext`, regardless of where it is implemented. This service can then be called directly.
+`BusinessContext` acts as a gateway to *service providers*. Service providers are defined as any class that both implements and exports the `IServiceProvider` interface. Each service provider is expected to provide one or more *services*, which are defined as specific types of objects (such as entities) that the service provider can provide. During startup, `BusinessContext` will automatically scan and collect any service providers it can find (using the `AddUniqueServiceProviders()` method). In order to interact with these service providers, clients can request any  service provided by any service provider known to `BusinessContext`, regardless of where it is implemented. This service can then be called directly.
 
 ![](BusinessContext.png)
 
