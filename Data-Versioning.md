@@ -5,7 +5,7 @@ In order to determine whether some data has changed (which includes adding, remo
  * the highest (or latest) value in the `DBC_RECVER` column in the table, and 
  * the number of records in the table.
 
- The above information is combined into the `EntitySetInfo` class structure, as can be seen below:
+The above information is combined into the `EntitySetInfo` class structure, as can be seen below:
 
 ```C#
 public struct EntitySetInfo
