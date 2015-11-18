@@ -5,7 +5,7 @@ In order to determine whether some data has changed (which includes adding, remo
  * the highest (or latest) value in the `DBC_RECVER` column in the table, and 
  * the number of records in the table.
 
- The above information is combined into the `EntitySetInfo` class structure, as can be seen below:
+The above information is combined into the `EntitySetInfo` class structure, as can be seen below:
 
 ```C#
 public struct EntitySetInfo
@@ -31,7 +31,7 @@ All dictionary data that is cached on server and client sides, such as static da
 For simple entities, the `IVersionedEntity` interface can be implemented simply by inheriting from the `EntityBaseClass` class. If the entity requires more complex versioning, such as cases where an entity's version can depend on data from multiple child records, the class can override the `GetVersionInfo()` method. This method should return an `EntitySetInfo` object containing the following:
 
  * A `Version` that is the highest version in the entire graph of objects, and 
- * A` RecordsNumber` that is the total number of entities in the entire graph of objects. 
+ * A `RecordsNumber` that is the total number of entities in the entire graph of objects. 
  
 As an example, consider the `RemoteUser` class and its implementation, as shown below:
 
