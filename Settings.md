@@ -21,8 +21,6 @@ To create new settings, the following steps should be followed:
 
 For example check `DashboardSettings` classes implementation on Surety project
 
-**Trade Credit does not support data containers and only one 'WCF' settings class with validation should be implemented. Class should not track own changes as resulted serialization XML should not be over complicated. Check `LombardContactSettings` class as an example.**
-
 * Next, add a record to the `defn.SETTINGS` table, with the following values:
  * specify the generated reference number in the `DBC_REFNUM` column;
  * specify the name of the settings in the `SET_NAME` column;
@@ -70,7 +68,7 @@ VALUES  ('SETw150225213342ROMAN00000000'  -- DBC_REFNUM - char(29)
 </serviceContract>
 ```
 
-* Once the setting has been configured using the steps above, it can be accessed using `BusinessContext`. For more information in `BusinessContext`, see the [](BusinessContext) page.
+* Once the setting has been configured using the steps above, it can be accessed using `BusinessContext`, as shown below. See the [BusinessContext](BusinessContext) page for more information.
 
  ``` C#
  var setting = BusinessContext.GetService<DashboardSettings>();
@@ -78,3 +76,7 @@ VALUES  ('SETw150225213342ROMAN00000000'  -- DBC_REFNUM - char(29)
  **Note: When using the `BusinessContext.GetService<T>()` method, ensure that the settings class type, not the settings data class type, is provided as the type parameter.**
 
 * Settings can be edited by users with the appropriate permissions from within Marshall, in the Management plugin, Settings view.
+
+##Trade Credit Differences
+
+When working with settings in the Trade Credit Marshall System, it is important to note that this system does not support data containers and only one 'WCF' settings class with validation should be implemented. In addition, the class should not track its own changes as the resulting serialized XML should not be overcomplicated. Check `LombardContactSettings` class as an example.
