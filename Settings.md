@@ -4,18 +4,18 @@ To create new settings, the following steps should be followed:
 
 * First, generate new reference numbers for each new setting. The reference numbers should start with 'SET'. For more information on Reference Numbers, check the [Reference Number page](Reference-Number). 
 
-* implement settings data class:
+* implement settings XML data class:
  * Add the class to a relevant `BusinessEntities` project. It is recommended that the class namespace ends with `.Xml` to stress that the class is for XML data serialization, and to differentiate it more easily from the _entity class_, discussed below.
- * class should be XML serializable;
- * class should be decorated with `DataClass` attribute and specify type of correspondent setting class;
- * class should be decorated with `[SerializationType(SerializationTypes.Xml)]` attribute;
+ * The class should be XML serializable.
+ * The class should be decorated with the `DataClass` attribute. As a parameter, the specify the type of the corresponding entity class.
+ * The class should also be decorated with the `[SerializationType(SerializationTypes.Xml)]` attribute;
 
 * implement setting entity class:
  * add class to a relevant `BusinessEntities` project
  * The class should inherit from `EditableDataClass` and implement changes tracking same way as it is done for [Business Entities] (https://github.com/Roman-Didenko/Marshall/wiki/Editable-Business-Entity);
  * The class should be WCF serializable (be decorated with `DataContract` and `DataMember` attributes);
  * The class has to implement validation with validation attributes same way as it is done for [Business Entities] (https://github.com/Roman-Didenko/Marshall/wiki/Data-Validation);
- * class should be decorated with `SettingData` attribute and contain generated settings ref number, should be marked as cacheable (almost all settings can be cached, so almost always true should be specified);
+ * class should be decorated with `SettingData` attribute and contain generated settings ref number, <strike>should be marked as cacheable (almost all settings can be cached, so almost always true should be specified);</strike>
  * decorate settings class properties with `DisplayName` and `Category` attribute that would be used by *Property View* control to group data by Category and Display property friendly name;
  * decorate settings class with `XmlDataClass` attribute and specify correspondent settings class data type;
 
