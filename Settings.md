@@ -20,24 +20,24 @@ An example of the contents of a settings entity is shown below:
 </ExperianSettings>
 ```
 
-To create new settings, the following steps should be followed:
+To create new a entity to store settings, the following steps should be followed:
 
-* First, generate new reference numbers for each new setting. The reference numbers should start with 'SET'. For more information on Reference Numbers, check the [Reference Number page](Reference-Number). 
+* First, generate a new reference number for the settings entity. The reference number should start with 'SET'. For more information on Reference Numbers, check the [Reference Number page](Reference-Number). 
 
-* implement settings XML data class:
- * Add the class to a relevant `BusinessEntities` project. It is recommended that the class namespace ends with `.Xml` to stress that the class is for XML data serialization, and to differentiate it more easily from the _entity class_, discussed below.
- * The class should be XML serializable.
+* Next, implement the settings entity class, using the following guidelines:
+ * Add the class to a relevant `BusinessEntities` project.
+ * The class should inherit from `EditableDataClass` and implement tracking of changes in the same way as [Business Entities](Editable-Business-Entity);
+ * The class should be WCF serializable. To facilitate this, the class should be decorated with a `DataContract` attribute, and its properties need `DataMember` attributes.
+ * The class has to implement validation through the use of validation attributes in the same way as Business Entities. See the [Data Validation page](https://github.com/Roman-Didenko/Marshall/wiki/Data-Validation) for more information.
+ * The class should be decorated with the `SettingData` attribute. This attribute must have the reference number generated earlier for this settings entity as its argument. 
+ * The class should also be decorated with the `XmlDataClass` attribute. This attribute should have the type of the corresponding XML data class for this setting, which is discussed below. 
+ * Decorate each property of the class with `DisplayName` and `Category` attributes. These are used by the *Property View* control to group settings by Category, and to display a friendly name for each setting on the UI.
+
+* Next, implement the XML data class that corresponds to the entity class implemented above:
+ * Add the class to a relevant `BusinessEntities` project. It is recommended that the class namespace ends with `.Xml` to stress that the class is for XML data serialization, and to differentiate it more easily from the _entity class_, discussed above.
+ * The class should be decorated with the `[SerializationType(SerializationTypes.Xml)]` attribute.
  * The class should be decorated with the `DataClass` attribute. As a parameter, the specify the type of the corresponding entity class.
- * The class should also be decorated with the `[SerializationType(SerializationTypes.Xml)]` attribute;
-
-* implement setting entity class:
- * add class to a relevant `BusinessEntities` project
- * The class should inherit from `EditableDataClass` and implement changes tracking same way as it is done for [Business Entities] (https://github.com/Roman-Didenko/Marshall/wiki/Editable-Business-Entity);
- * The class should be WCF serializable (be decorated with `DataContract` and `DataMember` attributes);
- * The class has to implement validation with validation attributes same way as it is done for [Business Entities] (https://github.com/Roman-Didenko/Marshall/wiki/Data-Validation);
- * class should be decorated with `SettingData` attribute and contain generated settings ref number, <strike>should be marked as cacheable (almost all settings can be cached, so almost always true should be specified);</strike>
- * decorate settings class properties with `DisplayName` and `Category` attribute that would be used by *Property View* control to group data by Category and Display property friendly name;
- * decorate settings class with `XmlDataClass` attribute and specify correspondent settings class data type;
+ * The class should be simple. It should **not** contain any logic, validation, or other attributes.
 
 For example check `DashboardSettings` classes implementation on Surety project
 
@@ -72,7 +72,7 @@ VALUES  ('SETw150225213342ROMAN00000000'  -- DBC_REFNUM - char(29)
 
 ```
 
-* register the settings class (**not** the settings data class) in the known types list for static data in the `ServicesKnownTypesConfiguration.config` file, as shown below:
+* Register the settings entity class (not the settings XML data class) in the known types list for static data in the `ServicesKnownTypesConfiguration.config` file, as shown below:
 
 ``` XML
 <serviceContract type="Lombard.InfrastructureService.Contracts.ServiceContracts.IStaticDataService, Lombard.InfrastructureService.Contracts">
@@ -93,10 +93,10 @@ VALUES  ('SETw150225213342ROMAN00000000'  -- DBC_REFNUM - char(29)
  ``` C#
  var setting = BusinessContext.GetService<DashboardSettings>();
  ```
- **Note: When using the `BusinessContext.GetService<T>()` method, ensure that the settings class type, not the settings data class type, is provided as the type parameter.**
+ **Note: When using the `BusinessContext.GetService<T>()` method, ensure that the settings entity class type, not the settings XML data class type, is provided as the type parameter.**
 
 * Settings can be edited by users with the appropriate permissions from within Marshall, in the Management plugin, Settings view.
 
 ##Trade Credit Differences
 
-When working with settings in the Trade Credit Marshall System, it is important to note that this system does not support data containers and only one 'WCF' settings class with validation should be implemented. In addition, the class should not track its own changes as the resulting serialized XML should not be overcomplicated. Check `LombardContactSettings` class as an example.
+When working with settings in the Trade Credit Marshall System, it is important to note that this system does not support data containers and only one 'WCF' settings class with validation should be implemented. In addition, the class should not track its own changes as the resulting serialized XML should not be over-complicated. Check `LombardContactSettings` class as an example.
