@@ -2,7 +2,7 @@ Marshall provides ability to store serialized settings in the `defn.SETTINGS` ta
 
 To create new settings, the following steps should be followed:
 
-* First, generate new reference numbers for each new setting. The reference numbers should start with 'SET'. For more information on Reference Numbers, check the [Reference Number page](ReferenceNumber). 
+* First, generate new reference numbers for each new setting. The reference numbers should start with 'SET'. For more information on Reference Numbers, check the [Reference Number page](Reference-Number). 
 
 * implement settings data class:
  * Add the class to a relevant `BusinessEntities` project. It is recommended that the class namespace ends with `.Xml` to stress that the class is for XML data serialization, and to differentiate it more easily from the _entity class_, discussed below.
@@ -64,7 +64,7 @@ VALUES  ('SETw150225213342ROMAN00000000'  -- DBC_REFNUM - char(29)
         <!--Settings-->
 		<knownType type="Lombard.ManagementService.BusinessEntities.Setting, Lombard.ManagementService.BusinessEntities"/>
 		<knownType type="Lombard.ManagementService.BusinessEntities.Dashboard.DashboardSettings, Lombard.ManagementService.BusinessEntities"/>
-        [Put new known settings types here]       
+        <!-- [Put new known settings types here]  -->
         ...
 	</knownTypes>
 </serviceContract>
@@ -75,6 +75,6 @@ VALUES  ('SETw150225213342ROMAN00000000'  -- DBC_REFNUM - char(29)
  ``` C#
  var setting = BusinessContext.GetService<DashboardSettings>();
  ```
- ** Note: When using the `BusinessContext.GetService<T>()` method, ensure that the settings class type, not the settings data class type, is provided as the type parameter.**
+ **Note: When using the `BusinessContext.GetService<T>()` method, ensure that the settings class type, not the settings data class type, is provided as the type parameter.**
 
 * Settings can be edited by users with the appropriate permissions from within Marshall, in the Management plugin, Settings view.
