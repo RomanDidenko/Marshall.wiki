@@ -2,20 +2,20 @@ Marshall provides ability to store serialized settings in the `defn.SETTINGS` ta
 
 To create new settings, the following steps should be followed:
 
-* generate new Settings reference number (starts with 'SET'); 
+* First, generate new reference numbers for each new setting. The reference numbers should start with 'SET'. For more information on Reference Numbers, check the [Reference Number page](ReferenceNumber). 
 
 * implement settings data class:
- * add class to a relevant `BusinessEntities` project. Preferred class namespace to end with .Xml to stress the class is for XML data serialization;
+ * Add the class to a relevant `BusinessEntities` project. It is recommended that the class namespace ends with `.Xml` to stress that the class is for XML data serialization, and to differentiate it more easily from the _entity class_, discussed below.
  * class should be XML serializable;
  * class should be decorated with `DataClass` attribute and specify type of correspondent setting class;
  * class should be decorated with `[SerializationType(SerializationTypes.Xml)]` attribute;
 
-* implement setting class:
+* implement setting entity class:
  * add class to a relevant `BusinessEntities` project
- * class should inherit from `EditableDataClass` and implement changes tracking same way as it is done for [Business Entities] (https://github.com/Roman-Didenko/Marshall/wiki/Editable-Business-Entity);
- * class should be WCF serializable (be decorated with `DataContract` and `DataMember` attributes);
- * class has to implement validation with validation attributes same way as it is done for [Business Entities] (https://github.com/Roman-Didenko/Marshall/wiki/Data-Validation);
- * class should be decorated with `SettingData` attribute and contain generated settings ref number, should be marked as cash-able (almost all settings can be cashed, so almost always true should be specified);
+ * The class should inherit from `EditableDataClass` and implement changes tracking same way as it is done for [Business Entities] (https://github.com/Roman-Didenko/Marshall/wiki/Editable-Business-Entity);
+ * The class should be WCF serializable (be decorated with `DataContract` and `DataMember` attributes);
+ * The class has to implement validation with validation attributes same way as it is done for [Business Entities] (https://github.com/Roman-Didenko/Marshall/wiki/Data-Validation);
+ * class should be decorated with `SettingData` attribute and contain generated settings ref number, should be marked as cacheable (almost all settings can be cached, so almost always true should be specified);
  * decorate settings class properties with `DisplayName` and `Category` attribute that would be used by *Property View* control to group data by Category and Display property friendly name;
  * decorate settings class with `XmlDataClass` attribute and specify correspondent settings class data type;
 
@@ -23,16 +23,14 @@ For example check `DashboardSettings` classes implementation on Surety project
 
 **Trade Credit does not support data containers and only one 'WCF' settings class with validation should be implemented. Class should not track own changes as resulted serialization XML should not be over complicated. Check `LombardContactSettings` class as an example.**
 
-* add record to `defn.SETTINGS` table:
- * specify settings generated ref number in DBC_REFNUM column;
- * specify settings name in SET_NAME column;
- * specify full .Net settings class type name in SET_TYPE column;
- * specify serialized default settings in SET_XML column;
- * if required specify a Role a user must have to edit the role.
+* Next, add a record to the `defn.SETTINGS` table, with the following values:
+ * specify the generated reference number in the `DBC_REFNUM` column;
+ * specify the name of the settings in the `SET_NAME` column;
+ * specify the full .NET class type name of the settings in the `SET_TYPE` column;
+ * specify serialized default settings (in XML format) in the `SET_XML` column. In practice, the column can be left null first. Afterwards, the settings can be edited and saved within Marshall and the resulting XML text can then be added to the script.
+ * if required, specify a Role a user must have to be able to edit the settings.
 
-> In practice, the column can be left null first, then settings can be edited and saved within Marshall and resulted saved XML text can be added to the script
-
-Insert script example:
+An example of an insert script for a new setting is shown below:
 
 ```sql
 
@@ -56,7 +54,7 @@ VALUES  ('SETw150225213342ROMAN00000000'  -- DBC_REFNUM - char(29)
 
 ```
 
-* register settings class (not settings data class) in known types for static data in ServicesKnownTypesConfiguration.config file:
+* register the settings class (**not** the settings data class) in the known types list for static data in the `ServicesKnownTypesConfiguration.config` file, as shown below:
 
 ``` XML
 <serviceContract type="Lombard.InfrastructureService.Contracts.ServiceContracts.IStaticDataService, Lombard.InfrastructureService.Contracts">
@@ -72,11 +70,11 @@ VALUES  ('SETw150225213342ROMAN00000000'  -- DBC_REFNUM - char(29)
 </serviceContract>
 ```
 
-* access settings with business context:
+* Once the setting has been configured using the steps above, it can be accessed using `BusinessContext`. For more information in `BusinessContext`, see the [](BusinessContext) page.
 
-``` C#
-var setting = BusinessContext.GetService<DashboardSettings>();
-```
-Be sure settings class type and not settings data class is provided into `BusinessContext.GetService` method.
+ ``` C#
+ var setting = BusinessContext.GetService<DashboardSettings>();
+ ```
+ ** Note: When using the `BusinessContext.GetService<T>()` method, ensure that the settings class type, not the settings data class type, is provided as the type parameter.**
 
 * Settings can be edited by users with the appropriate permissions from within Marshall, in the Management plugin, Settings view.
