@@ -1,5 +1,25 @@
 Marshall provides ability to store serialized settings in the `defn.SETTINGS` table.
 
+An example of the contents of a settings entity is shown below:
+
+``` xml
+<ExperianSettings>
+  <ReportSourceFile>KreditSearch Report</ReportSourceFile>
+  <StatusCheckRetryData>
+    <A>30</A>
+    <B>3</B>
+    <C>20</C>
+    <D>15</D>
+  </StatusCheckRetryData>
+  <SubmissionRetryData>
+    <A>0.05</A>
+    <B>2</B>
+    <C>2</C>
+    <MaxRetryNumbers>30</MaxRetryNumbers>
+  </SubmissionRetryData>
+</ExperianSettings>
+```
+
 To create new settings, the following steps should be followed:
 
 * First, generate new reference numbers for each new setting. The reference numbers should start with 'SET'. For more information on Reference Numbers, check the [Reference Number page](Reference-Number). 
