@@ -1,5 +1,6 @@
+Data validation is a common and essential practice in the Marshall System. Wherever possible, invalid data should not be accepted and saved by the system, and whenever an attempt is made to save such data, a validation message should be displayed to the user explaining what data needs to be changed. 
 
-The main requirement of data validation is to be able to execute validation on client and server side: validation logic should not be distributed across different parts of system. 
+The main requirement of data validation is that it must be possible to perform this validation on both the client and server side. Validation logic should not be distributed across different parts of the system unless absolutely necessary. 
 
 If an entity's validation process requires no external data, then it is sufficient to use _validation attributes_ to validate the entity. These attributes are added to each property in the entity that have any type of restriction. For example, if a property should never be empty or null, then it should be decorated with a `RequiredAttribute`. The attributes that are available for validation are discussed below.
 
@@ -9,11 +10,11 @@ If the validation process requires access to data that is not part of the entity
 
 ### System.ComponentModel.DataAnnotations
 
-The `System.ComponentModel.DataAnnotations` library is a .NET library that is used to implement declarative validation. It provides a variety of attributes useful for validation purposes. The full list can be found here(https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations(v=vs.110).aspx) 
+The `System.ComponentModel.DataAnnotations` library is a .NET library that is used to implement declarative validation. It provides a variety of attributes useful for common validation cases. The full list can be found here (https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations(v=vs.110).aspx) 
 
 ## Marshall Validation Attributes
 
-Along with the standard attributes available in the above library, the Marshall System provides few additional important validation attributes. These are implemented in `Lombard.Common` project, and are discussed below:
+Along with the standard attributes available in the above library, the Marshall System provides additional important validation attributes. These are implemented in `Lombard.Common` project, and are discussed below:
 
 *   `ValidateObjectAttribute` - executes validation of the property marked with this attribute. The attribute will return a `CompositeValidationResult`, which can contain multiple validation errors in a tree structure. `ComplexValidationResult` is discussed in more detail below. If the argument is provided with an `ErrorMessage` argument, it will be used as the error message of the returned `ComplexValidationResult`. 
 
