@@ -1,6 +1,6 @@
-Marshall provides ability to store serialized settings in the `defn.SETTINGS` table.
+Marshall provides the ability for administrators to configure and customize a variety of system settings. These settings can be seen and changed in the Settings View, found in the Management Plugin. These settings are set at a system level; not per user.
 
-An example of the contents of a settings entity is shown below:
+The settings are stored in the `defn.SETTINGS` table. Typically, a single _settings entity_  will contain multiple related individual settings. The individual settings, along with their values, are serialized to XML and stored as a single record in the database, with one record per settings entity. An example of the XML contents of a settings entity is shown below:
 
 ``` xml
 <ExperianSettings>
@@ -39,7 +39,7 @@ To create new a entity to store settings, the following steps should be followed
  * The class should be decorated with the `DataClass` attribute. As a parameter, the specify the type of the corresponding entity class.
  * The class should be simple. It should **not** contain any logic, validation, or other attributes.
 
-For example check `DashboardSettings` classes implementation on Surety project
+For an example check the `DashboardSettings` classes in Surety Marshall. The entity class is located in `Lombard.ManagementService.BusinessEntities.Dashboard`, and the XML data class is located in `Lombard.ManagementService.BusinessEntities.Dashboard.Xml`.
 
 * Next, add a record to the `defn.SETTINGS` table, with the following values:
  * specify the generated reference number in the `DBC_REFNUM` column;
