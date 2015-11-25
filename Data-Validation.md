@@ -141,6 +141,7 @@ In order to execute validation, and determine whether a given entity or collecti
 *   `GetValidationMessage(this ValidationResult validationResult)` - returns a string that contains the error message of the given `ValidationResult`. If the `ValidationResult` is more complex, such as a `CompositeValidationResult`, then this method will return a formatted string that contains all the error messages of the `ValidationResult` and all of its children. These messages will be displayed in a list, and any child error messages will have indentation. 
 
 ![](ValidationMessage.png)
+
 An example of a complex validation message.
 
 In order to display validation messages to the user on the Marshall UI, it is necessary to convert `ValidationResult` objects to `BusinessError` objects. To facilitate this, the `ValidationResults` class provides a `GetBusinessErrors()` method, which returns a collection of business errors that corresponds its validation results.
