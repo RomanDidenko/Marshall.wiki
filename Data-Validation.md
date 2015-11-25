@@ -1,24 +1,28 @@
 
-The main requirement to data validation is to be able to execute validation on client and server side: validation logic should not be distributed across different parts of system. 
+The main requirement of data validation is to be able to execute validation on client and server side: validation logic should not be distributed across different parts of system. 
+
+**GAP**
+
 If validation requires access to data that is not part of Entity then:
 * if data has limited number of records, dictionary data, it can be access from Business Context that is available on service and client sides. Example of such data are Bond Type, Currencies, Invoice Calculation Types, Reinsurance Schedule (RIS) (every year few Reinsurance Schedules are created but their number is quite limited) etc;
 * if data has unlimited number of records (now or in future) such data should be accessed on service side during data saving.
 
 ### System.ComponentModel.DataAnnotations
 
-`System.ComponentModel.DataAnnotations` library is .Net library that helps to implement declarative validation. 
+The `System.ComponentModel.DataAnnotations` library is a .NET library that is used to implement declarative validation. It provides a variety of attributes useful for validation purposes. The full list can be found here(https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations(v=vs.110).aspx) 
 
-Along with standard [Data Annotation](https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations(v=vs.110).aspx) attributes presented in .Net Marshall System provides few more important classes that are implemented in Lombard.Common project:
+## Marshall Validation Attributes
 
-*   `ValidateObjectAttribute` - executes validation of an object provided by property marked with the attribute.
-The attribute provides multi-level validation result (`CompositeValidationResult`) with validation errors of validated object. It is possible to specify property name of an validated object to be used in validation message: for example validation message can be 'Super Technologies contains invalid data' instead of 'Legal Entity contains invalid data':
+Along with the standard attributes available in the above library, the Marshall System provides few additional important validation attributes. These are implemented in `Lombard.Common` project, and are discussed below:
+
+*   `ValidateObjectAttribute` - executes validation of a property marked with the attribute. The attribute provides a multi-level validation result (`CompositeValidationResult`) with validation errors of validated object. It is possible to specify one of the properties in the validated object that should be included in the validation message. For example, instead of a generic 'Legal Entity contains invalid data' message, the validation message can be 'Super Technologies contains invalid data': **FANTASY**
 
 ``` C#
 [ValidateObject(ErrorMessage = "Remote User Profile contains not valid data")]
 public RemoteUserProfile RemoteProfile { get; set; }
 ```
 
-*   `AddressLinesValidatorAttribute` - validates provided collection of string as address lines:
+*   `AddressLinesValidatorAttribute` - Validates whether the provided collection of strings are valid address lines. Specifically, this checks that no strings are empty or too long. It is currently only used in the Trade Credit Marshall System, but is available in Surety as well.
 
 ``` C#
 [Required]
@@ -27,7 +31,7 @@ public RemoteUserProfile RemoteProfile { get; set; }
 public AddressInformation PostalAddress { get; set; }
 ``` 
 
-*   `AmountRangeAttribute` - validates value of _Amount_ object to fall into provided range. Has some more advanced features compared to `RangeAttribute` but applicable to _Amount_ only:
+*   `AmountRangeAttribute` - validates the value of an `Amount` object to fall into the provided range. By default, the range is **inclusive** of the minimum and maximum amounts, but this can be changed by setting the `IncludeMinimumAmount` and `IncludeMaximumAmount` arguments. 
 
 ``` C#
 [AmountRange(0, IncludeMinimumAmount = false)]
@@ -35,14 +39,14 @@ public AddressInformation PostalAddress { get; set; }
 public Amount Amount { get; set; }
 ```
 
-*   `CollectionItemsRequiredAttribute` - check if collection has at least one item:
+*   `CollectionItemsRequiredAttribute` - validates whether a collection contains at least one item:
 
 ``` C#
 [CollectionItemsRequired(ErrorMessage = "At least one relation should be specified in the group or the group should be deleted")]
 public TrackingList<BusinessEntityGroupRelation> GroupRelations { get; private set; }
 ```
 
-*   `CollectionValidatorAttribute` - validates collection items. Provides _CompositeValidationResult_ with collection of complex validation results for every not valid item. Can validate modified items only if item class implement _ITrackableObject_ interface:
+*   `CollectionValidatorAttribute` - validates every item in a collection. This validation will return a `CompositeValidationResult` collection, containing complex validation results for every invalid item. The attribute can also be set to validate only modified items, provided the objects inside the collection implement the `ITrackableObject` interface:
 
 ``` C#
 [CollectionValidator(EmptyItemNameText = "Trade Reference {0}", ItemNameProperty = "CompanyName", ErrorMessage = "Trade References contain not valid information", ValidateChangedObjectOnly = true)]
@@ -52,21 +56,21 @@ public TradeReference[] TradeReferences { get; set; }
 public TrackingList<InsurancePeriod> InsurancePeriods { get; set; }
 ```
 
-* `UniqueueCollectionValidatorAttribute` - validates collection to contain unique values only. With ItemKeyProperty parameter it is possible to specify property name that should be used to get a value:
+* `UniqueueCollectionValidatorAttribute` - **Note the incorrect spelling.** Validates whether a collection contains unique values only. If the collection contains items that are not simple (such as entities), then the `ItemKeyProperty` parameter should be specified to determine the uniqueness of each entity. This parameter will be read from each item in the collection, and if multiple items return the same value, they are considered duplicates: **NOT USED**
 
 ``` C#
 [UniqueueCollectionValidator(ItemNameProperty = "StartDate", ErrorMessage = "There are few Insurance Periods with same start date")]
 public TrackingList<InsurancePeriod> InsurancePeriods { get; set; }
 ```
 
-*   `DateMinimumValueAttribute` - validates a date value against specified date. Attribute requires date to be specified in dd-mm-yyyy format:
+*   `DateMinimumValueAttribute` - validates whether a date is equal to or later than the specified date. The attribute requires the date to be specified in `dd-mm-yyyy` format:
 
 ``` C#
 [DateMinimumValue("01-01-1960", ErrorMessage = "Policy Review Date is invalid")]
 public DateTime? PolicyReviewDate { get; set; }
 ```
 
-*   `DatesRangeAttribute` - validates a date value against specified dates range. Attribute requires dates to be specified in dd-mm-yyyy format:
+*   `DatesRangeAttribute` - validates whether a date falls inside the specified range. To use the current date as the maximum value, use the `RestrictMaximumDateToCurrentDate` parameter. The attribute requires dates to be specified in `dd-mm-yyyy` format:
 
 ``` C#
 [DatesRange(MinimumDate = "02-01-1990", MaximumDate = "02-01-2030", ErrorMessage = "{0} should be later than {1:g} and early than {2:g}")]
@@ -76,11 +80,11 @@ public DateTime EndDate
 public DateTime? AccountOpenDate { get; set; }
 ```
 
-*   `NumberMinimumValueAttribute` - validates number for minimum value;
-*   `EmailAddressValidatorAttribute` - validates email address according to email address specification;
-*   `PastDateAttribute` - checks if date is in the past;
-*   `PhoneNumberValidatorAttribute` - validates telephone/fax number that can be used by _Communication Management Service_;
-*   _ReferenceNumberAttribute_ - validates string property to be valid _Reference Number_ of provided _EntityType_. It does not require to have value specified, for this purpose _RequiredAttribute_ should be used:
+*   `NumberMinimumValueAttribute` - validates whether a number is equal to or greater than the specified minimum value.
+*   `EmailAddressValidatorAttribute` - validates whether the given string is a valid email address.
+*   `PastDateAttribute` - validates whether the given date is in the past.
+*   `PhoneNumberValidatorAttribute` - validates whether a given string is a valid telephone/fax number that can be used by the Communication Management Service.
+*   `ReferenceNumberAttribute` - validates whether the given string is a valid _Reference Number_ of the provided `EntityType`. For more information on reference numbers, see the [Reference Number page](Reference-Number). Note that this attribute permits null values. If the reference number property is required, then it should also have a `RequiredAttribute`:
 
 ``` C#
 [ReferenceNumber(EntityType.Country)]
@@ -88,15 +92,19 @@ public DateTime? AccountOpenDate { get; set; }
 public string Nationality { get; set; }
 ```
 
-New validation attributes that aren't applicable to specific data (like `FSPNumberAttribute`) should located in `Lombard.Common` project in the `TypeValidators` folder.
+New validation attributes that aren't applicable to specific data (like `FSPNumberAttribute`) should located in the `Lombard.Common` project in the `TypeValidators` folder.
 
-There are a few more useful classes implemented in Marshall System:
+## Understanding Validation Results
 
-*   `ValidationResults` - collection of `ValidationResult` objects.
+When validation is performed on an entity or collection of entities, the results are returned as a `ValidationResult` object, which is part of the `System.ComponentModel.DataAnnotations` library. Each `ValidationResult` has room for one error message.
 
-    Class implements `GetBusinessErrors` method to get `BusinessError`s that correspond to `ValidationResult` objects.
+In the Marshall System, the `ValidationResult` class has been extended in several ways. These are detailed below:
 
-    In case if validation results are `CompositeValidationResult` objects it is possible to get _complex_ validation message that includes validation messages of child objects (class `GetValidationMessage` method should be used):
+*   `ValidationResults` - This class is a collection of `ValidationResult` objects. It provides a `GetBusinessErrors()` method that combines error messages from each contained `ValidationResult` into a collection of `BusinessErrors`.
+
+*   `CompositeValidationResult` - This class inherits from `ValidationResult`, and represents a validation result that has a collection of _child_ validation results that correspond to validation information of nested objects. These child `ValidationResults` are stored in the `Results` property. Since `CompositeValidationResult` both inherits from and contains child `ValidationResult`s, it can contain child `CompositeValidationResult` objects. 
+
+    It is possible to specify any error message for the `CompositeValidationResult`, which can be considered to be a _title_ for the validation message, as can be seen in the example below. If the `title` message is not specified, the behavior of the class is the same as the `GroupingCompositeValidationResult` class, which will be discussed next.
 
 > "Alexander Forbes" Legal Entity has not valid data:
 
@@ -110,28 +118,25 @@ There are a few more useful classes implemented in Marshall System:
 >     *   Invoice contact is not specified;
 > *   Mining Division:
 >     *   1231321 Account Number is in use by "U T I" G&C Surety Client Profile;
+	
+*   `GroupingCompositeValidationResult` - This class inherits `CompositeValidationResult`. Unlike `CompositeValidationResult`, it does not provide the opportunity to specify a _title_ error message for the child `ValidationResult`s. However, it is useful to use this class when the validation method of a property has to return multiple validation messages without grouping them with a title. In this case, every `ValidationResult` should be added to the `Results` property.
 
-*   `CompositeValidationResult` - validation result has collection of _child_ validation results that correspond to validation information of nested objects. It is possible to specify a _title_ for an error message for the validation result (in example above the title is "Alexand Forbes" Legal Entity has not valid data"). If _title_ message is not specified the behavior of the class is same as of next `GroupingCompositeValidationResult` class;
-
-*   `GroupingCompositeValidationResult` - inherits `CompositeValidationResult`.
-
-    Does not provide opportunity to specify a _title_ for the child `ValidationResult`s. It is useful to use this class when validation method of a property has to return few validation messages but without grouping them with a title. In this case every `ValidationResult` should be added to `GroupingCompositeValidationResult.Results`.
-
-    As an example in next example last two validation messages related to Account Number property validation, returned from a validation method as part of `GroupingCompositeValidationResult` (validation method can be specified in `CustomValidationAttribute`). The major difference to `CompositeValidationResult` is that the child validation results do not form anew level of messages:
+    Consider the example below. In this case, the last two validation messages are both related to Account Number property validation. They are returned from a validation method as part of a `GroupingCompositeValidationResult` object. The major difference to `CompositeValidationResult` is that the child validation results do not form a new level of messages: **WHY?**
 
 > *   Broker Profile has not valid data: 
 >     *   Division is not specified;
 >     *   **Account Number is not valid for Broker Profiles;**
 >     *   **Account Number is in use by "U T I" G&C Surety Client Profile;**
 
-*   `ObjectVaidationExtender` - implements several useful methods:
+## Executing Validation
+In order to execute validation, and determine whether a given entity or collection of entities are valid, the `ObjectVaidationExtender` class provides several useful extension methods:
 
-    `public static ValidationResults DefaultValidation(this System.Collections.IEnumerable collection, string itemNameProperty, string emptyNameText, string titleErrorMessageString)` - performs validation of a provided collection of items with some extra opportunities to format resulted validation messages. Method provides similar to `CollectionValidatorAttribute` functionality;
+ *  `ValidationResults DefaultValidation(this object value)` - performs validation of a specific object, using whatever validation attributes have been specified for each property of the object.
+ 
+ *   `ValidationResults DefaultValidation(this System.Collections.IEnumerable collection, string itemNameProperty, string emptyNameText, string titleErrorMessageString)` - performs validation of the provided collection of items, using whatever validation attributes have been specified for each property of the objects. It also provides some extra opportunities to format the resulting validation messages, such as a custom title. The method provides functionality similar to `CollectionValidatorAttribute`. Note that this method is available to any `IEnumerable` collection. 
 
-    `ValidationResults DefaultValidation(this object value, ServicesProvider contextServicesProvider)` - performs validation of provided _value_. _ServicesProvider_ - provider of validation services that can be used to perform complex data validation.
+ *  `ValidationResults DefaultCollectionValidation(this System.Collections.IEnumerable collection, string itemNameProperty, string emptyNameText, string titleErrorMessageString = null, bool validateModifiedItemsOnly = false)` - validates a collection of items. It is possible to specify validation message title, if only modified items should be validated, the property name of an item that should be used to name an item in validation messages, text if item name provided by its name property is empty. **FISHY**
 
-    `ValidationResults DefaultCollectionValidation(this System.Collections.IEnumerable collection, string itemNameProperty, string emptyNameText, string titleErrorMessageString = null, bool validateModifiedItemsOnly = false)` - validates collection of items. It is possible to specify validation message title, if only modified items should be validated, the property name of an item that should be used to name an item in validation messages, text if item name provided by its name property is empty.
+*   `GetValidationMessage(this ValidationResult validationResult)` - returns a string that contains the error message of the given `ValidationResult`. If the `ValidationResult` is more complex, such as a `CompositeValidationResult`, then this method will return a formatted string that contains all the error messages of the `ValidationResult` and all of its children. These messages will be displayed in a list, and any child error messages will have indentation. 
 
-*   `GetValidationMessage` method - returns complex validation message that corresponds to provided `ValidationResult`(s). If provided validation result is `CompositeValidationResult` returned message can have few levels of messages that correspond to structure of validation results.
-
-* `GetBusinessErrors` method returns collection of business errors that corresponds to provided validation results.
+In order to display validation messages to the user on the Marshall UI, it is necessary to convert `ValidationResult` objects to `BusinessError` objects. To facilitate this, the `ValidationResults` class provides a `GetBusinessErrors()` method, which returns a collection of business errors that corresponds its validation results.
