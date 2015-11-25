@@ -57,7 +57,7 @@ public TradeReference[] TradeReferences { get; set; }
 public TrackingList<InsurancePeriod> InsurancePeriods { get; set; }
 ```
 
-* `UniqueueCollectionValidatorAttribute` - **Note the incorrect spelling.** Validates whether a collection contains unique values only. If the collection contains items that are not simple (such as entities), then the `ItemKeyProperty` parameter should be specified to determine the uniqueness of each entity. This parameter will be read from each item in the collection, and if multiple items return the same value, they are considered duplicates: **NOT USED**
+* `UniqueueCollectionValidatorAttribute` - **Note the incorrect spelling.** Validates whether a collection contains unique values only. If the collection contains items that are not simple (such as entities), then the `ItemKeyProperty` parameter should be specified to determine the uniqueness of each entity. This parameter will be read from each item in the collection, and if multiple items return the same value, they are considered duplicates: **NEEDS CHECKING**
 
 ``` C#
 [UniqueueCollectionValidator(ItemNameProperty = "StartDate", ErrorMessage = "There are few Insurance Periods with same start date")]
@@ -136,7 +136,7 @@ In order to execute validation, and determine whether a given entity or collecti
  
  *   `ValidationResults DefaultValidation(this System.Collections.IEnumerable collection, string itemNameProperty, string emptyNameText, string titleErrorMessageString)` - performs validation of the provided collection of items, using whatever validation attributes have been specified for each property of the objects. It also provides some extra opportunities to format the resulting validation messages, such as a custom title. The method provides functionality similar to `CollectionValidatorAttribute`. Note that this method is available to any `IEnumerable` collection. 
 
- *  `ValidationResults DefaultCollectionValidation(this System.Collections.IEnumerable collection, string itemNameProperty, string emptyNameText, string titleErrorMessageString = null, bool validateModifiedItemsOnly = false)` - validates a collection of items. It is possible to specify validation message title, if only modified items should be validated, the property name of an item that should be used to name an item in validation messages, text if item name provided by its name property is empty. **FISHY**
+ *  `ValidationResults DefaultCollectionValidation(this System.Collections.IEnumerable collection, string itemNameProperty, string emptyNameText, string titleErrorMessageString = null, bool validateModifiedItemsOnly = false)` - validates a collection of items. It is possible to specify validation message title, if only modified items should be validated, the property name of an item that should be used to name an item in validation messages, text if item name provided by its name property is empty. **NEEDS CHECKING**
 
 *   `GetValidationMessage(this ValidationResult validationResult)` - returns a string that contains the error message of the given `ValidationResult`. If the `ValidationResult` is more complex, such as a `CompositeValidationResult`, then this method will return a formatted string that contains all the error messages of the `ValidationResult` and all of its children. These messages will be displayed in a list, and any child error messages will have indentation. 
 
