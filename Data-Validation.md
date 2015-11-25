@@ -1,11 +1,11 @@
 
 The main requirement of data validation is to be able to execute validation on client and server side: validation logic should not be distributed across different parts of system. 
 
-**GAP**
+If an entity's validation process requires no external data, then it is sufficient to use _validation attributes_ to validate the entity. These attributes are added to each property in the entity that have any type of restriction. For example, if a property should never be empty or null, then it should be decorated with a `RequiredAttribute`. The attributes that are available for validation are discussed below.
 
-If validation requires access to data that is not part of Entity then:
-* if data has limited number of records, dictionary data, it can be access from Business Context that is available on service and client sides. Example of such data are Bond Type, Currencies, Invoice Calculation Types, Reinsurance Schedule (RIS) (every year few Reinsurance Schedules are created but their number is quite limited) etc;
-* if data has unlimited number of records (now or in future) such data should be accessed on service side during data saving.
+If the validation process requires access to data that is not part of the entity, then one of two processes should be followed, in addition to the use of validation attributes:
+* If the required external data has a limited number of records, then it can be accessed from `BusinessContext`, which is available on both service and client sides. See the [BusinessContext page](BusinessContext) for more information. This approach is used when the necessary data is [Static Data](Static-Data). 
+* If the data potentially has an unlimited number of records (either now or some time in the future), then such data should be accessed on the service side when the entity is saved.
 
 ### System.ComponentModel.DataAnnotations
 
@@ -15,7 +15,7 @@ The `System.ComponentModel.DataAnnotations` library is a .NET library that is us
 
 Along with the standard attributes available in the above library, the Marshall System provides few additional important validation attributes. These are implemented in `Lombard.Common` project, and are discussed below:
 
-*   `ValidateObjectAttribute` - executes validation of a property marked with the attribute. The attribute provides a multi-level validation result (`CompositeValidationResult`) with validation errors of validated object. It is possible to specify one of the properties in the validated object that should be included in the validation message. For example, instead of a generic 'Legal Entity contains invalid data' message, the validation message can be 'Super Technologies contains invalid data': **FANTASY**
+*   `ValidateObjectAttribute` - executes validation of the property marked with this attribute. The attribute will return a `CompositeValidationResult`, which can contain multiple validation errors in a tree structure. `ComplexValidationResult` is discussed in more detail below. If the argument is provided with an `ErrorMessage` argument, it will be used as the error message of the returned `ComplexValidationResult`. 
 
 ``` C#
 [ValidateObject(ErrorMessage = "Remote User Profile contains not valid data")]
@@ -138,5 +138,8 @@ In order to execute validation, and determine whether a given entity or collecti
  *  `ValidationResults DefaultCollectionValidation(this System.Collections.IEnumerable collection, string itemNameProperty, string emptyNameText, string titleErrorMessageString = null, bool validateModifiedItemsOnly = false)` - validates a collection of items. It is possible to specify validation message title, if only modified items should be validated, the property name of an item that should be used to name an item in validation messages, text if item name provided by its name property is empty. **FISHY**
 
 *   `GetValidationMessage(this ValidationResult validationResult)` - returns a string that contains the error message of the given `ValidationResult`. If the `ValidationResult` is more complex, such as a `CompositeValidationResult`, then this method will return a formatted string that contains all the error messages of the `ValidationResult` and all of its children. These messages will be displayed in a list, and any child error messages will have indentation. 
+
+![](ValidationMessage.png)
+An example of a complex validation message.
 
 In order to display validation messages to the user on the Marshall UI, it is necessary to convert `ValidationResult` objects to `BusinessError` objects. To facilitate this, the `ValidationResults` class provides a `GetBusinessErrors()` method, which returns a collection of business errors that corresponds its validation results.
