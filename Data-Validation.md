@@ -122,7 +122,7 @@ In the Marshall System, the `ValidationResult` class has been extended in severa
 	
 *   `GroupingCompositeValidationResult` - This class inherits `CompositeValidationResult`. Unlike `CompositeValidationResult`, it does not provide the opportunity to specify a _title_ error message for the child `ValidationResult`s. However, it is useful to use this class when the validation method of a property has to return multiple validation messages without grouping them with a title. In this case, every `ValidationResult` should be added to the `Results` property.
 
-    Consider the example below. In this case, the last two validation messages are both related to Account Number property validation. They are returned from a validation method as part of a `GroupingCompositeValidationResult` object. The major difference to `CompositeValidationResult` is that the child validation results do not form a new level of messages: **WHY?**
+    Consider the example below. In this case, the last two validation messages are both related to Account Number property validation. They are returned from a validation method as part of a `GroupingCompositeValidationResult` object. The major difference to `CompositeValidationResult` is that the child validation results do not form a new level of messages:
 
 > *   Broker Profile has not valid data: 
 >     *   Division is not specified;
