@@ -1,33 +1,33 @@
-Every workflow type has to have a class that manages a workflow processing. The class has to implement *IApplicationTypeProvider* interface.
+Every workflow (or application) type must have a class that manages processing of workflows of that particular type. Such a class is known as an _application type provider_. An application type provider class has to implement the `IApplicationTypeProvider` interface.
 
-When workflow has to be **saved without status change** *Application Manager* executes *IApplicationTypeProvider* interface methods in next order:
+## Saving Workflows
 
-1. **ValidateApplicationBeforeSaved**: workflow validation should be performed. If validation fails, method returns false and populates business errors collection, processing is interrupted;
+Whenever a workflow has to be saved **without a change to its status**, The *Application Manager* executes methods found in the `IApplicationTypeProvider` interface in the following order:
 
-2. **BeforeApplicationSaved**: method should execute actions related to workflow saving like custom workflow change tracking etc;
+1. `ValidateApplicationBeforeSaved`: Workflow validation should be performed. If validation fails, the method should return false and populate the business errors collection. The remaining steps will only occur if the workflow passes validation.
 
-3. **BeforeApplicationCreated**: method executed if workflow is new. Similar to previous method with the fact new application would be saved;
+2. `BeforeApplicationSaved`: This method should execute actions related to workflow saving, such as custom workflow change tracking, etc.
 
-4. **GetApplicationDataForSaving**: method has to return data container class to be xml serialized and saved into database;
+3. `BeforeApplicationCreated`: This method will be executed if the workflow is new. It is similar to the previous method.
 
-5. **AfterApplicationSaved**: method should execute actions related to workflow saving that with saved in database workflow to satisfy foreign key constraints in database;
+4. `GetApplicationDataForSaving`: This method has to return a serializable data container object. This object will be XML serialized and saved into the database, in the `APP_DATA` column of the `app.APPLICATIONS` table.
 
-After this workflow would be reloaded.
+5. `AfterApplicationSaved`: This method should execute actions related to workflow saving that should occur after the workflow itself is saved, such as actions to satisfy foreign key constraints in the database.
 
-***
+Most of the above methods accept the application to be saved, a database context, and a collection of `BusinessError`s as arguments. After these steps, the workflow should be reloaded.
 
-On **workflow loading** *Application Manager* executes *IApplicationTypeProvider* interface methods in next order:
+Whenever a workflow has to be saved **including a change to its status**, the *Application Manager* executes methods found in the `IApplicationTypeProvider` interface in the following order:
 
-1. **AfterApplicationLoaded**: method has to initialize workflow data based on deserialized xml data.
+1. Workflow validation should be performed. If validation fails, the method should return false and populate the business errors collection. The remaining steps will only occur if the workflow passes validation.
 
-***
+2. `BeforeApplicationStateChanged`: This method should execute actions related to workflow status changes, such as the creation of new bonds or invoices.
 
-When workflow has to be **saved with status change** *Application Manager* executes *IApplicationTypeProvider* interface methods in next order:
+3. Next, the steps that are related to saving a workflow without a state change would be executed.
 
-1. **ValidateApplicationBeforeStateChanged**: workflow validation should be performed. If validation fails, method returns false and populates business errors collection, processing is interrupted;
+4. `AfterApplicationStateChanged`: This method should execute actions related to workflow state changes after the workflow itself is saved, such as actions to satisfy foreign key constraints in the database.
 
-2. **BeforeApplicationStateChanged**: method should execute actions related to workflow status change like new bond or invoices creation etc;
+## Loading Workflows
 
-3. Operations that corresponds to workflow saving without state change would be executed next;
+When a workflow is loaded, the *Application Manager* executes *IApplicationTypeProvider* interface methods in next order:
 
-4. **AfterApplicationStateChanged**: method should execute actions related to workflow state change with saved in database workflow to satisfy foreign key constraints in database;
+1. `AfterApplicationLoaded`: method has to initialize workflow data based on deserialized XML data.
