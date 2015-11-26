@@ -6,9 +6,9 @@ Whenever a workflow has to be saved **without a change to its status**, The *App
 
 1. `ValidateApplicationBeforeSaved`: Workflow validation should be performed. If validation fails, the method should return false and populate the business errors collection. The remaining steps will only occur if the workflow passes validation.
 
-2. `BeforeApplicationSaved`: This method should execute actions related to workflow saving, such as custom workflow change tracking, etc.
+2. `BeforeApplicationSaved` (for existing workflows only): This method should execute actions related to workflow saving, such as custom workflow change tracking, etc.
 
-3. `BeforeApplicationCreated`: This method will be executed if the workflow is new. It is similar to the previous method.
+3. `BeforeApplicationCreated` (for new workflows only): This method is similar to the previous method.
 
 4. `GetApplicationDataForSaving`: This method has to return a serializable data container object. This object will be XML serialized and saved into the database, in the `APP_DATA` column of the `app.APPLICATIONS` table.
 
