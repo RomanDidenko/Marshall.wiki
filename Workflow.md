@@ -4,7 +4,7 @@ A workflow object is represented by the following data:
 
 * A descriptive name of the workflow. This typically indicates the workflow type as well as the target of the workflow.
 * The type of the workflow. This is a reference to one of the predefined workflow types.
-* The current state of the application. This is a reference to one of the predefined workflow states. Optionally, the workflow can also include a reason for being in its current state. 
+* The current state of the workflow. This is a reference to one of the predefined workflow states. Optionally, the workflow can also include a reason for being in its current state. 
 * The date and time when the workflow was first created.
 * The date and time when the workflow was most recently changed.
 * The person responsible for the most recent change.
