@@ -1,13 +1,14 @@
-Marshall System provides infrastructure for Workflows implementation.
+The Marshall System facilitates the processing of many operational business activities through the use of _workflows_ (also occasionally referred to as _applications_, although the use of this term is deprecated). Examples of such workflows include the processing of new bonds, bond extensions, and facility reviews. Users with the appropriate permissions are able to create new workflows, search for existing workflows and change their state as necessary. 
 
 A workflow object is represented by the following data:
 
-* `Data`: an object that is stores workflow state
-* `Application Type`: a reference to predefined workflow type
-* `Name`
-* `Last changed by and on`
-* `Current state`: a reference to predefined workflow state
-* `Current state reason`: reference to predefined workflow state
+* A descriptive name of the workflow. This typically indicates the workflow type as well as the target of the workflow.
+* The type of the workflow. This is a reference to one of the predefined workflow types.
+* The current state of the application. This is a reference to one of the predefined workflow states. Optionally, the workflow can also include a reason for being in its current state. 
+* The date and time when the workflow was first created.
+* The date and time when the workflow was most recently changed.
+* The person responsible for the most recent change.
+* The actual contents of the workflow. This is arbitrary data, and will vary between different workflow types.
 
 In the Marshall database, workflows are stored in the `app.Applications` table. The actual contents of the workflow is saved as an XML serialized data object, inside the `APP_DATA` column.
 
