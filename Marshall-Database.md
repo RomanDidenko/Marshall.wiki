@@ -12,7 +12,7 @@ The Marshall database is divided into several schemas that almost always corresp
 | ent    | Entity Service
 | fac    | Facility Service
 | frx    | Forex Service
-| ivd    | ???
+| ivd    | Information Vendor data
 | log    | Marshall Logging
 | man    | Mandate Service
 | mon    | Monitoring / Watchlist
@@ -22,7 +22,6 @@ The Marshall database is divided into several schemas that almost always corresp
 | rsk    | Risk Service
 | rul    | Rules
 | sng    | Sequence Number Generator
-| stm    | ???
 | usr    | User Service
 | web    | Web Services
 
