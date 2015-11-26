@@ -25,7 +25,7 @@ The Marshall database is divided into several schemas that almost always corresp
 | usr    | User Service
 | web    | Web Services
 
-Functionality related to specific service should be implemented in correspondent database schema (tables, stored procedures, functions etc). It is important to stress that Marshall Database does not have triggers and developers are not allowed to use them.
+Any database functionality related to a specific service (such as tables, stored procedures or functions) should be implemented in the correspondent database schema. It is important to stress that the Marshall Database does not have support for triggers and developers are not allowed to use them.
 
 Every table in database has the following set of standard columns:
 
