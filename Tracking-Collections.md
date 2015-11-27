@@ -15,9 +15,9 @@ Two tracking collections where implemented to provide information about
 Both classes implement:
 
 *   Several interfaces, including `IBindingList`, `INotifyPropertyChanged` and `ICancelAddNew`. These are useful in scenarios where the collections are bound to grids. Note that several of the interfaces are inherited from the `BindingListInternal` class.
-*   The `ITrackableObject` interface. This interface provides information on whether a collection has any changes (`IsChanged` property, `HasNativeChanges` property always return false). `AcceptChanges` interface method revert collection data to its original state: removed objects would be restored, added objects would be removed, and modified objects data would be reverted to original one.
+*   The `ITrackableObject` interface. This interface provides information on whether a collection has any changes, through the `IsChangedProperty`. It also provides the `AcceptChanges()` method, which is discussed below. Note that the `HasNativeChanges` property is not used in tracking collections, since the collections have no mutable properties of their own. 
 *   `GetAddedItems()`, `GetDeletedItems()` - These methods return a collection of added or deleted items, useful for when changes need to be saved.
-*   `Merge(this ICollection<T> collection, IEnumerable<T> items)` - This method adds items from the given collection into the current one. It also adds all changes (added and deleted items, as well as modified items for mutable `TrackingList`s).
+*   `Merge(this ICollection<T> collection, IEnumerable<T> items)` - This method adds items from the given collection into the current one. Items already in the current collection are skipped. It also adds all changes (added and deleted items, as well as modified items for mutable `TrackingList`s).
 *   `IsChanged` - This property indicates whether any additions or removals have occurred to the tracking collection. For the (mutable) `TrackingList`, this will also indicate whether any changes have occurred to items inside the collection. 
 *   `Add(T item)`, `Remove(T item)` - These methods add or remove an item to the collection. This causes the collection to become modified (this is indicated by the `IsChanged` property). These methods should be used as a result of user activity. **Note that adding an item and then removing the same item later will cancel out - this will result in an unmodified collection.**
 *   `Attach(T item)`,  `Detach(T item)` - These methods add or remove an item to the collection **without marking the item as added or deleted.**  These methods should only be used for _internal_ modification of data, such as merging two already saved collections into one. 
@@ -34,17 +34,18 @@ In addition to the above, `TrackingList<T>` also provides the following methods.
 
  * `GetChangedItems()` - This method returns all items that have been changed in some way, as well as any items added to the `TrackingList`. The items in the collection must implement the `ITrackableObject` for this method to function correctly.
  * `GetChanges()` - This method returns only the items that have been changed in some way. Added items are not returned. The items in the collection must implement the `ITrackableObject` for this method to function correctly.
-
-`SimpleTrackingList<T>` implements `MarkAllItemsAsNew` method to mark current collection items as new and removes any delete items track;
-`TrackingList<T>` implements `MarkAsNew(Action<T> itemAction)` method to mark current collection items as new and removes any delete items track. Method accepts function to be executed against every new item in collection. Alternatively, the `CollectionExtender` class implements a `MarkAsNew()` extension method that marks all items in a `TrackingList` of `EntityBaseClass` items as new items. This method does not accept any arguments, but requires that the items inherit from `EntityBaseClass`. To mark all items in a collection as new next code should be called:
+ * `MarkAsNew(Action<T> itemAction)` - This method will mark every item currently in the collection as new and will also clear the list of deleted items. The method accepts a function to be executed against every new item in the collection. 
+ * Alternatively, the `CollectionExtender` class implements a `MarkAsNew()` extension method that marks all items in a `TrackingList` of `EntityBaseClass` items as new items. This method does not accept any arguments, but requires that the items inherit from `EntityBaseClass`. The following example shows how to use either method to mark all items as new:
 
 ``` C#
-    // Mark items as new by calling MarkAsNew() on each one.
+    // Mark all items as new by calling MarkAsNew() on each one.
     items.MarkAsNew(i => i.MarkAsNew());
     
     // OR: If items inherit from EntityBaseClass
     items.MarkAsNew();
 ```
+
+ * In `SimpleTrackingList<T>`, the same functionality is provided by the `MarkAllItemsAsNew()` method. 
 
 ## [Data saving with Tracking collections](http://innojhb01.bbdnet.bbd.co.za/MarshallGuidelines/#TOC)
 
@@ -87,7 +88,7 @@ private void SavePolicyStateLogs(CreditPolicyExt policy, MarshallDatabase databa
 }
 ```
 
-At the moment methods do not take into account data conflicts but it would be implemented for `SaveTrackingList2` using records version saved in timestamp column.
+Currently, the above methods do not take into account data conflicts. This could be implemented at a later date for `SaveTrackingList2`, by using the record version saved in timestamp column.
 
 The methods work very well to save data that has no dependent objects. Unfortunately, they are not very suitable in more complex scenarios. However, the tracking collections still provide enough information keep the saving process simple and clear. As an example we can use the saving of _trade credit policy insurance periods_.
 
