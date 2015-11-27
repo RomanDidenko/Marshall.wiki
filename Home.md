@@ -34,7 +34,6 @@
 ***
 
 * How To  
-  * [Expose cached dictionary of entities on service side](https://github.com/Roman-Didenko/Marshall/wiki/How-to-make-dictionary-data-available-on-service-side)
   * [Save a Business Entity with dependencies] (https://github.com/Roman-Didenko/Marshall/wiki/How-to-save-a-Business-Entity-with-dependencies)
 
 [Reference-Number]: https://github.com/Roman-Didenko/Marshall/wiki/Reference-Number
