@@ -14,10 +14,10 @@ Two tracking collections where implemented to provide information about
 
 Both classes implement:
 
-*   `IBindingList` and `ICancelAddNew` (as well as some other common interfaces) and can be used in scenarios with bindings to grids;
-*   `ITrackableObject` interface and provide information whether a collection has changes or not (`IsChanged` property, `HasNativeChanges` property always return false). `AcceptChanges` interface method revert collection data to its original state: removed objects would be restored, added objects would be removed, and modified objects data would be reverted to original one.
+*   Several interfaces, including `IBindingList`, `INotifyPropertyChanged` and `ICancelAddNew`. These are useful in scenarios where the collections are bound to grids. Note that several of the interfaces are inherited from the `BindingListInternal` class.
+*   The `ITrackableObject` interface. This interface provides information on whether a collection has any changes (`IsChanged` property, `HasNativeChanges` property always return false). `AcceptChanges` interface method revert collection data to its original state: removed objects would be restored, added objects would be removed, and modified objects data would be reverted to original one.
 *   `GetAddedItems()`, `GetDeletedItems()` - These methods return a collection of added or deleted items, useful for when changes need to be saved.
-*   `Merge` method adds items and all changes (_added_, _deleted_, _modified_ items) from one trackable collection to another. -- ???
+*   `Merge(this ICollection<T> collection, IEnumerable<T> items)` - This method adds items from the given collection into the current one. It also adds all changes (added and deleted items, as well as modified items for mutable `TrackingList`s).
 *   `IsChanged` - This property indicates whether any additions or removals have occurred to the tracking collection. For the (mutable) `TrackingList`, this will also indicate whether any changes have occurred to items inside the collection. 
 *   `Add(T item)`, `Remove(T item)` - These methods add or remove an item to the collection. This causes the collection to become modified (this is indicated by the `IsChanged` property). These methods should be used as a result of user activity. **Note that adding an item and then removing the same item later will cancel out - this will result in an unmodified collection.**
 *   `Attach(T item)`,  `Detach(T item)` - These methods add or remove an item to the collection **without marking the item as added or deleted.**  These methods should only be used for _internal_ modification of data, such as merging two already saved collections into one. 
@@ -48,7 +48,7 @@ In addition to the above, `TrackingList<T>` also provides the following methods.
 
 ## [Data saving with Tracking collections](http://innojhb01.bbdnet.bbd.co.za/MarshallGuidelines/#TOC)
 
-`MarshallDatabase` class implements two methods to save data provided in tracking collections: `SaveTrackingList` and `SaveTrackingList2`. The only difference between these two methods is the data type of the record version row (`DBC_RECVER`) in the destination table. If the record version is a `byte` (which is the case for certain older tables in Marshall), the first method should be used. If it is a `timestamp`, the second method should be used, once the entity to be saved implements the `IVersionedEntity` interface.
+The `MarshallDatabase` class implements two methods to save entities contained in tracking collections: `SaveTrackingList` and `SaveTrackingList2`. The only difference between these two methods is the data type of the record version row (`DBC_RECVER`) in the destination table. If the record version is a `byte` (which is the case for certain older tables in Marshall), the first method should be used. If it is a `timestamp`, the second method should be used, once the entity to be saved implements the `IVersionedEntity` interface.
 
 As an example _trade credit policy state logs_ saving can be used:
 
@@ -89,13 +89,13 @@ private void SavePolicyStateLogs(CreditPolicyExt policy, MarshallDatabase databa
 
 At the moment methods do not take into account data conflicts but it would be implemented for `SaveTrackingList2` using records version saved in timestamp column.
 
-The methods work very well to save data that has no dependent objects. They do not work so well in more complex scenarios. But tracking list provides enough information to have saving logic simple and clear. As an example we can use saving of _trade credit policy insurance periods_.
+The methods work very well to save data that has no dependent objects. Unfortunately, they are not very suitable in more complex scenarios. However, the tracking collections still provide enough information keep the saving process simple and clear. As an example we can use the saving of _trade credit policy insurance periods_.
 
-`Policy` data structure is as next:
+The `Policy` entity has the following data structure:
 
-*   Policy has collection of Insurance Periods;
-*   Insurance Periods has collection of Schedules. Schedules cannot be deleted;
-*   Schedule has collection of Addendums and some other collections;
+*   Each Policy has a collection of Insurance Periods;
+*   Each Insurance Period has a collection of Schedules. Schedules cannot be deleted;
+*   Each Schedule has a collection of Addendums, as well as some other collections.
 
 ``` C#
 private bool SaveCreditPolicyInsurancePeriods(CreditPolicyExt policy, MarshallDatabase database, Collection<BusinessError> errors)
