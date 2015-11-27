@@ -1,3 +1,5 @@
+## Introduction 
+
 Two tracking collections where implemented to provide information about
 
 *   Added items
@@ -8,29 +10,37 @@ Two tracking collections where implemented to provide information about
 
 `SimpleTrackingList<T>` does not track changes made in item data and cannot give modified items. Should be used for not mutable objects. For example structures, simple types like `decimal`, `int`, `string`, or any objects that not expected to be changed or its changes are not important.
 
+## Working with Tracking Lists
+
 Both classes implement:
 
 *   `IBindingList` and `ICancelAddNew` (as well as some other common interfaces) and can be used in scenarios with bindings to grids;
 *   `ITrackableObject` interface and provide information whether a collection has changes or not (`IsChanged` property, `HasNativeChanges` property always return false). `AcceptChanges` interface method revert collection data to its original state: removed objects would be restored, added objects would be removed, and modified objects data would be reverted to original one.
-*   `GetAddedItems`, `GetDeletedItems`, `GetChangedItems` methods gives collection of added, deleted and changed items that can be used on data saving functionality.
-*   `GetChanges` method returns new trackable collection that contains only changes: all unchanged items excluded. Such data can be send for saving: any unmodified data would be excluded.
-*   `Merge` method adds items and all changes (_added_, _deleted_, _modified_ items) from one trackable collection to another.
-*   `Remove`, _Add_ methods remove and add item to a collection and the collection become modified (`IsChanged` == true). The methods should be used as result of user editing activity: user have deleted or added some items.
-*   `Attach`, `AttachRange`, `Detach`, `DetachRange` methods performs manipulations with collection and does not mark attached items as added and detached items as deleted. It is important to note if collection, for example, has one _changed_ item that would be detached, _modified_ (_changed_) collection become _not modified_. 
+*   `GetAddedItems()`, `GetDeletedItems()` - These methods return a collection of added or deleted items, useful for when changes need to be saved.
+*   `Merge` method adds items and all changes (_added_, _deleted_, _modified_ items) from one trackable collection to another. -- ???
+*   `IsChanged` - This property indicates whether any additions or removals have occurred to the tracking collection. For the (mutable) `TrackingList`, this will also indicate whether any changes have occurred to items inside the collection. 
+*   `Add(T item)`, `Remove(T item)` - These methods add or remove an item to the collection. This causes the collection to become modified (this is indicated by the `IsChanged` property). The methods should be used as a result of user activity. **Note that adding an item and then removing the same item later will cancel out - this will result in an unmodified collection. **
+*   `Attach(T item)`,  `Detach(T item)`, methods performs manipulations with collection and does not mark attached items as added and detached items as deleted. It is important to note if collection, for example, has one _changed_ item that would be detached, _modified_ (_changed_) collection become _not modified_. 
 Another example: 
  ** an item is _added_ to collection: collection would have one added item. 
  ** item _detached_: collection would be _not modified_ again. 
 
 The same behavior would be achieved if `Remove` method would be used: adding and then removing an item has no resulting effect on a collection. So the `Attach`, `AttachRange`, `Detach` and `DetachRange` methods should be used for _internal_ modification of data, such as merging two already saved collections into one.
-*   `ReplaceItem(T item, T newItem)` method performs _removing_ of specified item and _adding_ of new one as one atomic operation.
-*   `UpdateFromList(TrackingList <t>list)</t>` method replaces its items with items from provided collection and applies all the changes information tracked by provided collection.
-*   `UpdateFromList(IList <t>list)</t>` method replaces its items with items from provided collection and clean-up its change tracking information.
-*   `AcceptChanges` methods accept all the changes in trackable collection. In case of a collection with mutable items `AccpetChanges` method would be called for every item. After the method execution the collection would have `IsChanged` property equal to false.
-*   `RejectChanges` method rejects changes in a collection. In case of a collection with mutable objects, collection item has to implement _RejectChanges_ interface otherwise method throw an exception.
-*   _Clone_ methods clones a collection with all its tracked changes into new collection. Items have to implement *IClonable<T> interface otherwise method throw an exception.
+*   `AttachRange(IEnumerable<T> item)`, `DetachRange(IEnumerable<T> item)` - These methods attach or detach an entire collection of items, using the same rules as `Attach(T item)` and `Detach(T item)`.
+*   `ReplaceItem(T item, T newItem)` - This method replaces the provided existing item, with the provided new item. The existing item will be classified as _removed_, and the new item will be classified as _added_. 
+*   `UpdateFromList(TrackingList<T> list)` - This method replaces its items with items from the provided collection, including all change information (added and removed items). All previously existing change information is cleared.  
+*   `UpdateFromList(IList<T> list)` - This method replaces its items with items from the provided collection. Since an `IList` does not contain any change information, all existing change information is cleared.
+*   `AcceptChanges()` - This method accepts all the changes in the tracking collection, by simply clearing all change information (added and removed items).  For the (mutable) `TrackingList`, this method also calls the `AcceptChanges()` method for every item in the collection. After the method is executed, the collection will have its `IsChanged` property equal to false.
+*   `RejectChanges()` - This method rejects changes in a collection. This is done by removing all items in the `AddedItems` collection, and restoring all items in the `DeletedItems` collection.  In the case of a mutable `TrackingList`, this method also reverts all changes made inside every item, by calling the `RejectChanges()` method on each item. To facilitate this, the items in the collection must implement the `IRejectChanges` interface or this method will throw an exception.
+*   `Clone()` - This method clones the collection into a new collection, including all tracked changes. Each item in the collection must implement the `IClonable<T>` interface, or this method will throw an exception.
+
+
+In addition to the above, `TrackingList<T>` also provides the following methods. These are mostly related to tracking changes within its contained items.
+
+ * `GetChangedItems()` - This method returns all items that have been changed in some way, as well as any items added to the `TrackingList`. The items in the collection must implement the `ITrackableObject` for this method to function correctly.
+ * `GetChanges()` - This method returns only the items that have been changed in some way. Added items are not returned. The items in the collection must implement the `ITrackableObject` for this method to function correctly.
 
 _SimpleTrackingList<T>_ implements _MarkAllItemsAsNew_ method to mark current collection items as new and removes any delete items track;
-
 _TrackingList<T>_ implements _MarkAsNew_ method to mark current collection items as new and removes any delete items track. Method accepts function to be execute against every _new_ item in collection. To mark all items in a collection as new next code should be called:
 
 ``` C#
@@ -41,7 +51,9 @@ _TrackingList<T>_ implements _MarkAsNew_ method to mark current collection items
 
 ## [Data saving with Tracking collections](http://innojhb01.bbdnet.bbd.co.za/MarshallGuidelines/#TOC)
 
-`MarshallDatabase` class implements two methods to save data provided in tracking collections: `SaveTrackingList` and `SaveTrackingList2`. The only difference two methods have is the data type of record version row in destination table: if record version is `byte` first method should be used, if record version type is `timestamp`, class should implement `IVersionedEntity` interface and the method can be used. As an example _trade credit policy state logs_ saving can be used:
+`MarshallDatabase` class implements two methods to save data provided in tracking collections: `SaveTrackingList` and `SaveTrackingList2`. The only difference between these two methods is the data type of the record version row (`DBC_RECVER`) in the destination table. If the record version is a `byte` (which is the case for certain older tables in Marshall), the first method should be used. If it is a `timestamp`, the second method should be used, once the entity to be saved implements the `IVersionedEntity` interface.
+
+As an example _trade credit policy state logs_ saving can be used:
 
 ``` C#
 private void SavePolicyStateLogs(CreditPolicyExt policy, MarshallDatabase database, Collection<BusinessError> errors)
@@ -206,4 +218,4 @@ private bool SaveCreditPolicyInsurancePeriods(CreditPolicyExt policy, MarshallDa
 
 ```
 
-So, tracking collections gives opportunity to save only changes back to database opposite to current widely used approach when all required data is re-loaded from database, every property on every object (even not modified) is re-assigned with values from provided object, version increased by 1 and data is saved back to database (kind of dummy update for every object in the graph of objects).
+So, tracking collections gives opportunity to save only changes back to database opposite to current widely used approach when all required data is reloaded from database, every property on every object (even not modified) is reassigned with values from provided object, version increased by 1 and data is saved back to database (kind of dummy update for every object in the graph of objects).
