@@ -54,7 +54,12 @@ In addition to the above, `TrackingList<T>` also provides the following methods.
 
 The `MarshallDatabase` class implements the `SaveTrackingList()` method to save entities contained in tracking collections. `SimpleTrackingList` collections are usually saved using the `SaveSimpleDependencies()` method.
 
-**STUB: Explain parameters of this method**
+The `SaveTrackingList` method takes the following parameters:
+
+ * The database table where the entities should be saved. 
+ * The `TrackingList` of entities to be saved. 
+ * Whether or not deleted items should be handled as a separate database commit. This is useful if these deletions have to occur before the inserts and updates.
+ * An `Action` or lambda expression that will be used to update the values of each database record to the values contained in the entity. The `Action` should have the entity and database record as parameters.
 
 As an example, _trade credit policy state logs_ saving can be used:
 
