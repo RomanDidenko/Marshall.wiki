@@ -1,14 +1,16 @@
 ## Introduction 
 
-Two tracking collections where implemented to provide information about
+In the Marshall System, it is often necessary to save an entire collection of entities at once. In such a collection, some entities may have been added, others removed, and still others could have had their properties changed. Instead of performing each insert, update and delete of these entities as individual operations, all of these changes should be combined and presented to the appropriate service as a single request. At the same time, it is often not necessary to save every entity in the collection. In other words, if an entity was not added, deleted or changed in any way, then it should be ignored when changes are saved.
+
+In order to provide this functionality, two collections are available in the Marshall System, in the `Lombard.Common` project. These are `TrackingList<T>` and `SimpleTrackingList<T>`. `TrackingList<T`> is a collection that automatically tracks the following:
 
 *   Added items
 *   Removed items
-*   Modified items (only in case of mutable objects)
+*   Modified items
 
-`TrackingList<T>` provides mentioned information in case if element type _T_ implements `ITrackableObject` interface.
+It is important to note that `TrackingList<T>` can only be used to contain entities that implement the `ITrackableObject` interface. It is this interface that provides the necessary functionality to be able to keep track of changes inside each entity, and even revert them if desired.
 
-`SimpleTrackingList<T>` does not track changes made in item data and cannot give modified items. Should be used for not mutable objects. For example structures, simple types like `decimal`, `int`, `string`, or any objects that not expected to be changed or its changes are not important.
+The second available collection, `SimpleTrackingList<T>`, is similar to `TrackingList<T>` except that it does cannot track changes made inside each entity, and therefore does not need entities to implement the `ITrackableObject` interface. This collection only provides tracking for added or removed items, and therefore should not be used for mutable objects. Simple types, like `decimal`, `int`, `string`, structures or any objects that not expected to be changed in any significant way, are good candidates for a `SimpleTrackingList<T>`.
 
 ## Working with Tracking Lists
 
@@ -50,9 +52,11 @@ In addition to the above, `TrackingList<T>` also provides the following methods.
 
 ## [Data saving with Tracking collections](http://innojhb01.bbdnet.bbd.co.za/MarshallGuidelines/#TOC)
 
-The `MarshallDatabase` class implements two methods to save entities contained in tracking collections: `SaveTrackingList` and `SaveTrackingList2`. The only difference between these two methods is the data type of the record version row (`DBC_RECVER`) in the destination table. If the record version is a `byte` (which is the case for certain older tables in Marshall), the first method should be used. If it is a `timestamp`, the second method should be used, once the entity to be saved implements the `IVersionedEntity` interface.
+The `MarshallDatabase` class implements the `SaveTrackingList()` method to save entities contained in tracking collections. `SimpleTrackingList` collections are usually saved using the `SaveSimpleDependencies()` method.
 
-As an example _trade credit policy state logs_ saving can be used:
+**STUB: Explain parameters of this method**
+
+As an example, _trade credit policy state logs_ saving can be used:
 
 ``` C#
 private void SavePolicyStateLogs(CreditPolicyExt policy, MarshallDatabase database, Collection<BusinessError> errors)
@@ -88,8 +92,6 @@ private void SavePolicyStateLogs(CreditPolicyExt policy, MarshallDatabase databa
 	}
 }
 ```
-
-Currently, the above methods do not take into account data conflicts. This could be implemented at a later date for `SaveTrackingList2`, by using the record version saved in timestamp column.
 
 The methods work very well to save data that has no dependent objects. Unfortunately, they are not very suitable in more complex scenarios. However, the tracking collections still provide enough information keep the saving process simple and clear. As an example we can use the saving of _trade credit policy insurance periods_.
 
