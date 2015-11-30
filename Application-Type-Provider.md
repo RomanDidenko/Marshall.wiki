@@ -14,7 +14,7 @@ Whenever a workflow has to be saved **without a change to its status**, The *App
 
 5. `AfterApplicationSaved`: This method should execute actions related to workflow saving that should occur after the workflow itself is saved, such as actions to satisfy foreign key constraints in the database.
 
-Most of the above methods accept the application to be saved, a database context, and a collection of `BusinessError`s as arguments. After these steps, the workflow should be reloaded.
+Most of the above methods accept the application to be saved, a database context, and a collection of `BusinessError` objects as arguments. After these steps, the workflow should be reloaded.
 
 Whenever a workflow has to be saved **including a change to its status**, the *Application Manager* executes methods found in the `IApplicationTypeProvider` interface in the following order:
 
