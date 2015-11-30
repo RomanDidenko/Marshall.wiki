@@ -1,5 +1,7 @@
 **This article is a work in progress. The article submitter may also have been rushed for time. You can help the wiki by editing the hell out of it.**
 
+
+## Complete example
 To implement entity loading and saving, the following example can be used:
 
 ``` C#
@@ -97,8 +99,7 @@ public class WordingTemplateManager : TrackableEntityDictionaryBase<WordingTempl
 
 	protected override bool Validate(TrackingList<WordingTemplate> entities, MarshallDatabase database, Collection<BusinessError> businessErrors)
 	{
-		// Custom Validation would go here.
-
+                // Custom validation logic would go here.
 		return base.Validate(entities, database, businessErrors);
 	}
 }
