@@ -2,7 +2,7 @@
 
 ## Using a script
 
-A Powershell script is available to install all the required certificates. It is located in the 'Production Tools\Certificates' folder, with the name `install.ps1`. If this script fails to install the certificates correctly. use the below manual method instead.
+A Powershell script is available to install all the required certificates. It is located in the 'Production Tools\Certificates' folder, with the name `install.ps1`. If this script fails to install the certificates correctly, use the below manual method instead.
 
 ## Manual Method
  * Open the Microsoft Management Console (mmc.exe, directly from the Start menu search box).
