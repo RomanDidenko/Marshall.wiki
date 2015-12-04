@@ -6,7 +6,7 @@ A Powershell script is available to install all the required certificates. It is
 
 ## Manual Method
  * Open the Microsoft Management Console (type `mmc` directly from the Start menu search box).
- * Select File -> Add/Remove Snap-in.
+ * Select _File -> Add/Remove Snap-in_.
  * In the dialogue window displayed, select _Certificates_ and click on _Add_. This will open another dialogue window.
  * The next dialogue window, select _Computer Account_, then _Local Computer_. After completing this step, the management console should look like this:
  ![](mmcScreenshot.PNG)
