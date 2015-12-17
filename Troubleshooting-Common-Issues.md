@@ -11,6 +11,8 @@
   * Authentication - Windows: Read/Write. **Important: if this option in not in the list, see "Enabling Windows Authentication".**
   * SSL Settings - Read/Write
 
+ After changing the above settings, restart the IIS web server.
+
 * **All requests to Marshall services (ServiceHost, etc) result in HTTP 404 errors**
 
  This error can be caused by Skype listening on port 80 and 443, which interferes with IIS and anything hosted on it. To resolve this, launch Skype, go to `Tools -> Options -> Advanced -> Connection` and uncheck the "Use port 80 and 443 for additional incoming connections" option.
