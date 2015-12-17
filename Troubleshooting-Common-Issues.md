@@ -15,7 +15,7 @@
 
  This error can be caused by Skype listening on port 80 and 443, which interferes with IIS and anything hosted on it. To resolve this, launch Skype, go to `Tools -> Options -> Advanced -> Connection` and uncheck the "Use port 80 and 443 for additional incoming connections" option.
 
-![](SkypeAdvancedSettings.png)
+![](SkypeAdvancedSettings.PNG)
 
 * **Enabling Windows Authentication**
 
@@ -23,7 +23,7 @@
 
 <table>
 <tr>
-<td><img src="Warning.png"/> </td>
+<td><img src="Warning.png" width="64"/> </td>
 <td> <b>Windows Authentication is only available in Professional (or higher) versions of Windows. Windows Home Edition does not have this feature, and it is required for Marshall to run.</b></td>
 </tr>
 </table>
