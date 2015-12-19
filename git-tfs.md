@@ -23,6 +23,7 @@ git tfs pull 2>&1 || goto :error
 git -c diff.mnemonicprefix=false -c core.quotepath=false fetch origin 2>&1 || goto :error
 git -c diff.mnemonicprefix=false -c core.quotepath=false pull origin master 2>&1 || goto :error
 git tfs rcheckin 2>&1
+git tfs checkin 2>&1
 git tfs pull 2>&1 || goto :error
 git -c diff.mnemonicprefix=false -c core.quotepath=false push -v --tags origin master:master 2>&1 || goto :error
 
