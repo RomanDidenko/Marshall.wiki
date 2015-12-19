@@ -1,6 +1,6 @@
 ## Surety
 
-To initialize git repository linked to tfs:
+### To initialize git repository linked to tfs:
 
 - install [git-tfs](https://github.com/git-tfs/git-tfs) sing [Chocolatey](http://chocolatey.org/). If Chocolatey is already installed on your computer, run choco install gittfs to install the [Chocolatey package](http://chocolatey.org/packages/gittfs); 
 
@@ -14,7 +14,7 @@ To initialize git repository linked to tfs:
     git tfs bootstrap 02b9b5a59417d2ccb1470af16b369a5426b79a76
 ```
 
-To synchronize git and tfs repository execute next batch file:
+### To synchronize git and tfs repository execute next batch file:
 
 ```
 cd repo 2>&1 || goto :end
@@ -31,3 +31,5 @@ cd..
 
 :end
 ```
+
+Any conflicts in git repository should be resolved to finish synchronisation
