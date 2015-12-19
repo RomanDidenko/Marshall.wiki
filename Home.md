@@ -35,6 +35,7 @@
 
 * How To  
   * [Save a Business Entity with dependencies] (https://github.com/Roman-Didenko/Marshall/wiki/How-to-save-a-Business-Entity-with-dependencies)
+  * [Manage git-tfs repository](git-tfs)
 
 [Reference-Number]: https://github.com/Roman-Didenko/Marshall/wiki/Reference-Number
 [Marshall-Database]: https://github.com/Roman-Didenko/Marshall/wiki/Marshall-Database
