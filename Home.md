@@ -37,6 +37,10 @@
   * [Save a Business Entity with dependencies] (https://github.com/Roman-Didenko/Marshall/wiki/How-to-save-a-Business-Entity-with-dependencies)
   * [Manage git-tfs repository](git-tfs)
 
+***
+
+* [Visual Studio](https://github.com/Roman-Didenko/Marshall/wiki/Visual-Studio)
+
 [Reference-Number]: https://github.com/Roman-Didenko/Marshall/wiki/Reference-Number
 [Marshall-Database]: https://github.com/Roman-Didenko/Marshall/wiki/Marshall-Database
 [Data-Validation]: https://github.com/Roman-Didenko/Marshall/wiki/Data-Validation
