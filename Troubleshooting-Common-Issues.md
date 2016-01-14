@@ -1,3 +1,8 @@
+##Visual Studio
+
+* **Some projects in the Solution fail to load**
+
+  Check the Output window. If it is filled with errors such as "The Web Application Project `Lombard.GeneralAndCommercialWebServices` is configured to use IIS.  Unable to access the IIS metabase. You do not have sufficient privilege to access IIS web sites on your machine.", close Visual Studio, and run it as Administrator.
 
 ##IIS
 
