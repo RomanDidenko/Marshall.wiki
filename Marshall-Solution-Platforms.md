@@ -2,7 +2,7 @@ The Marshall solution supports both `x86` (32-bit) and `x64` (64-bit) platforms,
 
 When adding a new project to the solution, it is important to check that no new solution platforms are added. In the following image, the 'Any CPU' and 'Mixed Platforms' platforms are shown in the platforms list. Any platforms other than `x64` and `x86` must be removed. 
 
-!()[MarshallSolutionPlatforms.png]
+![](MarshallSolutionPlatforms.png)
 
 To remove solution platforms, follow these steps:
 
