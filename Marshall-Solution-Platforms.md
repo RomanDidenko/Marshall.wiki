@@ -1,6 +1,6 @@
 The Marshall solution supports both `x86` (32-bit) and `x64` (64-bit) platforms, through the use of Solution Platforms. Although most of the solution is able to compile for either platform without any additional configuration, certain third-party assemblies used by Marshall have separate binaries for the above platforms. For this reason, it is necessary to have separate platform configurations. The current target platform can be changed from the Configuration Manager. 
 
-When adding a new project to the solution, it is important to check that no new solution platforms are added. In the following image, the 'Any CPU' and 'Mixed Platforms' platforms are shown in the platforms list. Any platforms other than `x64` and `x86` must be removed. 
+When adding a new project to the solution, it is important to check that no new solution platforms are added. In the following image, the `Any CPU` and `Mixed Platforms` platforms are shown in the platforms list. Any platforms other than `x64` and `x86` must be removed. 
 
 ![](MarshallSolutionPlatforms.png)
 
