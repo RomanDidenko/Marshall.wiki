@@ -1,4 +1,4 @@
-## Extensions
+## Visual Studio Extensions
 1. Install all availabe Visual Studio Updates 
 2. Install Extensions:
 
