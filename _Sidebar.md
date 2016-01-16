@@ -39,7 +39,9 @@
   * [Manage git-tfs repository](git-tfs)
 
 ***
- * [Visual Studio](https://github.com/Roman-Didenko/Marshall/wiki/Visual-Studio)
+ * Visual Studio
+  * [Extensions](https://github.com/Roman-Didenko/Marshall/wiki/Visual-Studio-Extensions)
+  * [Tab Settings](https://github.com/Roman-Didenko/Marshall/wiki/Visual-Studio-Tab-Settings)
 
 [Reference-Number]: https://github.com/Roman-Didenko/Marshall/wiki/Reference-Number
 [Marshall-Database]: https://github.com/Roman-Didenko/Marshall/wiki/Marshall-Database
