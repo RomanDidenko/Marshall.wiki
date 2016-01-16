@@ -31,7 +31,7 @@ Every table in database has the following set of standard columns:
 
 *   `DBC_UNIQ_NUM - int identity(1,1) not null`
 *   `DBC_RECVER - timestamp not null`. Also known as the record version.
-*   `DBC_REFNUM - not null, char(29)`. This column stores _Reference Numbers_ of stored entities, and should almost always be the _Clustered Primary Key_ of the table. See [Reference Number] (https://github.com/Roman-Didenko/Marshall/wiki/Reference-Number) for details on how to generate and manipulate reference numbers.
+*   `DBC_REFNUM - not null, char(29)`. This column stores _Reference Numbers_ of stored entities, and should almost always be the _Clustered Primary Key_ of the table. See [Reference Number] (Reference-Number) for details on how to generate and manipulate reference numbers.
 *   `DBC_KEYWORDS - not null nvarchar(255)` (usually). This column has no strict requirements, but is nonetheless required and must be _not null_, even when not actually used. The column may contain any descriptive information about an entity useful to developers, but should **never** be used directly by any Marshall functionality. See the `acc.BusinessProcessTransactionFeatureTemplates` table for an example of how this column could be made useful. Otherwise, an empty string is sufficient.
 
 In addition to these columns, tables should also contain whatever other columns are needed to adequately store all information for business entities. Each of these columns should start with 3 letters that correspond to the entity type (known as the 'entity short name'), followed by an underscore. The short name is decided by the developer when the table is first created, and each entity type should have a unique short name.

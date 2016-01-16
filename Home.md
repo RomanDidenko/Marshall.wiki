@@ -1,50 +1,50 @@
 # Content
 * [Reference Number][Reference-Number]
-* [Persistence] (https://github.com/Roman-Didenko/Marshall/wiki/Persistence)
+* [Persistence] (Persistence)
  * [Marshall Database][Marshall-Database]
-   * [Migration Scripts] (https://github.com/Roman-Didenko/Marshall/wiki/Migration-Scripts)
-* [Business Entity] (https://github.com/Roman-Didenko/Marshall/wiki/Business-Entity)
- * [Data Versioning] (https://github.com/Roman-Didenko/Marshall/wiki/Data-Versioning)
- * [Read Only] (https://github.com/Roman-Didenko/Marshall/wiki/Read-Only-Business-Entity)
- * [Editable] (https://github.com/Roman-Didenko/Marshall/wiki/Editable-Business-Entity)
+   * [Migration Scripts] (Migration-Scripts)
+* [Business Entity] (Business-Entity)
+ * [Data Versioning] (Data-Versioning)
+ * [Read Only] (Read-Only-Business-Entity)
+ * [Editable] (Editable-Business-Entity)
  * [Data Validation][Data-Validation]
  * [Tracking Collections][Tracking-Collections]
-* [Static Data] (https://github.com/Roman-Didenko/Marshall/wiki/Static-Data)
-* [Business Context](https://github.com/Roman-Didenko/Marshall/wiki/Business-Context)
-* [Marshall UI](https://github.com/Roman-Didenko/Marshall/wiki/Marshall-UI)
+* [Static Data] (Static-Data)
+* [Business Context](Business-Context)
+* [Marshall UI](Marshall-UI)
 
 ***
 
-* [User Roles] (https://github.com/Roman-Didenko/Marshall/wiki/User-Roles)
-* [Settings] (https://github.com/Roman-Didenko/Marshall/wiki/Settings)
-* [Workflow (Application)] (https://github.com/Roman-Didenko/Marshall/wiki/Workflow)
- * [Application Type Provider] (https://github.com/Roman-Didenko/Marshall/wiki/Application-Type-Provider)
- * [Application Data] (https://github.com/Roman-Didenko/Marshall/wiki/Application-Data)
+* [User Roles] (User-Roles)
+* [Settings] (Settings)
+* [Workflow (Application)] (Workflow)
+ * [Application Type Provider] (Application-Type-Provider)
+ * [Application Data] (Application-Data)
 
 ***
 
-* [Environments](https://github.com/Roman-Didenko/Marshall/wiki/Environments)
+* [Environments](Environments)
 
 ***
 
 * Support
- * [Trade Credit] (https://github.com/Roman-Didenko/Marshall/wiki/Trade-Credit-Support)
-   * [Risk Rate Import] (https://github.com/Roman-Didenko/Marshall/wiki/Risk-Rate-Import)
+ * [Trade Credit] (Trade-Credit-Support)
+   * [Risk Rate Import] (Risk-Rate-Import)
 
 ***
 
 * How To  
-  * [Save a Business Entity with dependencies] (https://github.com/Roman-Didenko/Marshall/wiki/How-to-save-a-Business-Entity-with-dependencies)
+  * [Save a Business Entity with dependencies] (How-to-save-a-Business-Entity-with-dependencies)
   * [Manage git-tfs repository](git-tfs)
 
 ***
  * Visual Studio
-  * [Extensions](https://github.com/Roman-Didenko/Marshall/wiki/Visual-Studio-Extensions)
-  * [Tab Settings](https://github.com/Roman-Didenko/Marshall/wiki/Visual-Studio-Tab-Settings)
+  * [Extensions](Visual-Studio-Extensions)
+  * [Tab Settings](Visual-Studio-Tab-Settings)
 
-[Reference-Number]: https://github.com/Roman-Didenko/Marshall/wiki/Reference-Number
-[Marshall-Database]: https://github.com/Roman-Didenko/Marshall/wiki/Marshall-Database
-[Data-Validation]: https://github.com/Roman-Didenko/Marshall/wiki/Data-Validation
-[Editable-Business-Entities]: https://github.com/Roman-Didenko/Marshall/wiki/Editable-Business-Entities-Implementation
-[Tracking-Collections]: https://github.com/Roman-Didenko/Marshall/wiki/Tracking-Collections
-[Marshall-Client-Static-Data]: https://github.com/Roman-Didenko/Marshall/wiki/Marshall-Client-Static-Data
+[Reference-Number]: Reference-Number
+[Marshall-Database]: Marshall-Database
+[Data-Validation]: Data-Validation
+[Editable-Business-Entities]: Editable-Business-Entities-Implementation
+[Tracking-Collections]: Tracking-Collections
+[Marshall-Client-Static-Data]: Marshall-Client-Static-Data

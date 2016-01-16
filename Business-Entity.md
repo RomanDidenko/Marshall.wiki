@@ -1,7 +1,7 @@
 ***
 
  * [Read Only] (https://github.com/Roman-Didenko/Marshall/Read-Only-Business-Entity)
- * [Editable] (https://github.com/Roman-Didenko/Marshall/wiki/Editable-Business-Entities-Implementation)
+ * [Editable] (Editable-Business-Entities-Implementation)
 
 ***
 Marshall system operates with Business Entities that represents some business value. For example `Bond`, `BondPeriod`, `BondMember`, `BondMemberBillingDetails`, `Contact`, `Address`, `CurrencyEntity` etc. The term "Business Entity" as it is used on this page should not be confused with the `BusinessEntity` business entity, which represents a company, organization or business unit. Usually it is clear from context which meaning is used. Lombard normally uses only the later definition.

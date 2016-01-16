@@ -30,7 +30,7 @@ To implement a new workflow, follow these steps:
 
 1. In the appropriate service `BusinessEntities` project implement the workflow data class. The class should be a 'plain' class without any logic, since it will be used as a workflow data container for data serialization and storage. Note that any changes made in the class will require the XML data of existing workflows to be revisited and possibly updated directly in the database. This is necessary to ensure that the existing workflows load correctly. 
 
-2. In the appropriate service `BusinessLogic` project implement a class that will manage this workflow on the service side. The class must implement `IApplicationTypeProvider`. It is recommended that the name for the class start with the workflow type name, and end with `ApplicationTypeProvider`. See the [Application Type Provider] (https://github.com/Roman-Didenko/Marshall/wiki/Application-Type-Provider) page for details.
+2. In the appropriate service `BusinessLogic` project implement a class that will manage this workflow on the service side. The class must implement `IApplicationTypeProvider`. It is recommended that the name for the class start with the workflow type name, and end with `ApplicationTypeProvider`. See the [Application Type Provider] (Application-Type-Provider) page for details.
   
 3. Define a new workflow type. This is done by adding a record to `app.APPLICATIONTYPES`.
  * `DBC_REFNUM` should be a reference number with `APT` as the entity short name. See the [reference number](Reference-Number) page for more information on reference numbers.

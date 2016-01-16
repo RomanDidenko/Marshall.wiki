@@ -28,7 +28,7 @@ To create new a entity to store settings, the following steps should be followed
  * Add the class to a relevant `BusinessEntities` project.
  * The class should inherit from `EditableDataClass` and implement tracking of changes in the same way as [Business Entities](Editable-Business-Entity);
  * The class should be WCF serializable. To facilitate this, the class should be decorated with a `DataContract` attribute, and its properties need `DataMember` attributes.
- * The class has to implement validation through the use of validation attributes in the same way as Business Entities. See the [Data Validation page](https://github.com/Roman-Didenko/Marshall/wiki/Data-Validation) for more information.
+ * The class has to implement validation through the use of validation attributes in the same way as Business Entities. See the [Data Validation page](Data-Validation) for more information.
  * The class should be decorated with the `SettingData` attribute. This attribute must have the reference number generated earlier for this settings entity as its argument. 
  * The class should also be decorated with the `XmlDataClass` attribute. This attribute should have the type of the corresponding XML data class for this setting, which is discussed below. 
  * Decorate each property of the class with `DisplayName` and `Category` attributes. These are used by the *Property View* control to group settings by Category, and to display a friendly name for each setting on the UI.
