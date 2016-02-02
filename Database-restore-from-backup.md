@@ -1,0 +1,1 @@
+Marshall database on Dev, UAT, WIP and other non-Prod environments should be done with dedicated script that performs few other database and data tweaks: 
