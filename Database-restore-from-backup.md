@@ -1,1 +1,6 @@
-Marshall database on Dev, UAT, WIP and other non-Prod environments should be done with dedicated script that performs few other database and data tweaks: [RestoreSuretyMarshall.sql](MarshallDatabase/RestoreSuretyMarshall.sql)
+Marshall databases on Dev, UAT, WIP and other non-Prod environments should be restored with dedicated script that performs few database and data tweaks:
+- ["Production Tools\SQL\Restore\RestoreSuretyMarshall.sql"](https://innosys.visualstudio.com/DefaultCollection/_git/Marshall_Surety?path=%2FProduction%20Tools%2FSQL%2FRestore%2FRestoreSuretyMarshall.sql): update @dbBackupFile and @myAccountName variables in the script before run
+- ["Production Tools\SQL\Restore\RestoreSuretyDocumentsDatabase.sql"](https://innosys.visualstudio.com/DefaultCollection/_git/Marshall_Surety?path=%2FProduction%20Tools%2FSQL%2FRestore%2FRestoreSuretyDocumentsDatabase.sql): update @dbBackupFile and @documentsFolderPath variables in the script before run
+- ["Production Tools\SQL\Restore\RestoreSuretyCommunicationsDatabase.sql"](https://innosys.visualstudio.com/DefaultCollection/_git/Marshall_Surety?path=%2FProduction%20Tools%2FSQL%2FRestore%2FRestoreSuretyCommunicationsDatabase.sql): update @dbBackupFile variables in the script before run
+
+P.S. script are located in source control
