@@ -5,7 +5,9 @@ Designer class is generated based on two text templates located in 'Solution Ite
 - ResourceClassBodyTemplate.txt
 - ResourceClassTemplate.txt
 
-A developer must specify MSBuild:ResourceClassGenerator as Custom Tool for a Resource \*.resx file to have correct Designer class generated.
+A developer must specify MSBuild:ResourceClassGenerator as Custom Tool for a Resource \*.resx file to have correct Designer class generated:
+
+![Resource file Custom Tool as MSBuild-ResourceClassGenerator](ResourceCustomTool-MSBuild-ResourceClassGenerator.png)
 
 Marshall CI build process verifies that every Resource \*.resx file with non empty Custom Tool has MSBuild:ResourceClassGenerator specified.
 
