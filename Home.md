@@ -11,6 +11,7 @@
  * [Data Validation][Data-Validation]
  * [Tracking Collections][Tracking-Collections]
 * [Static Data] (Static-Data)
+ * [Adding New Static Data] (Tutorial---Adding-new-Static-Data-entities-to-Marshall)
 * [Business Context](Business-Context)
 * [Marshall UI](Marshall-UI)
 
@@ -24,6 +25,12 @@
 
 ***
 
+Globalization (g11n)
+
+* [Resource Files] (Resource-Designer-class)
+
+***
+
 * [Environments](Environments)
 
 ***
@@ -33,9 +40,9 @@
    * [Risk Rate Import] (Risk-Rate-Import)
 
 ***
-
-* How To  
+ * How to
   * [Save a Business Entity with dependencies] (How-to-save-a-Business-Entity-with-dependencies)
+  * [Install Security Certificates](How-to-Install-Security-Certificates)
   * [Manage git-tfs repository](git-tfs)
 
 ***
