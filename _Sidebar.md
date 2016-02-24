@@ -25,9 +25,8 @@
 
 ***
 
-Globalization (g11n)
-
-* [Resource Files] (Resource-Designer-class)
+* Globalization (g11n)
+  * [Resource Files] (Resource-Designer-class)
 
 ***
 
