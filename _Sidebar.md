@@ -25,6 +25,12 @@
 
 ***
 
+Globalization (g11n)
+
+* [Resource Files] (Resource-Designer-class)
+
+***
+
 * [Environments](Environments)
 
 ***
