@@ -9,6 +9,10 @@ A developer must specify MSBuild:ResourceClassGenerator as Custom Tool for a Res
 
 ![Resource file Custom Tool as MSBuild-ResourceClassGenerator](ResourceCustomTool-MSBuild-ResourceClassGenerator.png)
 
-Marshall CI build process verifies that every Resource \*.resx file with non empty Custom Tool has MSBuild:ResourceClassGenerator specified.
+Innosys.ResourceClassGenerator nuget package must be installed on every solution project.
+The nuget package is implemented as part of Innosys projects.
 
-During a build, Marshall project regenerates a Designer file if Resource file, project file or designer class template file last written date is later than the Designer one.
+Marshall CI build process verifies that every Resource \*.resx file with non empty Custom Tool has MSBuild:ResourceClassGenerator specified (see TFSBuild.proj, VerifyProjectFiles task with its ProhibitedRegex configuration).
+
+During a build, Marshall project regenerates a Designer file if Resource file, project file or designer class template file last written date is later than the Designer one. It is done by Innosys.ResourceClassGenerator.targets registered in a project.
+
