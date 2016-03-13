@@ -1,11 +1,26 @@
 # Deployment
 
-To deploy reports to local server "DatabasesAndReports\Reports\deploy.cmd" batch file should be run with destination server name as parameter.
-There are few batch file to perform deployment to different servers. One of them is localhost.cmd.
+To deploy reports to local server "DatabasesAndReports\Reports\deploy.cmd" batch file should be run with destination server name as a parameter.
+There are few batch files to perform deployment to different servers. One of them is localhost.cmd.
 Deployment process:
 - deletes all reports on the server
 - load a report from ReportsList.txt file
 - if applyGlobalization is set to true (in PublishLombardReports.rss file), adds Culture nullable string parameters
 - deploys a report to the destination server
 - sets a report data source
+- sets a report RDCE property to GenericReportTransformer that enables report dynamic transformations with Lombard.ReportingServices.DictionaryTranslaterTransformation (Innosys.ReportingServices.GenericReportTransformer).
+
 # Reporting Services configuration
+
+To enable reports translation reporting services must be preconfigured.
+To do this LICMarshall\InfrastructureServices\ReportingServices\Deployment\Deploy.ps1 or LICMarshall\InfrastructureServices\ReportingServices\Deployment\Deploy-Remote.ps1 powershell script should be exected.
+The script 
+- copies dlls from LICMarshall\InfrastructureServices\ReportingServices\Deployment\Binaries to the reporting service bin folder (project should be built to have required dll in the folder)
+- transforms reporting service configuration files with transformations available in LICMarshall\InfrastructureServices\ReportingServices\Deployment\Transformations folder
+
+After reporting services configuration is done, a report Culture parameter is used to load a dictionary file withing local Document Management service and perform translation of a report text boxes (<TextRun><Value>TEXT</Value></TextRun>) that does not start with '=' (<TextRun><Value>='TEXT' + Now()</Value></TextRun>).
+
+The url format to download a dictionary file is specified in rsreportserver.config file:
+http://localhost/Surety.Innosys.DocumentManagement.Service?type=116&amp;indexType=37&amp;indexValue={0}
+where indexValue is a culture name to perform translation to.
+
