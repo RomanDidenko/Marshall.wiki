@@ -18,6 +18,11 @@ For example:
 
 > Invoice_Surety_G5_GCost_LetterHead, Lombard Reports/Finance, Finance
 
+To ignore a line in the ReportsList.txt file, add '--' to the line:
+
+> -- Risk    
+-- BondDetailSubReport,Surety/Lombard Reports/Risk, Risk
+
 # Reporting Services configuration
 
 To enable reports translation reporting services must be preconfigured.
@@ -31,4 +36,3 @@ After reporting services configuration is done, a report Culture parameter is us
 The url format to download a dictionary file is specified in rsreportserver.config file:
 http://localhost/Surety.Innosys.DocumentManagement.Service?type=116&amp;indexType=37&amp;indexValue={0}
 where indexValue is a culture name to perform translation to.
-
