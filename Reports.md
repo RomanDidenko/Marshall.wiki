@@ -13,10 +13,10 @@ Deployment process:
 # Reporting Services configuration
 
 To enable reports translation reporting services must be preconfigured.
-To do this LICMarshall\InfrastructureServices\ReportingServices\Deployment\Deploy.ps1 or LICMarshall\InfrastructureServices\ReportingServices\Deployment\Deploy-Remote.ps1 powershell script should be exected.
+To do this **LICMarshall\InfrastructureServices\ReportingServices\Deployment\Deploy.ps1** or LICMarshall\InfrastructureServices\ReportingServices\Deployment\Deploy-Remote.ps1 powershell script should be exected.
 The script 
-- copies dlls from LICMarshall\InfrastructureServices\ReportingServices\Deployment\Binaries to the reporting service bin folder (project should be built to have required dll in the folder)
-- transforms reporting service configuration files with transformations available in LICMarshall\InfrastructureServices\ReportingServices\Deployment\Transformations folder
+- copies dll files from LICMarshall\InfrastructureServices\ReportingServices\Deployment\Binaries folder into a reporting service bin folder (project should be built to have required dll files in source folder);
+- transforms reporting service configuration files with transformations available in LICMarshall\InfrastructureServices\ReportingServices\Deployment\Transformations folder.
 
 After reporting services configuration is done, a report Culture parameter is used to load a dictionary file withing local Document Management service and perform translation of a report text boxes (\<TextRun>\<Value>TEXT\</Value>\</TextRun>) that does not start with '=' (\<TextRun>\<Value>='TEXT' + Now()\</Value>\</TextRun>).
 
