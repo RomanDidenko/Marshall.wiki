@@ -37,6 +37,7 @@ The url format to download a dictionary file is specified in rsreportserver.conf
 http://localhost/Surety.Innosys.DocumentManagement.Service?type=116&amp;indexType=37&amp;indexValue={0}
 where indexValue is a culture name to perform translation to.
 
+## Report translation logs
 Reports translation functionality logs information into reporting services logs folder:
 "c:\Program Files\Microsoft SQL Server\MSRS12.MSSQLSERVER\Reporting Services\LogFiles\Lombard.ReportingServices.xxx.log".
 Logging level can be adjusted in ReportServer\web.config file, logger minlevel should be changed to "Info" (default value is "Error")
