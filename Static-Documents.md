@@ -6,6 +6,7 @@ Files are cached on client UI side and changes are tracked by file CRC32 check-s
 There are few types of files:
 - dictionaries with phrases
 - icons for facility securities (not sure)
+- Lombard email logo image
 
 ## Deployment
 
