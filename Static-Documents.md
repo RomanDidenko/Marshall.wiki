@@ -1,6 +1,7 @@
 ## Static Files
 
-Marshall use some files stored with the Document Management Service.
+Marshall use some files stored with the Document Management Service. 
+Files are cached on client UI side and changes are tracked by file CRC32 check-sum.
 
 There are few types of files:
 - dictionaries with phrases
@@ -8,10 +9,10 @@ There are few types of files:
 
 ## Deployment
 
-Marshall solution, Document Management Service project contains Deployment folder with
-- all required files in Files folder;
-- Deploy.ps1 powershell script that sends files to the Document Management Service to be stored with the service
-- files-description.csv with description if available files and their parameter in next form:
+Marshall solution, **Document Management Service project** contains **Deployment folder** with
+- all required files in **Files folder**;
+- **Deploy.ps1** powershell script that sends files to the Document Management Service to be stored with the service. Script accepts one parameter that define the name of the server where http://{server-name}/Surety.Innosys.DocumentManagement.Service service is hosted. Default value when parameter is not specified is **localhost**
+- **files-description.csv** with description if available files and their parameter in next form:
 
 ```
 Icons\Generic Green 16x16.png     | documentTypeId=77   | Index1Type=28 | Index1Value=FIT260809091132HSSDV921153400
@@ -21,6 +22,6 @@ Dictionaries\dictionary-en.xml    | documentTypeId=116  | Index1Type=37 | Index1
 Dictionaries\dictionary-en.xml    | documentTypeId=116  | Index1Type=37 | Index1Value=en
 ```
 
-It is possible to specify more then one index value defining (Index(n)Type, Index(n)Value) pairs
+It is possible to specify more then one index value defining (Index(n)Type, Index(n)Value) pairs.
 
-Marshall deployment process execute Deploy.ps1 script every deployment and replaces existing files in Document Management Service with files stored in the project.
+Marshall deployment process execute Deploy.ps1 script every deployment and **replaces existing files** in Document Management Service with files stored in the project.
