@@ -26,3 +26,5 @@ Dictionaries\dictionary-en.xml    | documentTypeId=116  | Index1Type=37 | Index1
 It is possible to specify more then one index value defining (Index(n)Type, Index(n)Value) pairs.
 
 Marshall deployment process execute Deploy.ps1 script every deployment and **replaces existing files** in Document Management Service with files stored in the project.
+
+[Postman](https://app.getpostman.com/run-collection/700804f2b898d18b5f3f) shows you queries that are used to work with Static Documents.
