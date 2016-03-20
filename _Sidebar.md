@@ -38,6 +38,7 @@
 ***
 
 * [Environments](Environments)
+ * [Configuration] (Environment-configuration)
 
 ***
 
