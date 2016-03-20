@@ -1,0 +1,26 @@
+## Static Files
+
+Marshall use some files stored with the Document Management Service.
+
+There are few types of files:
+- dictionaries with phrases
+- icons for facility securities (not sure)
+
+## Deployment
+
+Marshall solution, Document Management Service project contains Deployment folder with
+- all required files in Files folder;
+- Deploy.ps1 powershell script that sends files to the Document Management Service to be stored with the service
+- files-description.csv with description if available files and their parameter in next form:
+
+```
+Icons\Generic Green 16x16.png     | documentTypeId=77   | Index1Type=28 | Index1Value=FIT260809091132HSSDV921153400
+Icons\Generic Orange 16x16.png    | documentTypeId=77   | Index1Type=28 | Index1Value=FIT260809091158HSSDV188500572
+
+Dictionaries\dictionary-en.xml    | documentTypeId=116  | Index1Type=37 | Index1Value=en-US
+Dictionaries\dictionary-en.xml    | documentTypeId=116  | Index1Type=37 | Index1Value=en
+```
+
+It is possible to specify more then one index value defining (Index(n)Type, Index(n)Value) pairs
+
+Marshall deployment process execute Deploy.ps1 script every deployment and replaces existing files in Document Management Service with files stored in the project.
