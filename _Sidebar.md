@@ -12,6 +12,8 @@
  * [Tracking Collections][Tracking-Collections]
 * [Static Data] (Static-Data)
  * [Adding New Static Data] (Tutorial---Adding-new-Static-Data-entities-to-Marshall)
+* [Static Documents] (Static-Documents)
+ * [Deployment] (Static-Documents#deployment)
 * [Business Context](Business-Context)
 * [Marshall UI](Marshall-UI)
 
