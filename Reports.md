@@ -34,8 +34,19 @@ The script
 After reporting services configuration is done, a report Culture parameter is used to load a dictionary file withing local Document Management service and perform translation of a report text boxes (\<TextRun>\<Value>TEXT\</Value>\</TextRun>) that does not start with '=' (\<TextRun>\<Value>='TEXT' + Now()\</Value>\</TextRun>).
 
 The url format to download a dictionary file is specified in rsreportserver.config file:
-http://localhost/Surety.Innosys.DocumentManagement.Service?type=116&amp;indexType=37&amp;indexValue={0}
+http://localhost/Surety.Innosys.DocumentManagement.Service?type=117&amp;indexType=37&amp;indexValue={0}
 where indexValue is a culture name to perform translation to.
+
+## Report text format
+Innosys.Reports assembly implements Text class with Format and MultiFormat methods.
+
+**Format** method supports formatting with standard .Net format string plus few custom one:
+- supported currency formatting with specific currency symbol: Text.Format("Total: {0:c2:M$}", 2000.1234) -> "Total: M$2000.12" (for en-ZA culture);
+- supported formatting of the text with arguments translation: Text.Format("State: {0:TR}", Record.State) -> "Estado: Aprobado" (for es-ES and Record.State equal to 'Approved' state);
+- format method translates format mask with culture specific dictionary if any found with the document management service
+
+**MultiFormat** method allows to execute subsequent formats. Primary use case is to facilitate currency formatting.
+- Text.MultiFormat("Total: {{0:c2:{0}}} on {{1:d}}", New Object() { Record.CurrencySymbol }, New Object() { Record.Amount, Record.Date }) -> "Total: 2000.12M$ on 10/10/2012"
 
 ## Report translation logs
 Reports translation functionality logs information into reporting services logs folder:
