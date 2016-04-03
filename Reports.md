@@ -42,7 +42,13 @@ Innosys.Reports assembly implements Text class with Format and MultiFormat metho
 The assembly should be deployed to RepotingService to be available for a report. Lombard.ReportingServices project contains Deploy.ps1 script that does all required deployments and configurations.
 
 A report developer has to add assembly reference to a report to be able to use Text class: https://msdn.microsoft.com/en-us/library/ms155974.aspx
-**Assembly should be added without version just with name**.
+
+**Assembly should be added without version just with name**:
+```xml
+  <CodeModules>
+    <CodeModule>Innosys.Reports</CodeModule>
+  </CodeModules>
+```
 
 **Format** method supports formatting with standard .Net format string plus few custom one:
 - supported currency formatting with specific currency symbol: Text.Format("Total: {0:c2:M$}", 2000.1234) -> "Total: M$2000.12" (for en-ZA culture);
