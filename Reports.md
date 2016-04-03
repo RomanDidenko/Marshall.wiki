@@ -58,7 +58,8 @@ A report developer has to add assembly reference to a report to be able to use T
 **MultiFormat** method allows to execute subsequent formats. Primary use case is to facilitate currency formatting.
 - Text.MultiFormat("Total: {{0:c2:{0}}} on {{1:d}}", New Object() { Record.CurrencySymbol }, New Object() { Record.Amount, Record.Date }) -> "Total: 2000.12M$ on 10/10/2012"
 
-It is important to not use string concatenation with & symbol but to use Text.Format method with format strings. In this case it would be possible to translate format strings by a dictionary.
+It is important to not use strings outside Format and MultiFormat methods as they would not be translated. Currency formater works only with these methods.
+Format and MultiFormat methods may contain format string like "text a" + vbLf + "text b" if multi line text should be formated.
 
 ## Report translation logs
 Reports translation functionality logs information into reporting services logs folder:
