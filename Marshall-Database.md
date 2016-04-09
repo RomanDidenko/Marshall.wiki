@@ -1,3 +1,5 @@
+## Database schema
+
 The Marshall database is divided into several schemas that almost always correspond to separate Marshall core services. The following schemas are currently used:
 
 | Schema | Description
@@ -26,6 +28,19 @@ The Marshall database is divided into several schemas that almost always corresp
 | web    | Web Services
 
 Any database functionality related to a specific service (such as tables, stored procedures or functions) should be implemented in the correspondent database schema. It is important to stress that the Marshall Database does not have support for triggers and developers are not allowed to use them.
+
+## Naming convention
+
+```
+Primary keys:          PK_<TableName>                             PK_PayeeProfiles
+Foreign keys:          FK_<TableName>_<ReferencedTableName>       FK_User_Culture
+Unique constraints:    UNQ_<TableName>_<column1>[..._<columnN>]   UNX_PayeeProfiles_Entity
+Indexes:               IDX_<TableName>_<column1>[..._<columnN>]   IDX_Users_FirstNames_Surname
+Default constraints:   DF_<TableName>_<ColumnName>                
+Check constraints:     CK_<TableName>_<ColumnName>                CK_PayeeProfiles_RefNumber
+```
+
+## Database objects
 
 Every table in database has the following set of standard columns:
 
