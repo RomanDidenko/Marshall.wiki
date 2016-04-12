@@ -51,6 +51,7 @@
   * [Save a Business Entity with dependencies] (How-to-save-a-Business-Entity-with-dependencies)
   * [Install Security Certificates](How-to-Install-Security-Certificates)
   * [Manage git-tfs repository](git-tfs)
+  * [Validate code](Source-Code-Analysis)
 
 ***
  * Visual Studio
