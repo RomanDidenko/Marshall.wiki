@@ -1,1 +1,1 @@
-- reset cached data: http://brivs043.jhb.lombardins.com/admin/service/cache/reset
+- reset cached data: http://brivs043.jhb.lombardins.com/Surety.Lombard.Service.ServiceHost/admin/service/cache/reset
