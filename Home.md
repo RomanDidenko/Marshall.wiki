@@ -58,6 +58,9 @@
   * [Extensions](Visual-Studio-Extensions)
   * [Tab Settings](Visual-Studio-Tab-Settings)
 
+***
+ * [git](git)
+
 [Reference-Number]: Reference-Number
 [Marshall-Database]: Marshall-Database
 [Data-Validation]: Data-Validation
