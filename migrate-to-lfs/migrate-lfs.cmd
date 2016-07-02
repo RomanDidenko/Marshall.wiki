@@ -1,6 +1,8 @@
+rem ---------------------- parameters ------------------------------
 set sourceRepoUrl=https://romandidenko:dirovi00!@innosys.visualstudio.com/DefaultCollection/_git/Marshall_Surety
 set destinationRepoUrl=https://romandidenko:dirovi00!@innosys.visualstudio.com/DefaultCollection/_git/Surety_Marshall_lfs
 set sourceRepoName=Marshall_Surety
+rem ---------------------- end of parameters ------------------------------
 
 set bfgUrl=http://repo1.maven.org/maven2/com/madgag/bfg/1.12.12/bfg-1.12.12.jar
 

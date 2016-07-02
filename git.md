@@ -8,4 +8,4 @@
 
 # Large File Support migration
 
-1. https://github.com/bozaro/git-lfs-migrate
+- edit [migrate-lfs.cmd](https://raw.githubusercontent.com/wiki/RomanDidenko/Marshall/migrate-to-lfs/migrate-lfs.cmd) with required parameters and run
