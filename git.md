@@ -1,0 +1,5 @@
+1. install git from https://git-for-windows.github.io/
+ - select '**Checkout as-is, commit as-is**' option
+ - select '**Enable Git Credentials Manager**' option
+
+2. install Large File Support: https://git-lfs.github.com/
