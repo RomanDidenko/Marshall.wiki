@@ -1,0 +1,1 @@
+- reset cached data: http://brivs043.jhb.lombardins.com/admin/service/cache/reset
