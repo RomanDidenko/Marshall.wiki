@@ -2,6 +2,8 @@ The Marshall project frequently requires updates to its database structure. Thes
 
 ![The Database Script Manager](DatabaseScriptManager.PNG)
 
+The tool can be downloaded running download-UI-binaries.ps1 powershell script (download [folder](https://innosys.visualstudio.com/DefaultCollection/Marshall_Surety/_git/Marshall_Surety?path=%2FDatabaseUpdateScripts%2FDeployment%2FDeploymentManager&version=GBmaster&_a=contents) and run the script)
+
 ## Migration Script Naming Convention
 
 Every migration script must have a proper name and be placed in the correct folder. The following rules apply:
