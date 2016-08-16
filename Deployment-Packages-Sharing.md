@@ -6,5 +6,14 @@ On marshallbuild and brivsuat07 servers sync agent https://syncthing.net/ is run
 
 Sync dashboard can be accessed with **https://localhost:8384/** url on both servers.
 
+Destination shares should have *.stignore* file with next content to ignore files and folders that should not be synced back:
+
+```
+(?d)*_Citrix
+(?d)DeploymentLog.txt
+(?d)MarshallUI
+(?d)SqlScripts
+(?d)Reports
+```
 
 
