@@ -1,7 +1,7 @@
 A resource in a Resource \*.resx file can be accessed with correspondent auto-generated \*.Designer.cs Designer class.
-In Marshall standard Designer class is replaced with customized version that uses *Lombard.Common.Globalization.TextDictionary* to perform resource text translation in run-time.
+In Marshall, standard Designer class is replaced with customized class that utilizes *Lombard.Common.Globalization.TextDictionary* class to perform a text resource translation in run-time.
 
-Designer class is generated based on two text templates located in 'Solution Items' solution folder:
+A Resource Designer class is generated based on two text templates located in 'Solution Items' in the solution folder:
 - ResourceClassBodyTemplate.txt
 - ResourceClassTemplate.txt
 
