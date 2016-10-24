@@ -11,5 +11,7 @@ User Control resource manager is replaced with *DictionaryBasedComponentResource
 
 Replacement is done by *DictionaryLocalizer* in auto-generated control InitializeComponent method.
 
-*DictionaryLocalizer* component that should be added to every user control.
+*DictionaryLocalizer* component should be added to every user control.
+
+![UI Control Dictionary Localizer](UI-Control-Dictionary-Localizer.png)
 
