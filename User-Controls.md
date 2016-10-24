@@ -15,3 +15,9 @@ Replacement is done by *DictionaryLocalizer* in auto-generated control Initializ
 
 ![UI Control Dictionary Localizer](UI-Control-Dictionary-Localizer.png)
 
+*DictionaryLocalizer* component (as well as any other one) can be copied-from-one-control and pasted-to-another-control.
+
+User Control should be marked in Properties as Localizable:
+
+![UI Control should be Localizable](UI-Control-Localizable-is-true.png)
+
