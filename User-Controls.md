@@ -7,7 +7,7 @@
 
 ### Implementation
 
-User Control resource manager is replaced with *DictionaryBasedComponentResourceManager* that provides translated resources.
+1. User Control resource manager is replaced with *DictionaryBasedComponentResourceManager* that provides translated resources.
 
 Replacement is done by *DictionaryLocalizer* in auto-generated control InitializeComponent method.
 
@@ -17,7 +17,7 @@ Replacement is done by *DictionaryLocalizer* in auto-generated control Initializ
 
 *DictionaryLocalizer* component (as well as any other one) can be copied-from-one-control and pasted-to-another-control.
 
-User Control should be marked in Properties as Localizable:
+2. User Control should be marked in Properties as Localizable:
 
 ![UI Control should be Localizable](UI-Control-Localizable-is-true.png)
 
