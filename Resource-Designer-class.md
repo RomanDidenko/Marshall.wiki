@@ -1,13 +1,37 @@
 Marshall Globalization project has a goal to provide ability to
-- display text resources in a localization according to provided culture without system restart;
-- spot missing resources used in code latest during compilation.
+- display text resources in a translation according to provided culture without system restart;
+- spot missing resources used in code not later than code compilation;
+- translation of text resources can be maintained by professional translators and require no development time;
+- a professional translator should translate every unique phrase only once;
+- it should be possible to change translations without system deployment.
+
+To implement outlined requirements few capabilities were implemented in Marshall System:
+- Dictionary of unique phrases used in system stored in a culture related file
+- Access to resources from Resource Files (*.resx) with auto-generated Resource Designer Class using resource key or method
+- UI Control component to perform Control Resource translation according to UI thread culture
+- SSRS report translation according to phrase dictionaries for requested culture
+
+- all text resources are organized in Resource (*.resx) files
+- every text resource that intended to be accessed in the code (not in auto-generated UI Control Designer classes) has correspondent auto-generated Designer class.
+- Resource Designer class exposures text resources via 
+ -- Properties (returns thread current culture translation)
+ -- Indexer that accepts resource key
+ -- Method that accepts a culture to get translation for
+- Resource Designer class provides a key for every resource in Resource file
+- Resource Designer class is synchronized with correspondent Resource file by Visual Studio after Resource file modification or by MSBuild during build process
+- Resource Designer class utilizes translation dictionaries to perform phrase translation. 
+
+
 
 ### Implementation and usage of text resources
 
 - Text resources that are used in code (except auto-generated UI Control code) are organized in Resource (*.resx) files
 - A text resource should be accessible by a resource key for current thread culture or dedicated resource method that accept a culture
 
+``` C#
+[Export(typeof(WordingTemplateManager))]
 
+```
 
 
  using Resource Designer auto-generated class
