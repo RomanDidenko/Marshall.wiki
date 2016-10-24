@@ -52,7 +52,7 @@ A report developer has to add assembly reference to a report to be able to use T
 
 **Format** method supports formatting with standard .Net format string plus few custom one:
 - supported currency formatting with specific currency symbol: Text.Format("Total: {0:c2:M$}", 2000.1234) -> "Total: M$2000.12" (for en-ZA culture);
-- supported formatting of the text with arguments translation: Text.Format("State: {0:TR}", Record.State) -> "Estado: Aprobado" (for es-ES and Record.State equal to 'Approved' state);
+- supported formatting of the text with arguments translation: Text.Format("State: {0:TR}", Record.State) -> "Estado: Aprobado" (for es-ES culture when Record.State is 'Approved');
 - format method translates format mask with culture specific dictionary if any found with the document management service
 
 **MultiFormat** method allows to execute subsequent formats. Primary use case is to facilitate currency formatting.
