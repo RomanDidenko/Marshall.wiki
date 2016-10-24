@@ -11,7 +11,7 @@ To implement outlined requirements few capabilities were implemented in Marshall
 - UI Control component to perform Control texts translation according to UI thread culture
 - SSRS reports translation with phrase dictionaries for report requested culture
 
-#### Resource File Designer
+#### Resource Files
 
 There are two types of Resources (*.resx):
 - standalone resources
@@ -22,7 +22,7 @@ There are two types of Resources (*.resx):
 
 ![UI Control resource file](Resources-UI-Control-resource-file.png)
 
-#### Standalone Resources
+#### Standalone Resources: Resource Designer Class templates
 
 Every standalone Resource file has correspondent auto-generated Resources.Designer.cs class.
 Custom tool was implemented to replace and extend default designer class generation process.
@@ -33,8 +33,6 @@ Templates are located in the 'Solution Items' folder in the Marshall solution:
 
 ![Resource Class Text Templates](Resource-Designer-text-template-files.png)
 
-If a template content is modified, Resource Designer classes would be regenerated on text solution build.
-
 Current Resource Designer class template defines a class that utilizes *Lombard.Common.Globalization.TextDictionary* class to perform a text resource translation in run-time.
 
 According to current ResourceClassBodyTemplate.txt template, a Designer class for every resource entry declares:
@@ -42,13 +40,15 @@ According to current ResourceClassBodyTemplate.txt template, a Designer class fo
 - string constant with a key to reference resource entry
 - static Get_(Entry_Key_Name_Text) method that returns a resource for provided culture
 
-#### Generation of a Resource Designer class 
+#### Resource Designer class generation
 
 To generate a Designer class according to templates, a Resource file should **have specified MSBuild:ResourceClassGenerator as Custom Tool**:
 
 ![Resource file Custom Tool as MSBuild-ResourceClassGenerator](ResourceCustomTool-MSBuild-ResourceClassGenerator.png)
 
 During the build a Designer file would be created or regenerated if parent Resource file, project file or template file has been changed after the Designer class has been generated last time. Regeneration is implemented in msbuild Innosys.ResourceClassGenerator.targets that should be added to every project in the solution.
+
+#### Innosys.ResourceClassGenerator nuget package
 
 Innosys.ResourceClassGenerator nuget package implements required classes and targets. When the nuget package is added to a project, it registers the targets in a project file as well as changes Custom Tool for all standalone *.resx files.
 
