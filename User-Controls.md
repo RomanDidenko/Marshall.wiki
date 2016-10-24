@@ -1,9 +1,15 @@
+## Globalization
+
 ### Goal:
 
-- User control texts should be translated according to phrase dictionary for current UI culture
+- User control's texts should be translated according to phrase dictionary for current UI culture
 
 
 ### Implementation
 
-User Control resource manager is replaced with *DictionaryBasedComponentResourceManager*. Replacement is done by *DictionaryLocalizer* component that should be added to every user control.
+User Control resource manager is replaced with *DictionaryBasedComponentResourceManager* that provides translated resources.
+
+Replacement is done by *DictionaryLocalizer* in auto-generated control InitializeComponent method.
+
+*DictionaryLocalizer* component that should be added to every user control.
 
