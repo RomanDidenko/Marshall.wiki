@@ -71,6 +71,25 @@ Imagine we have a resource file with name ValidationResources.resx.
 It has resource text like '{0} items is required for {1:d}'.
 The resource key for this text entry should be 'Item_0_items_is_required_for_1_d'.
 
-Such resource entry can be access in code in next way:
+Such resource entry can be access in code in next ways
 
-#### Resource entry access in code
+- Resource Designer Property:
+
+``` C#
+Dialog.Show(ValidationResources.Item_0_items_is_required_for_1_d, ...)
+```
+
+- Resource Designer Indexer:
+(See how entry key is used - ValidationResources.Item_0_items_is_required_for_1_d_**Key**)
+
+``` C#
+Dialog.Show(ValidationResources[ValidationResources.Item_0_items_is_required_for_1_d_Key], ...)
+```
+
+- Resource Designer Method:
+
+``` C#
+Dialog.Show(ValidationResources.GetItem_0_items_is_required_for_1_d(User.DivisionCulture), ...)
+```
+
+In case of a resource entry will be deleted or renamed, the code will be invalid even before compilation.
