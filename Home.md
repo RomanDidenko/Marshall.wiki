@@ -28,8 +28,9 @@
 ***
 
 * Globalization (g11n)
- * [Resource Files] (Resource-Designer-class)
+ * [Resource Files] (Resource-Files)
  * [Phrase Dictionary] (Phrase Dictionary)
+ * [User Controls] (User Controls)
 
 ***
 
