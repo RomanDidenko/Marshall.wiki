@@ -54,4 +54,23 @@ Innosys.ResourceClassGenerator nuget package implements required classes and tar
 
 When a standalone Resx file is added when nuget package is already installed in a project, the Resx file Custom Tool should be modified manually.
 
+#### Incorrect Custom Tool check for Resx files
+
 Marshall CI build process verifies that every Resource \*.resx file with non empty Custom Tool has MSBuild:ResourceClassGenerator specified (see TFSBuild.proj, VerifyProjectFiles task with its ProhibitedRegex configuration).
+
+#### Resource entry naming convention
+
+Every resource entry has a key that is specified by a developer in Resource Designer UI when an entry is added.
+The key should be a text that is valid to name a property in C# class. Invalid name will result in not-compilable Resource Designer class.
+To be able to 'read' a resource entry referenced by property in code, resource key should correspond to the English (default) text: 
+- replace every non-letter and non-digit symbol of the text with underscore (_)
+- replace duplicated underscores with single one
+- if resulted key name starts with digit, add 'Item_' text to key name
+
+Imagine we have a resource file with name ValidationResources.resx.
+It has resource text like '{0} items is required for {1:d}'.
+The resource key for this text entry should be 'Item_0_items_is_required_for_1_d'.
+
+Such resource entry can be access in code in next way:
+
+#### Resource entry access in code
