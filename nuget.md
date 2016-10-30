@@ -17,5 +17,5 @@ Second message should state that feed registered successfully:
 
 ![register-feeds.ps1 execution](register-scripts.ps1-execution-output.png)
 
-Additional information how to work with VSTS feeds in VS2013 can be found [here](https://www.visualstudio.com/en-us/docs/package/nuget/auth#vsts-auth-helper).
+Additional information how to work with VSTS feeds in VS2013 can be found [here](https://www.visualstudio.com/en-us/docs/package/nuget/auth).
 From time to time access token used by the script would expire. New PAT should be generated and powershell script should be updated. Most probably at the time current PAT would expire, we will use VS2015+ and the script would not be need anymore.
