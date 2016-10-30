@@ -9,7 +9,7 @@ To register these feeds for use on a dev machine or server run [register-feeds.p
 
 ![register-feeds.ps1](register-scripts.ps1.png)
 
-Restart Visual Studio instances (if any were started) to pickup new registered feeds.
+**Restart Visual Studio** instances (if any were started) to pickup new registered feeds.
 
 On registration process the feeds would be deleted. If any one does not exist, script shows an error that should be ignored. 
 
