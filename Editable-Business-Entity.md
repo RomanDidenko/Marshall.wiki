@@ -263,13 +263,11 @@ public Broker Broker
 
 ### Class generation with T4 template
 
-It is possible to generate an editable business entity class based on an existing database table. To do this, follow these steps:
+It is possible to generate an editable business entity class based on an existing database table. To do this, follow these steps use 'Solution Items\Getenerate-Entity-Class.ps1' powershell script.
+Check script comment to see more details.
 
-1. Open the 'DevelopmentTools\T4\T4Templates.sln' solution.
-1. Ensure that NuGet packages have been restored correctly.
-1. Build the project.
-1. Open the `EditableEntity.tt` template.
-1. Set the `sourceTableName` and `sourceTableSchema` parameters for a table that the new entity class should be created for.
-1. Save the template
-1. Locate the  **Entities** folder in the project folder (it is not part of the project), The generated entity class will be located there.
-1. Edit the class as appropriate. Remove or add properties, implement validation and necessary business logic.
+The script performs next steps:
+1. Uses scripts and templates from DevelopmentTools\T4\T4Templates.sln' solution.
+1. Ensures that NuGet packages have been restored correctly.
+1. Copies the `EditableEntity.tt` template into temporary folder.
+1. Sets the `sourceTableName` and `sourceTableSchema` parameters for a table that the new entity class should be created for.
