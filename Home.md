@@ -58,6 +58,10 @@
   * [Validate code](Source-Code-Analysis)
 
 ***
+ * Build
+  * [Source Code Analysis]([Source-Code-Analysis])
+
+***
  * Visual Studio
   * [Extensions](Visual-Studio-Extensions)
   * [Tab Settings](Visual-Studio-Tab-Settings)
