@@ -56,6 +56,7 @@
   * [Install Security Certificates](How-to-Install-Security-Certificates)
   * [Manage git-tfs repository](git-tfs)
   * [Validate code](Source-Code-Analysis)
+  * [Switch to g11n branch](g11n-branch-switching)
 
 ***
  * Build
