@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ArrayOfDatabaseCustomeReplecements>
+  <DatabaseCustomeReplecements>
+    <Name>Surety_Marshall</Name>
+    <CustomScriptsReplacementInfo>
+      <ScriptReplacementInfo>
+        <Regex>\$\(BackupFileFullName\)</Regex>
+        <NewValue>d:\_Databases\Backup\Surety_Marshall_Full_29_09_2016_19_4_47.bak</NewValue>
+      </ScriptReplacementInfo>
+      <ScriptReplacementInfo>
+        <Regex>\$\(AdminUserLoginName\)</Regex>
+        <NewValue>Roman-Asus\Roman</NewValue>
+      </ScriptReplacementInfo>
+    </CustomScriptsReplacementInfo>
+  </DatabaseCustomeReplecements>
+  <DatabaseCustomeReplecements>
+    <Name>Surety_CommunicationsManagement</Name>
+    <CustomScriptsReplacementInfo>
+      <ScriptReplacementInfo>
+        <Regex>\$\(BackupFileFullName\)</Regex>
+        <NewValue>d:\_Databases\Backup\Surety_CommunicationManagement_17.05.2015.bak</NewValue>
+      </ScriptReplacementInfo>
+    </CustomScriptsReplacementInfo>
+  </DatabaseCustomeReplecements>
+  <DatabaseCustomeReplecements>
+    <Name>Surety_DocumentManagement</Name>
+    <CustomScriptsReplacementInfo>
+      <ScriptReplacementInfo>
+        <Regex>\$\(BackupFileFullName\)</Regex>
+        <NewValue>d:\_Databases\Backup\Surety_DocumentManagement_Full_08_09_2016_18_49_26.bak</NewValue>
+      </ScriptReplacementInfo>
+      <ScriptReplacementInfo>
+        <Regex>\$\(DBPrimaryUser\)</Regex>
+      </ScriptReplacementInfo>
+      <ScriptReplacementInfo>
+        <Regex>\$\(DBOwnerSqlLoginName\)</Regex>
+        <NewValue>devsql</NewValue>
+      </ScriptReplacementInfo>
+      <ScriptReplacementInfo>
+        <Regex>\$\(DocumentsFolder\)</Regex>
+        <NewValue>d:\Documents\</NewValue>
+      </ScriptReplacementInfo>
+    </CustomScriptsReplacementInfo>
+  </DatabaseCustomeReplecements>
+  <DatabaseCustomeReplecements>
+    <Name>LOMDAT</Name>
+    <CustomScriptsReplacementInfo />
+  </DatabaseCustomeReplecements>
+  <DatabaseCustomeReplecements>
+    <Name>InnosysAdmin</Name>
+    <CustomScriptsReplacementInfo />
+  </DatabaseCustomeReplecements>
+</ArrayOfDatabaseCustomeReplecements>
