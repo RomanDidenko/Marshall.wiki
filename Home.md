@@ -2,7 +2,7 @@
 * [Reference Number][Reference-Number]
 * [Persistence] (Persistence)
  * [Marshall Database][Marshall-Database]
-    * [Migration Scripts] (Migration-Scripts)
+    * [Migration Scripts](Migration-Scripts)
     * [Database Restore] (Database-restore-from-backup)
 * [Business Entity] (Business-Entity)
  * [Data Versioning] (Data-Versioning)
