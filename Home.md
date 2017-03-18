@@ -1,58 +1,58 @@
 # Content
 * [Reference Number][Reference-Number]
-* [Persistence] (Persistence)
+* [Persistence](Persistence)
  * [Marshall Database][Marshall-Database]
     * [Migration Scripts](Migration-Scripts)
-    * [Database Restore] (Database-restore-from-backup)
-* [Business Entity] (Business-Entity)
- * [Data Versioning] (Data-Versioning)
- * [Read Only] (Read-Only-Business-Entity)
- * [Editable] (Editable-Business-Entity)
+    * [Database Restore](Database-restore-from-backup)
+* [Business Entity](Business-Entity)
+ * [Data Versioning](Data-Versioning)
+ * [Read Only](Read-Only-Business-Entity)
+ * [Editable](Editable-Business-Entity)
  * [Data Validation][Data-Validation]
  * [Tracking Collections][Tracking-Collections]
-* [Static Data] (Static-Data)
- * [Adding New Static Data] (Tutorial---Adding-new-Static-Data-entities-to-Marshall)
-* [Static Documents] (Static-Documents)
- * [Deployment] (Static-Documents#deployment)
+* [Static Data](Static-Data)
+ * [Adding New Static Data](Tutorial---Adding-new-Static-Data-entities-to-Marshall)
+* [Static Documents](Static-Documents)
+ * [Deployment](Static-Documents#deployment)
 * [Business Context](Business-Context)
 * [Marshall UI](Marshall-UI)
 
 ***
 
-* [User Roles] (User-Roles)
-* [Settings] (Settings)
-* [Workflow (Application)] (Workflow)
- * [Application Type Provider] (Application-Type-Provider)
- * [Application Data] (Application-Data)
+* [User Roles](User-Roles)
+* [Settings](Settings)
+* [Workflow (Application)](Workflow)
+ * [Application Type Provider](Application-Type-Provider)
+ * [Application Data](Application-Data)
 
 ***
 
 * Globalization (g11n)
- * [Resource Files] (Resource-Files)
- * [Phrase Dictionary] (Phrase Dictionary)
- * [User Controls] (User Controls)
+ * [Resource Files](Resource-Files)
+ * [Phrase Dictionary](Phrase Dictionary)
+ * [User Controls](User Controls)
 
 ***
 
-* [Reports] (Reports)
+* [Reports](Reports)
 
 ***
 
 * [Environments](Environments)
- * [Configuration] (Environment-configuration)
- * [Deployment Packages Sharing] (Deployment-Packages-Sharing)
+ * [Configuration](Environment-configuration)
+ * [Deployment Packages Sharing](Deployment-Packages-Sharing)
 
 ***
 
 * Support
- * [Trade Credit] (Trade-Credit-Support)
-   * [Risk Rate Import] (Risk-Rate-Import)
+ * [Trade Credit](Trade-Credit-Support)
+   * [Risk Rate Import](Risk-Rate-Import)
  * Surety
-   * [Management] (Surety-Management)
+   * [Management](Surety-Management)
 
 ***
  * How to
-  * [Save a Business Entity with dependencies] (How-to-save-a-Business-Entity-with-dependencies)
+  * [Save a Business Entity with dependencies](How-to-save-a-Business-Entity-with-dependencies)
   * [Install Security Certificates](How-to-Install-Security-Certificates)
   * [Manage git-tfs repository](git-tfs)
   * [Validate code](Source-Code-Analysis)
