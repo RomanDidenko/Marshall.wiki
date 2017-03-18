@@ -38,9 +38,6 @@ public class BondType : EntityBaseClass, IVersionedEntity
 
 ### Class generation with T4 template
 
-
-### Class generation with T4 template
-
 It is possible to generate an editable business entity class based on an existing database table. To do this, follow these steps use 'Solution Items\Getenerate-Entity-Class.ps1' powershell script.
 Check script comment to see more details.
 
