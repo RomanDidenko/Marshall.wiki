@@ -29,8 +29,8 @@
 
 * Globalization (g11n)
  * [Resource Files](Resource-Files)
- * [Phrase Dictionary](Phrase Dictionary)
- * [User Controls](User Controls)
+ * [Phrase Dictionary](Phrase-Dictionary)
+ * [User Controls](User-Controls)
 
 ***
 
